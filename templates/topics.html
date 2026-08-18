@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Topics & Guides | Learner Space{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Central Search -->
+<section class="hero-section">
+  <div class="container">
+    <h1 class="hero-title">All Posts & Technical Guides</h1>
+    <p class="hero-subtitle">
+      Browse technical implementation guides, architectural breakdowns, distributed system patterns, and developer guides across all roadmap tracks.
+    </p>
+
+    <!-- Search Bar -->
+    <div class="search-box hero-search-box">
+      <i class='bx bx-search'></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search topics, patterns, algorithms..." autocomplete="off">
+      <i class='bx bx-search-alt-2' style="font-size: 1.25rem; color: var(--text-secondary); cursor: pointer; margin-left: 0.5rem;" title="Search"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Main Topics Content Section -->
+<main class="container page-content">
+
+  <!-- Filter & View Controls -->
+  <div class="filter-bar">
+    <div class="filter-pills" id="filterPills">
+      <button class="pill-btn active" data-category="all">
+        <i class='bx bx-grid-horizontal'></i> All Topics
+      </button>
+      <button class="pill-btn" data-category="Foundations">
+        <i class='bx bx-book-open'></i> Foundations
+      </button>
+      <button class="pill-btn" data-category="Data Systems">
+        <i class='bx bx-data'></i> Data Systems
+      </button>
+      <button class="pill-btn" data-category="Infrastructure">
+        <i class='bx bx-slider-alt'></i> Infrastructure
+      </button>
+      <button class="pill-btn" data-category="Architecture">
+        <i class='bx bx-cubes'></i> Architecture
+      </button>
+      <button class="pill-btn" data-category="Case Studies">
+        <i class='bx bx-building-house'></i> Case Studies
+      </button>
+    </div>
+
+    <div class="view-options">
+      <button class="view-btn active" id="gridViewBtn" title="Grid View">
+        <i class='bx bx-grid-alt'></i>
+      </button>
+      <button class="view-btn" id="listViewBtn" title="List View">
+        <i class='bx bx-list-ul'></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Topics Grid (Populated dynamically via DB / API loader) -->
+  <div class="topics-section">
+    <div class="topics-grid" id="topicsGrid" data-api="true">
+      {% for topic in topics %}
+      <article class="topic-card" data-category="{{ topic.category }}" data-id="{{ topic.slug }}">
+        <div>
+          <div class="card-header">
+            <div class="card-icon">
+              <i class='bx {{ topic.icon }}'></i>
+            </div>
+            <div class="card-actions">
+              <span class="card-cat-badge">{{ topic.category }}</span>
+              <button class="bookmark-btn" data-id="{{ topic.slug }}" title="Save topic">
+                <i class='bx bx-bookmark'></i>
+              </button>
+            </div>
+          </div>
+          <h3 class="topic-title">{{ topic.title }}</h3>
+          <p class="topic-desc">{{ topic.description }}</p>
+          <div class="topic-tags">
+            {% for tag in topic.tags_list %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="card-footer" style="justify-content: flex-end;">
+          <a href="{{ url_for('topic_detail', slug=topic.slug) }}" class="card-link">
+            Explore Topic <i class='bx bx-right-arrow-alt'></i>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-wrapper" id="paginationWrapper" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 2.5rem;">
+      <div class="pagination-info" id="paginationInfo" style="font-size: 0.9rem; color: var(--text-secondary);">
+        Showing <span id="pageRange">1–12</span> of <span id="totalItemsCount">{{ topics|length }}</span> topics
+      </div>
+      <div class="pagination-buttons" id="paginationButtons" style="display: flex; align-items: center; gap: 0.5rem;">
+        <!-- Generated dynamically by main.js -->
+      </div>
+    </div>
+
+    <!-- No Search Results State -->
+    <div id="noResults" class="no-results" style="display: none;">
+      <i class='bx bx-search-alt'></i>
+      <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">No topics matched your search</h3>
+      <p style="color: var(--text-secondary);">Try searching for alternative keywords like "Load Balancing", "Redis", "Kafka", or "Sharding".</p>
+    </div>
+  </div>
+</main>
+{% endblock %}

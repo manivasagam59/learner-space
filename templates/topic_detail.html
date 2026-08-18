@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.title }} | Learner Space{% endblock %}
+{% block description %}{{ topic.description }}{% endblock %}
+
+{% block content %}
+<!-- Page Content Container -->
+<main class="container page-content">
+  
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+    <a href="{{ url_for('index') }}"><i class='bx bx-home-alt'></i> Home</a>
+    {% if parent_roadmap %}
+    <span class="breadcrumb-separator"><i class='bx bx-chevron-right'></i></span>
+    <a href="{{ url_for('topic_detail', slug=parent_roadmap.slug) }}">{{ parent_roadmap.title }}</a>
+    {% else %}
+    <span class="breadcrumb-separator"><i class='bx bx-chevron-right'></i></span>
+    <a href="{{ url_for('topics') }}">{{ topic.category }}</a>
+    {% endif %}
+    <span class="breadcrumb-separator"><i class='bx bx-chevron-right'></i></span>
+    <span style="color: var(--text-primary);">{{ topic.title }}</span>
+  </nav>
+
+  <!-- Article Header (Centered Hero Layout) -->
+  <header class="article-header" style="text-align: center; max-width: 880px; margin: 1.5rem auto 2rem auto; padding: 0 1rem; display: flex; flex-direction: column; align-items: center;">
+    
+    <!-- Category Badge Pill -->
+    <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.28rem 0.85rem; border-radius: 6px; background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); font-family: 'JetBrains Mono', monospace; margin-bottom: 1rem; display: inline-block;">
+      {{ topic.category or 'Learning' }}
+    </span>
+
+    <!-- Hero Title -->
+    <h1 style="font-size: 2.5rem; font-weight: 500; color: var(--text-primary); line-height: 1.25; text-align: center; margin-bottom: 1rem; letter-spacing: -0.025em; max-width: 840px;">
+      {{ topic.title }}
+    </h1>
+
+    <!-- Description Subtitle -->
+    {% if topic.description %}
+      <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.65; text-align: center; margin-bottom: 1.5rem; max-width: 760px; font-weight: 400;">
+        {{ topic.description }}
+      </p>
+    {% endif %}
+
+    <!-- Difficulty / Pillar Tag Line -->
+    {% if topic.stats %}
+    <div style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 0.35rem 0.9rem; border-radius: 20px; font-family: 'JetBrains Mono', monospace;margin-bottom:10px;">
+      <i class='bx bx-bar-chart-alt-2' style="font-size: 0.95rem;"></i> {{ topic.stats }}
+    </div>
+    {% endif %}
+
+  </header>
+
+  <!-- Layout Grid: TOC Sidebar + Article Body -->
+  <div class="article-layout">
+
+    <!-- Sticky Table of Contents Sidebar -->
+    <aside class="toc-sidebar">
+      <div class="toc-title">ON THIS PAGE</div>
+      <ul class="toc-list" id="tocList">
+        <li class="toc-item"><a href="#overview" class="active">Overview</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Article Body -->
+    <article class="article-body">
+      {% if topic.content %}
+        {{ topic.content|safe }}
+      {% else %}
+        <section id="overview">
+          <h2>Upcoming Topic Guide</h2>
+          <p>
+            {{ topic.description }}
+          </p>
+          <div class="callout-box">
+            <i class='bx bx-info-circle callout-icon'></i>
+            <div class="callout-content">
+              <div class="callout-title">Guide Under Preparation</div>
+              This deep-dive architectural guide and interactive benchmark analysis for <strong>{{ topic.title }}</strong> is currently being prepared. Check back soon for full diagrams, implementation patterns, and code snippets!
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    </article>
+  </div>
+</main>
+{% endblock %}

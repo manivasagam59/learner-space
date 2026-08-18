@@ -1,0 +1,1902 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+    viewBox="-373 -45 1149 3831"
+    style="font-family: 'Inter', system-ui, sans-serif; background-color: #09090b;" version="1.1">
+    <defs>
+      <style type="text/css"><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+      svg, svg * { font-family: 'Inter', system-ui, sans-serif !important; }
+      text, tspan { font-family: 'Inter', system-ui, sans-serif !important; font-weight: 600; fill: #f8fafc; }
+      rect { rx: 6; ry: 6; }
+      g[data-type="topic"]:hover rect, g[data-type="subtopic"]:hover rect {
+        filter: drop-shadow(0 0 10px rgba(56,189,248,0.6));
+        stroke: #38bdf8 !important;
+      }
+    ]]></style>
+    </defs>
+    <rect x="-400" y="-100" width="1250" height="4000" fill="#09090b"></rect>
+    <path
+        d="M229,141.4007482223489 C229,177.88954390033112 229,177.88954390033112 229,214.37833957831333"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" data-edge-id="XX0I26JoVMVXIe_7bVMix"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M352.5,238.87833957831333 C392.6666666666667,238.87833957831333 392.6666666666667,212.5 432.83333333333337,212.5"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" data-edge-id="dFn6kGOoJ-0BzJJEb9DSG"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M352.5,238.87833957831333 C392.6666666666667,238.87833957831333 392.6666666666667,266.5 432.83333333333337,266.5"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" data-edge-id="arkF7QJJRbCBYWp0crqa2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M352.5,450.87833957831333 C403.9280128479004,450.87833957831333 403.9280128479004,451.171875 455.3560256958008,451.171875"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-GHe8V-REu1loRpDnHbyUnz2-rRDGVynX43inSeQ9lR_FSy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M352.5,450.87833957831333 C403.9280128479004,450.87833957831333 403.9280128479004,398.171875 455.3560256958008,398.171875"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-GHe8V-REu1loRpDnHbyUnz2-EKD5AikZtwjtsEYRPJhQ2y1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M352.5,450.87833957831333 C403.9166666666667,450.87833957831333 403.9166666666667,505.171875 455.33333333333337,505.171875"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-GHe8V-REu1loRpDnHbyUnz2-JjB7eB8gdRCAYf5M0RcT7y1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path d="M229,475.37833957831333 C229,513.5251072891567 229,513.5251072891567 229,551.671875"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-GHe8V-REu1loRpDnHbyUnx2-ezptoTqeaepByegxS5kHLw2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M229 600.671875L229 620.671875L 229,728.171875Q 229,733.171875 224,733.171875L200.5499950268134 733.171875L180.5499950268134 733.171875"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-ezptoTqeaepByegxS5kHLx2-DOESIlBThd_wp2uOSd_CSz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M-207.3123473873875,784.5759021485857 C-207.3123473873875,796.5631040246735 -207.3123473873875,796.5631040246735 -207.3123473873875,808.5503059007614"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-zoViI4kzpKIxpU20T89K_x2-2gRIstNT-fTkv5GZ692gxw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M-38.450004973186594,733.171875 C-76.13117618028704,733.171875 -76.13117618028704,707.0759021485857 -113.81234738738749,707.0759021485857"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-DOESIlBThd_wp2uOSd_CSy2-NEsPjQifNDlZJE-2YLVl1z2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M-38.450004973186594,733.171875 C-76.13117618028704,733.171875 -76.13117618028704,760.0759021485857 -113.81234738738749,760.0759021485857"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-DOESIlBThd_wp2uOSd_CSy2-zoViI4kzpKIxpU20T89K_z1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M71.0499950268134,757.671875 C71.0499950268134,783.1110904503807 71.0499950268134,783.1110904503807 71.0499950268134,808.5503059007614"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-DOESIlBThd_wp2uOSd_CSx2-O730v5Ww3ByAiBSs6fwyMw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M180.5499950268134,833.0503059007614 C209.5249975134067,833.0503059007614 209.5249975134067,833.0503059007614 238.5,833.0503059007614"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-Uk6J8JRcKVEFz4_8rLfnQz2-O730v5Ww3ByAiBSs6fwyMy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M500.5,833.0503059007614 C536.3434494817311,833.0503059007614 536.3434494817311,809.9632786581586 572.1868989634623,809.9632786581586"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-O730v5Ww3ByAiBSs6fwyMz2-HkXiEMLqxJoQyAHav3ccLy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M500.5,833.0503059007614 C536.3434494817311,833.0503059007614 536.3434494817311,862.9632786581586 572.1868989634623,862.9632786581586"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-O730v5Ww3ByAiBSs6fwyMz2-uIerrf_oziiLg-KEyz8WMy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M405.5,1053.7994626720824 C453.8882429154238,1053.7994626720824 453.8882429154238,947.7994626720824 502.27648583084766,947.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYz2-ocdcbhHrwjJX0KWgmsOL6y1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M405.5,1053.7994626720824 C453.8882429154238,1053.7994626720824 453.8882429154238,1000.7994626720824 502.27648583084766,1000.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYz2-urSjLyLTE5IIz0TFxMBWLy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M405.5,1053.7994626720824 C453.8882429154238,1053.7994626720824 453.8882429154238,1053.7994626720824 502.27648583084766,1053.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYz2-e69-JVbDj7dqV_p1j1kMLy2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M405.5,1053.7994626720824 C453.8882429154238,1053.7994626720824 453.8882429154238,1106.7994626720824 502.27648583084766,1106.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYz2-MpM9rT1-_LGD7YbnBjqOky1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M405.5,1053.7994626720824 C453.8882429154238,1053.7994626720824 453.8882429154238,1159.7994626720824 502.27648583084766,1159.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYz2-IkUCfSWNY-02wg2WCo1c6y1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M238.5,1053.7994626720824 C192.0249975134067,1053.7994626720824 192.0249975134067,1053.7994626720824 145.5499950268134,1053.7994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-14KqLKgh090Rb3MDwelWYy2-XXuzTrP5UNVwSpAk-tAGrz2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M53.549995026813406,1029.2994626720824 C53.549995026813406,1010.6477271499801 53.549995026813406,1010.6477271499801 53.549995026813406,991.9959916278779"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-XXuzTrP5UNVwSpAk-tAGrw2-Nt0HUWLOl4O77elF8Is1Sx2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M53.549995026813406,1078.2994626720824 C53.549995026813406,1103.7994626720824 53.549995026813406,1103.7994626720824 53.549995026813406,1129.2994626720824"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-XXuzTrP5UNVwSpAk-tAGrx2-84N4XY31PwXRntXX1sdCUw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M53.549995026813406,1178.2994626720824 C53.549995026813406,1200.0665368168807 53.549995026813406,1200.0665368168807 53.549995026813406,1221.833610961679"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-84N4XY31PwXRntXX1sdCUx2-KLnpMR2FxlQkCHZP6-tZmw2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M145.5499950268134 1153.7994626720824L165.5499950268134 1153.7994626720824L 317,1153.7994626720824Q 322,1153.7994626720824 322,1158.7994626720824L322 1241.115307718412L322 1261.115307718412"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-5FXwwRMNBhG7LT5ub6t2Lz2-84N4XY31PwXRntXX1sdCUw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M322,1310.115307718412 C322,1343.865307718412 322,1343.865307718412 322,1377.615307718412"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge--X4g8kljgVBOBcf1DDzgix2-84N4XY31PwXRntXX1sdCUw2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M238.5,1402.115307718412 C194.33942217428137,1402.115307718412 194.33942217428137,1402.0699820487132 150.17884434856273,1402.0699820487132"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-84N4XY31PwXRntXX1sdCUy2-a9wGW_H1HpvvdYCXoS-Rfz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M238.5,1402.115307718412 C194.33942217428137,1402.115307718412 194.33942217428137,1455.0699820487132 150.17884434856273,1455.0699820487132"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-84N4XY31PwXRntXX1sdCUy2-37X1_9eCmkZkz5RDudE5Nz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M238.5,1402.115307718412 C194.33942217428137,1402.115307718412 194.33942217428137,1349.0699820487132 150.17884434856273,1349.0699820487132"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-84N4XY31PwXRntXX1sdCUy2-YiYRZFE_zwPMiCZxz9FnPz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M238.5,1550.8071977542106 C202.4280128479004,1550.8071977542106 202.4280128479004,1550.2191455814577 166.35602569580078,1550.2191455814577"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-3pRi8M4xQXsehkdfUNtYLy2-uQFzD_ryd-8Dr1ppjorYJz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M11.356025695800781,1550.2191455814577 C-39.0420624505052,1550.2191455814577 -39.0420624505052,1550.2191455814577 -89.44015059681118,1550.2191455814577"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-uQFzD_ryd-8Dr1ppjorYJy2-LC5aTmUKNiw9RuSUt3fSEz2"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M211 1684.1321590449484L231 1684.1321590449484L 346.5,1684.1321590449484Q 351.5,1684.1321590449484 351.5,1689.1321590449484L351.5 2022.9719489680733L351.5 2042.9719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-p--uEm6klLx_hKxKJiXE5z2-hDFYlGFYwcwWXLmrxodFXw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,2067.4719489680733 522.0707860146841,2067.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-I_NfmDcBph8-oyFVFTknLy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,1908.4719489680733 522.0707860146841,1908.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-hkjYvLoVt9xKDzubm0Jy3y1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,1961.4719489680733 522.0707860146841,1961.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-rVrwaioGURvrqNBufF2djy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,2014.4719489680733 522.0707860146841,2014.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-x1i3qWFtNNjd00-kAvFHwy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,2120.4719489680733 522.0707860146841,2120.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-eSZq74lROh5lllLyTBK5ay1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,2173.4719489680733 522.0707860146841,2173.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-Q0fKphqmPwjTD0dhqiP6Ky1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5,2067.4719489680733 C473.28539300734207,2067.4719489680733 473.28539300734207,2226.4719489680733 522.0707860146841,2226.4719489680733"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-hDFYlGFYwcwWXLmrxodFXz2-IwMOTpsYHApdvHZOhXtIwy1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M138.5,2275.4719489680733 C65.65165316132999,2275.4719489680733 65.65165316132999,2275.713852028059 -7.196693677340022,2275.713852028059"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-THlzcZTNnPGLRiHPWT-Jvy2-PtJ7-v1VCLsyaWWYHYujVz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.8 8"></path>
+    <path
+        d="M424.5 2275.4719489680733L444.5 2275.4719489680733L 615.2929647384103,2275.4719489680733Q 620.2929647384103,2275.4719489680733 620.2929647384103,2280.4719489680733L620.2929647384103 2938.0321887577434L620.2929647384103 2958.0321887577434"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-THlzcZTNnPGLRiHPWT-Jvz2-DYkdM_L7T2GcTPAoZNnURw1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <path
+        d="M620.2929647384103 3007.0321887577434L620.2929647384103 3027.0321887577434L 620.2929647384103,3617.2516539612006Q 620.2929647384103,3622.2516539612006 615.2929647384103,3622.2516539612006L378.32954695919216 3622.2516539612006L358.32954695919216 3622.2516539612006"
+        fill="none" stroke="#38bdf8" stroke-width="3.5"
+        data-edge-id="reactflow__edge-DYkdM_L7T2GcTPAoZNnURx2-0vLaVNJaJSHZ_bHli6Qzsz1"
+        stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"></path>
+    <g data-node-id="9_t9UR6FVSn41Ha8kfbyJ" data-type="section">
+        <rect x="-71.21981288497383" y="3318.1371372731005" width="274.3" height="199.3" rx="5"
+            fill="transparent" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-72.56981288497383" y="3308.7871372731006" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="2dBw7KwXyXzZAZUSw0EAy" data-type="section">
+        <rect x="199.46213811444724" y="3047.3496104690043" width="281.3" height="471.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="198.11213811444725" y="3037.9996104690044" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="yy2gnfWzDpMa1KChmfrgy" data-type="section">
+        <rect x="-70.28171528418139" y="3046.8683671746803" width="270.3" height="252.3" rx="5"
+            fill="transparent" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-71.63171528418138" y="3037.5183671746804" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="IG4lMqEfFCgQyz3tyiGgk" data-type="section">
+        <rect x="-349.86273166220633" y="3046.1340884377796" width="280.3" height="252.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-351.21273166220635" y="3036.7840884377797" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="iCaCrvC5uord0zs0UtP4a" data-type="vertical">
+        <line x1="209" y1="2288.4915694361566" x2="209" y2="2353.4915694361566"
+            style="stroke-linecap: round; stroke-width: 3.65; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="wM_Z9VLxO_vpwR1Kfx_qK" data-type="vertical">
+        <line x1="353" y1="2288.4915694361566" x2="353" y2="2353.4915694361566"
+            style="stroke-linecap: round; stroke-width: 3.65; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="FT5tOhtkEXCcUj3xRKsVW" data-type="section">
+        <rect x="-339.84669367734" y="2277.063852028059" width="331.3" height="625.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-341.19669367734" y="2267.713852028059" text-anchor="left" dominant-baseline="auto"
+            font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g><!-- Removed Other Roadmaps &amp; Footer section -->
+    <g data-node-id="HAkZP9cC1VtsnANNLNKn2" data-type="section">
+        <rect x="251.1429647384103" y="2364.8415694361565" width="283.3" height="565.3" rx="5"
+            fill="#121318" stroke="#818cf8" stroke-width="2.7"></rect>
+        <text x="249.79296473841032" y="2355.4915694361566" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="-0XsGJCcC8hIaPgNPMsoC" data-type="vertical">
+        <line x1="34.35602569580078" y1="1707.6321590449484" x2="34.35602569580078"
+            y2="1757.6321590449484"
+            style="stroke-linecap: round; stroke-width: 3.75; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="gvSx-FcbHjuuSYICrv2BW" data-type="vertical">
+        <line x1="155.0499950268134" y1="1708.6321590449484" x2="155.0499950268134"
+            y2="1758.6321590449484"
+            style="stroke-linecap: round; stroke-width: 3.75; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="ii6jsjup_8pRe5mBK0iJt" data-type="vertical">
+        <line x1="89.5" y1="1575.3071977542106" x2="89.5" y2="1660.3071977542106"
+            style="stroke-linecap: round; stroke-width: 3.75; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="O3b90NuLijJq9a-WuPXDs" data-type="section">
+        <rect x="-301.7483379795378" y="1582.9821741814685" width="211.3" height="123.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-303.0983379795378" y="1573.6321741814686" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="rLSI7a7h09MxAXM86LfpN" data-type="section">
+        <rect x="503.8755635517132" y="1482.9821590449483" width="248.3" height="328.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="502.52556355171316" y="1473.6321590449484" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="vwomvb6mMBiKcd9jg7iWI" data-type="section">
+        <rect x="503.8755635517132" y="1221.9653077184119" width="248.3" height="267.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="502.52556355171316" y="1212.615307718412" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="fXbUXsM1KbLqTyeOIGMJN" data-type="horizontal">
+        <line x1="-94.44015059681118" y1="1153.7994626720824" x2="-24.44015059681118"
+            y2="1153.7994626720824"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="Abp4pD1x7gM8zFInV-6SK" data-type="section">
+        <rect x="-301.09015059681116" y="892.6222684546689" width="206.3" height="267.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-302.4401505968112" y="883.2722684546688" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="FWDXTm_Fu7E2X0r6L4xkf" data-type="section">
+        <rect x="-301.333453649206" y="1152.9427435005693" width="206.3" height="327.3" rx="5"
+            fill="#121318" stroke="#0d0d0d" stroke-width="2.7"></rect>
+        <text x="-302.683453649206" y="1143.5927435005694" text-anchor="left"
+            dominant-baseline="auto" font-size="14" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="FwGeTZ0ItXYI9Nn5skyx0" data-type="vertical">
+        <line x1="303.38281941246055" y1="845.4632786581586" x2="303.38281941246055"
+            y2="1047.4632786581587"
+            style="stroke-linecap: round; stroke-width: 3.75; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="JTHRP_HfSOwmqJErt9tGB" data-type="horizontal">
+        <line x1="351.3560256958008" y1="576.171875" x2="431.3560256958008" y2="576.171875"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="bCRi5W6CHyle35zUo56er" data-type="horizontal">
+        <line x1="23.85602569580078" y1="576.171875" x2="118.85602569580078" y2="576.171875"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="urVudVWogiwLJMybuf7f8" data-type="section">
+        <rect x="430.2060256958008" y="553.021875" width="325.3" height="203.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="428.8560256958008" y="543.671875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="sM7epahS3ZKtTKcpC7aYw" data-type="section">
+        <rect x="-301.7939743041992" y="501.521875" width="163.3" height="143.3" rx="5"
+            fill="#121318" stroke="#38bdf8" stroke-width="2.7"></rect>
+        <text x="-303.1439743041992" y="492.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="FguoNXuSg-7m3z5dp0fp6" data-type="horizontal">
+        <line x1="21.361812728006612" y1="397.87833957831333" x2="130.3618127280066"
+            y2="397.87833957831333"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="MRD8SlWGmk8hoaZL6U690" data-type="section">
+        <rect x="-303.28818727199337" y="261.750748222349" width="324.3" height="160.3" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"></rect>
+        <text x="-304.6381872719934" y="252.40074822234897" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="iogwMmOvub2ZF4zgg6WyF" data-type="title" data-title="System Design">
+        <text x="229" y="107.40074822234891" text-anchor="middle" dominant-baseline="middle"
+            font-size="28" fill="#f8fafc">
+            <tspan>System Design</tspan>
+        </text>
+    </g>
+    <g data-node-id="_hYN0gEi9BL24nptEtXWU" data-type="topic" data-title="Introduction"
+        data-parent-id="iogwMmOvub2ZF4zgg6WyF" data-parent-title="System Design">
+        <rect x="106.85" y="215.72833957831332" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="241.02833957831334" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Introduction</tspan>
+        </text>
+    </g>
+    <g data-node-id="idLHBxhvcIqZTqmh_E8Az" data-type="subtopic" data-title="What is System Design?"
+        data-parent-id="_hYN0gEi9BL24nptEtXWU" data-parent-title="Introduction">
+        <rect x="434.1833333333334" y="189.35" width="305.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="586.8333333333334" y="214.65" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>What is System Design?</tspan>
+        </text>
+    </g>
+    <g data-node-id="os3Pa6W9SSNEzgmlBbglQ" data-type="subtopic"
+        data-title="How to approach System Design?" data-parent-id="_hYN0gEi9BL24nptEtXWU"
+        data-parent-title="Introduction">
+        <rect x="434.1833333333334" y="243.35" width="305.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="586.8333333333334" y="268.65" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>How to approach System Design?</tspan>
+        </text>
+    </g>
+    <g data-node-id="Yj8mGmDmELssP8D_Ujh0F" data-type="vertical">
+        <line x1="229" y1="-24.59925177765109" x2="229" y2="68.40074822234891"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="e_15lymUjFc6VWqzPnKxG" data-type="topic"
+        data-title="Performance vs Scalability">
+        <rect x="106.85" y="268.72833957831335" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="294.0283395783133" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Performance vs Scalability</tspan>
+        </text>
+    </g>
+    <g data-node-id="O3wAHLnzrkvLWr4afHDdr" data-type="topic" data-title="Latency vs Throughput">
+        <rect x="106.85" y="321.72833957831335" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="347.0283395783133" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Latency vs Throughput</tspan>
+        </text>
+    </g>
+    <g data-node-id="uJc27BNAuP321HQNbjftn" data-type="topic"
+        data-title="Availability vs Consistency">
+        <rect x="106.85" y="374.72833957831335" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="400.0283395783133" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Availability vs Consistency</tspan>
+        </text>
+    </g>
+    <g data-node-id="tcGdVQsCEobdV9hgOq3eG" data-type="subtopic" data-title="CAP Theorem">
+        <rect x="-293.28818727199337" y="364.72833957831335" width="302.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-142.1381872719934" y="390.0283395783133" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>CAP Theorem</tspan>
+        </text>
+    </g>
+    <g data-node-id="m4xqKqnCvrCc13oO86z1h" data-type="label">
+        <text x="-284.6381872719934" y="300" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>AP - Availability + Partition Tolerance</tspan>
+        </text>
+    </g>
+    <g data-node-id="2b5j0CJbR1NahDu9VmB6F" data-type="label">
+        <text x="-284.6381872719934" y="340.87833957831333" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan>CP - Consistency + Partition Tolerance</tspan>
+        </text>
+    </g>
+    <g data-node-id="GHe8V-REu1loRpDnHbyUn" data-type="topic" data-title="Consistency Patterns">
+        <rect x="106.85" y="427.72833957831335" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="453.0283395783133" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Consistency Patterns</tspan>
+        </text>
+    </g>
+    <g data-node-id="EKD5AikZtwjtsEYRPJhQ2" data-type="subtopic" data-title="Weak Consistency"
+        data-parent-id="GHe8V-REu1loRpDnHbyUn" data-parent-title="Consistency Patterns">
+        <rect x="456.7060256958008" y="375.021875" width="260.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="586.8560256958008" y="400.321875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Weak Consistency</tspan>
+        </text>
+    </g>
+    <g data-node-id="rRDGVynX43inSeQ9lR_FS" data-type="subtopic" data-title="Eventual Consistency"
+        data-parent-id="GHe8V-REu1loRpDnHbyUn" data-parent-title="Consistency Patterns">
+        <rect x="456.7060256958008" y="428.021875" width="260.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="586.8560256958008" y="453.321875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Eventual Consistency</tspan>
+        </text>
+    </g>
+    <g data-node-id="JjB7eB8gdRCAYf5M0RcT7" data-type="subtopic" data-title="Strong Consistency"
+        data-parent-id="GHe8V-REu1loRpDnHbyUn" data-parent-title="Consistency Patterns">
+        <rect x="456.6833333333334" y="482.021875" width="260.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="586.8333333333334" y="507.321875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Strong Consistency</tspan>
+        </text>
+    </g>
+    <g data-node-id="ezptoTqeaepByegxS5kHL" data-type="topic" data-title="Availability Patterns"
+        data-parent-id="GHe8V-REu1loRpDnHbyUn" data-parent-title="Consistency Patterns">
+        <rect x="106.85" y="553.021875" width="244.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="229" y="578.321875" text-anchor="middle" dominant-baseline="middle" font-size="17"
+            fill="#f8fafc">
+            <tspan>Availability Patterns</tspan>
+        </text>
+    </g>
+    <g data-node-id="L_jRfjvMGjFbHEbozeVQl" data-type="subtopic" data-title="Fail-Over">
+        <rect x="-289.2939743041992" y="584.521875" width="138.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-220.14397430419922" y="609.821875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Fail-Over</tspan>
+        </text>
+    </g>
+    <g data-node-id="d_Cg6Zjyf2HEs0l5cpX8P" data-type="label">
+        <text x="-271.6439743041992" y="535.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>Active - Active</tspan>
+        </text>
+    </g>
+    <g data-node-id="OUz9JOof4kkNAIsTzklS3" data-type="label">
+        <text x="-277.6439743041992" y="566.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>Active - Passive</tspan>
+        </text>
+    </g>
+    <g data-node-id="vJkqOyqXGa-aRjx3M1H-K" data-type="section">
+        <rect x="-139.79397430419922" y="501.521875" width="163.3" height="143.3" rx="5"
+            fill="#121318" stroke="#38bdf8" stroke-width="2.7"></rect>
+        <text x="-141.14397430419922" y="492.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan></tspan>
+        </text>
+    </g>
+    <g data-node-id="0RQ5jzZKdadYY0h_QZ0Bb" data-type="subtopic" data-title="Replication">
+        <rect x="-127.29397430419922" y="584.521875" width="138.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-58.14397430419922" y="609.821875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Replication</tspan>
+        </text>
+    </g>
+    <g data-node-id="mKV71c9XnnRbgVlmwlsbw" data-type="label">
+        <text x="-111.14397430419922" y="535.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>Master - Slave</tspan>
+        </text>
+    </g>
+    <g data-node-id="K8xJZfEGkwOFcqb7CRJ7f" data-type="label">
+        <text x="-117.64397430419922" y="566.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>Master - Master</tspan>
+        </text>
+    </g>
+    <g data-node-id="uHdrZllrZFAnVkwIB3y5-" data-type="subtopic"
+        data-title="Availability in Numbers">
+        <rect x="442.7060256958008" y="697.271875" width="301.3" height="47.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="593.3560256958008" y="723.071875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Availability in Numbers</tspan>
+        </text>
+    </g>
+    <g data-node-id="0mI68m25Zrhj6Uoc1om2B" data-type="label">
+        <text x="455.3560256958008" y="595.671875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>99.9% Availability - three 9s</tspan>
+        </text>
+    </g>
+    <g data-node-id="rgadr3yf8Xq_1kCEJ0exf" data-type="label">
+        <text x="455.3560256958008" y="635.421875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>99.99% Availability - four 9s</tspan>
+        </text>
+    </g>
+    <g data-node-id="XJrLBec_U4QXa7IOecFbL" data-type="label">
+        <text x="455.3560256958008" y="675.171875" text-anchor="left" dominant-baseline="auto"
+            font-size="17" fill="#f8fafc">
+            <tspan>Availability in Parallel vs Sequence</tspan>
+        </text>
+    </g>
+    <g data-node-id="DOESIlBThd_wp2uOSd_CS" data-type="topic" data-title="Background Jobs"
+        data-parent-id="ezptoTqeaepByegxS5kHL" data-parent-title="Availability Patterns">
+        <rect x="-37.10000497318659" y="710.021875" width="216.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="71.0499950268134" y="735.321875" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Background Jobs</tspan>
+        </text>
+    </g>
+    <g data-node-id="NEsPjQifNDlZJE-2YLVl1" data-type="subtopic" data-title="Event-Driven"
+        data-parent-id="DOESIlBThd_wp2uOSd_CS" data-parent-title="Background Jobs">
+        <rect x="-299.46234738738747" y="683.9259021485857" width="184.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-207.3123473873875" y="709.2259021485856" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Event-Driven</tspan>
+        </text>
+    </g>
+    <g data-node-id="zoViI4kzpKIxpU20T89K_" data-type="subtopic" data-title="Schedule Driven"
+        data-parent-id="DOESIlBThd_wp2uOSd_CS" data-parent-title="Background Jobs">
+        <rect x="-299.46234738738747" y="736.9259021485857" width="184.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-207.3123473873875" y="762.2259021485856" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Schedule Driven</tspan>
+        </text>
+    </g>
+    <g data-node-id="2gRIstNT-fTkv5GZ692gx" data-type="subtopic" data-title="Returning Results"
+        data-parent-id="zoViI4kzpKIxpU20T89K_" data-parent-title="Schedule Driven">
+        <rect x="-299.46234738738747" y="809.9003059007614" width="184.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-207.3123473873875" y="835.2003059007614" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Returning Results</tspan>
+        </text>
+    </g>
+    <g data-node-id="Uk6J8JRcKVEFz4_8rLfnQ" data-type="topic" data-title="Domain Name System"
+        data-parent-id="DOESIlBThd_wp2uOSd_CS" data-parent-title="Background Jobs">
+        <rect x="-37.10000497318659" y="809.9003059007614" width="216.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="71.0499950268134" y="835.2003059007614" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Domain Name System</tspan>
+        </text>
+    </g>
+    <g data-node-id="O730v5Ww3ByAiBSs6fwyM" data-type="topic" data-title="Content Delivery Networks"
+        data-parent-id="Uk6J8JRcKVEFz4_8rLfnQ" data-parent-title="Domain Name System">
+        <rect x="239.85" y="809.9003059007614" width="259.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="369.5" y="835.2003059007614" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Content Delivery Networks</tspan>
+        </text>
+    </g>
+    <g data-node-id="uIerrf_oziiLg-KEyz8WM" data-type="subtopic" data-title="Push CDNs"
+        data-parent-id="O730v5Ww3ByAiBSs6fwyM" data-parent-title="Content Delivery Networks">
+        <rect x="573.5368989634624" y="839.8132786581587" width="180.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="663.6868989634623" y="865.1132786581586" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Push CDNs</tspan>
+        </text>
+    </g>
+    <g data-node-id="HkXiEMLqxJoQyAHav3ccL" data-type="subtopic" data-title="Pull CDNs"
+        data-parent-id="O730v5Ww3ByAiBSs6fwyM" data-parent-title="Content Delivery Networks">
+        <rect x="573.5368989634624" y="786.8132786581587" width="180.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="663.6868989634623" y="812.1132786581586" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Pull CDNs</tspan>
+        </text>
+    </g>
+    <g data-node-id="14KqLKgh090Rb3MDwelWY" data-type="topic" data-title="Load Balancers">
+        <rect x="239.85" y="1030.6494626720823" width="164.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="322" y="1055.9494626720825" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Load Balancers</tspan>
+        </text>
+    </g>
+    <g data-node-id="ocdcbhHrwjJX0KWgmsOL6" data-type="subtopic" data-title="LB vs Reverse Proxy"
+        data-parent-id="14KqLKgh090Rb3MDwelWY" data-parent-title="Load Balancers">
+        <rect x="503.6264858308477" y="924.6494626720824" width="248.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="627.7764858308476" y="949.9494626720824" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>LB vs Reverse Proxy</tspan>
+        </text>
+    </g>
+    <g data-node-id="urSjLyLTE5IIz0TFxMBWL" data-type="subtopic"
+        data-title="Load Balancing Algorithms" data-parent-id="14KqLKgh090Rb3MDwelWY"
+        data-parent-title="Load Balancers">
+        <rect x="503.6264858308477" y="977.6494626720824" width="248.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="627.7764858308476" y="1002.9494626720824" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Load Balancing Algorithms</tspan>
+        </text>
+    </g>
+    <g data-node-id="e69-JVbDj7dqV_p1j1kML" data-type="subtopic" data-title="Layer 7 Load Balancing"
+        data-parent-id="14KqLKgh090Rb3MDwelWY" data-parent-title="Load Balancers">
+        <rect x="503.6264858308477" y="1030.6494626720823" width="248.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="627.7764858308476" y="1055.9494626720825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Layer 7 Load Balancing</tspan>
+        </text>
+    </g>
+    <g data-node-id="MpM9rT1-_LGD7YbnBjqOk" data-type="subtopic" data-title="Layer 4 Load Balancing"
+        data-parent-id="14KqLKgh090Rb3MDwelWY" data-parent-title="Load Balancers">
+        <rect x="503.6264858308477" y="1083.6494626720823" width="248.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="627.7764858308476" y="1108.9494626720825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Layer 4 Load Balancing</tspan>
+        </text>
+    </g>
+    <g data-node-id="IkUCfSWNY-02wg2WCo1c6" data-type="subtopic" data-title="Horizontal Scaling"
+        data-parent-id="14KqLKgh090Rb3MDwelWY" data-parent-title="Load Balancers">
+        <rect x="503.6264858308477" y="1136.6494626720823" width="248.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="627.7764858308476" y="1161.9494626720825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Horizontal Scaling</tspan>
+        </text>
+    </g>
+    <g data-node-id="XXuzTrP5UNVwSpAk-tAGr" data-type="topic" data-title="Application Layer"
+        data-parent-id="14KqLKgh090Rb3MDwelWY" data-parent-title="Load Balancers">
+        <rect x="-37.10000497318659" y="1030.6494626720823" width="181.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="53.549995026813406" y="1055.9494626720825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Application Layer</tspan>
+        </text>
+    </g>
+    <g data-node-id="UKTiaHCzYXnrNw31lHriv" data-type="subtopic" data-title="Microservices">
+        <rect x="-37.10000497318659" y="891.3459916278779" width="181.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="53.549995026813406" y="916.6459916278778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Microservices</tspan>
+        </text>
+    </g>
+    <g data-node-id="Nt0HUWLOl4O77elF8Is1S" data-type="subtopic" data-title="Service Discovery"
+        data-parent-id="XXuzTrP5UNVwSpAk-tAGr" data-parent-title="Application Layer">
+        <rect x="-37.10000497318659" y="944.3459916278779" width="181.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="53.549995026813406" y="969.6459916278778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Service Discovery</tspan>
+        </text>
+    </g>
+    <g data-node-id="5FXwwRMNBhG7LT5ub6t2L" data-type="topic" data-title="Databases"
+        data-parent-id="XXuzTrP5UNVwSpAk-tAGr" data-parent-title="Application Layer">
+        <rect x="-37.10000497318659" y="1130.6494626720823" width="181.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="53.549995026813406" y="1155.9494626720825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Databases</tspan>
+        </text>
+    </g>
+    <g data-node-id="KLnpMR2FxlQkCHZP6-tZm" data-type="subtopic" data-title="SQL vs NoSQL"
+        data-parent-id="5FXwwRMNBhG7LT5ub6t2L" data-parent-title="Databases">
+        <rect x="-37.10000497318659" y="1223.1836109616788" width="181.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="53.549995026813406" y="1248.483610961679" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>SQL vs NoSQL</tspan>
+        </text>
+    </g>
+    <g data-node-id="dc-aIbBwUdlwgwQKGrq49" data-type="subtopic" data-title="Replication">
+        <rect x="-293.333453649206" y="1166.9427435005693" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-198.183453649206" y="1192.2427435005695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Replication</tspan>
+        </text>
+    </g>
+    <g data-node-id="FX6dcV_93zOfbZMdM_-li" data-type="subtopic" data-title="Sharding">
+        <rect x="-293.333453649206" y="1219.9427435005693" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-198.183453649206" y="1245.2427435005695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Sharding</tspan>
+        </text>
+    </g>
+    <g data-node-id="DGmVRI7oWdSOeIUn_g0rI" data-type="subtopic" data-title="Federation">
+        <rect x="-293.333453649206" y="1272.9427435005693" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-198.183453649206" y="1298.2427435005695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Federation</tspan>
+        </text>
+    </g>
+    <g data-node-id="Zp9D4--DgtlAjE2nIfaO_" data-type="subtopic" data-title="Denormalization">
+        <rect x="-293.333453649206" y="1325.9427435005693" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-198.183453649206" y="1351.2427435005695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Denormalization</tspan>
+        </text>
+    </g>
+    <g data-node-id="fY8zgbB13wxZ1CFtMSdZZ" data-type="subtopic" data-title="SQL Tuning">
+        <rect x="-293.333453649206" y="1378.9427435005693" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-198.183453649206" y="1404.2427435005695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>SQL Tuning</tspan>
+        </text>
+    </g>
+    <g data-node-id="uyrV_iIIQQvEDSUM9gt7H" data-type="label">
+        <text x="-229.183453649206" y="1461.5927435005694" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan>RDBMS</tspan>
+        </text>
+    </g>
+    <g data-node-id="KFtdmmce4bRkDyvFXZzLN" data-type="subtopic" data-title="Key-Value Store">
+        <rect x="-293.09015059681116" y="900.6222684546689" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-197.94015059681118" y="925.9222684546688" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Key-Value Store</tspan>
+        </text>
+    </g>
+    <g data-node-id="didEznSlVHqqlijtyOSr3" data-type="subtopic" data-title="Document Store">
+        <rect x="-293.09015059681116" y="953.6222684546689" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-197.94015059681118" y="978.9222684546688" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Document Store</tspan>
+        </text>
+    </g>
+    <g data-node-id="WHq1AdISkcgthaugE9uY7" data-type="subtopic" data-title="Wide Column Store">
+        <rect x="-293.09015059681116" y="1006.6222684546689" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-197.94015059681118" y="1031.922268454669" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Wide Column Store</tspan>
+        </text>
+    </g>
+    <g data-node-id="6RLgnL8qLBzYkllHeaI-Z" data-type="subtopic" data-title="Graph Databases">
+        <rect x="-293.09015059681116" y="1059.6222684546688" width="190.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-197.94015059681118" y="1084.922268454669" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Graph Databases</tspan>
+        </text>
+    </g>
+    <g data-node-id="de-uXrRy3XDwZbLyXXluK" data-type="label">
+        <text x="-224.44015059681118" y="1139.2232701331175" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan>NoSQL</tspan>
+        </text>
+    </g>
+    <g data-node-id="-X4g8kljgVBOBcf1DDzgi" data-type="topic" data-title="Caching"
+        data-parent-id="5FXwwRMNBhG7LT5ub6t2L" data-parent-title="Databases">
+        <rect x="239.85" y="1262.4653077184119" width="164.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="322" y="1287.765307718412" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="Bgqgl67FK56ioLNFivIsc" data-type="subtopic" data-title="Refresh Ahead">
+        <rect x="513.3755635517132" y="1231.676180649652" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1256.9761806496522" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Refresh Ahead</tspan>
+        </text>
+    </g>
+    <g data-node-id="vNndJ-MWetcbaF2d-3-JP" data-type="subtopic" data-title="Write-behind">
+        <rect x="513.3755635517132" y="1284.676180649652" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1309.9761806496522" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Write-behind</tspan>
+        </text>
+    </g>
+    <g data-node-id="RNITLR1FUQWkRbSBXTD_z" data-type="subtopic" data-title="Write-through">
+        <rect x="513.3755635517132" y="1337.676180649652" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1362.9761806496522" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Write-through</tspan>
+        </text>
+    </g>
+    <g data-node-id="bffJlvoLHFldS0CluWifP" data-type="subtopic" data-title="Cache Aside">
+        <rect x="513.3755635517132" y="1390.676180649652" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1415.9761806496522" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Cache Aside</tspan>
+        </text>
+    </g>
+    <g data-node-id="AUCyMMaN7s2OnCEMo2-Or" data-type="label">
+        <text x="590.5255635517132" y="1471.615307718412" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan>Strategies</tspan>
+        </text>
+    </g>
+    <g data-node-id="RHNRb6QWiGvCK3KQOPK3u" data-type="subtopic" data-title="Client Caching">
+        <rect x="515.8755635517132" y="1497.9821590449483" width="224.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1523.2821590449485" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Client Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="Kisvxlrjb7XnKFCOdxRtb" data-type="subtopic" data-title="CDN Caching">
+        <rect x="515.8755635517132" y="1550.9821590449483" width="224.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1576.2821590449485" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>CDN Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="o532nPnL-d2vXJn9k6vMl" data-type="subtopic" data-title="Web Server Caching">
+        <rect x="515.8755635517132" y="1603.9821590449483" width="224.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1629.2821590449485" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Web Server Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="BeIg4jzbij2cwc_a_VpYG" data-type="subtopic" data-title="Database Caching">
+        <rect x="515.8755635517132" y="1656.9821590449483" width="224.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1682.2821590449485" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Database Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="5Ux_JBDOkflCaIm4tVBgO" data-type="subtopic" data-title="Application Caching">
+        <rect x="515.8755635517132" y="1709.9821590449483" width="224.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="628.0255635517132" y="1735.2821590449485" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Application Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="84N4XY31PwXRntXX1sdCU" data-type="topic" data-title="Asynchronism"
+        data-parent-id="-X4g8kljgVBOBcf1DDzgi" data-parent-title="Caching">
+        <rect x="239.85" y="1378.9653077184119" width="164.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="322" y="1404.265307718412" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Asynchronism</tspan>
+        </text>
+    </g>
+    <g data-node-id="YiYRZFE_zwPMiCZxz9FnP" data-type="subtopic" data-title="Back Pressure"
+        data-parent-id="84N4XY31PwXRntXX1sdCU" data-parent-title="Asynchronism">
+        <rect x="-38.471155651437265" y="1325.919982048713" width="187.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="55.178844348562734" y="1351.2199820487133" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Back Pressure</tspan>
+        </text>
+    </g>
+    <g data-node-id="a9wGW_H1HpvvdYCXoS-Rf" data-type="subtopic" data-title="Task Queues"
+        data-parent-id="84N4XY31PwXRntXX1sdCU" data-parent-title="Asynchronism">
+        <rect x="-38.471155651437265" y="1378.919982048713" width="187.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="55.178844348562734" y="1404.2199820487133" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Task Queues</tspan>
+        </text>
+    </g>
+    <g data-node-id="37X1_9eCmkZkz5RDudE5N" data-type="subtopic" data-title="Message Queues"
+        data-parent-id="84N4XY31PwXRntXX1sdCU" data-parent-title="Asynchronism">
+        <rect x="-38.471155651437265" y="1431.919982048713" width="187.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="55.178844348562734" y="1457.2199820487133" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Message Queues</tspan>
+        </text>
+    </g>
+    <g data-node-id="8FbjRx2vPtjeayul0aczD" data-type="label">
+        <text x="563.5255635517132" y="1792.6321590449484" text-anchor="left"
+            dominant-baseline="auto" font-size="17" fill="#f8fafc">
+            <tspan>Types of Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="3ewsWpHDMS3XBucSnG3Ab" data-type="horizontal">
+        <line x1="404.5" y1="1285.615307718412" x2="503.5" y2="1285.615307718412"
+            style="stroke-linecap: round; stroke-width: 3.75; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-node-id="3pRi8M4xQXsehkdfUNtYL" data-type="topic" data-title="Idempotent Operations">
+        <rect x="239.85" y="1527.6571977542105" width="223.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="351.5" y="1552.9571977542107" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Idempotent Operations</tspan>
+        </text>
+    </g>
+    <g data-node-id="xqPpYbDLE8si-QW58dswv" data-type="vertical">
+        <line x1="322" y1="1426.615307718412" x2="322" y2="1527.615307718412"
+            style="stroke-linecap: round; stroke-width: 3.65; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="uQFzD_ryd-8Dr1ppjorYJ" data-type="topic" data-title="Communication"
+        data-parent-id="3pRi8M4xQXsehkdfUNtYL" data-parent-title="Idempotent Operations">
+        <rect x="12.706025695800781" y="1527.0691455814576" width="152.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="88.85602569580078" y="1552.3691455814578" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Communication</tspan>
+        </text>
+    </g>
+    <g data-node-id="I_nR6EwjNXSG7_hw-_VhX" data-type="subtopic" data-title="HTTP">
+        <rect x="-301.09015059681116" y="1527.0691455814576" width="73.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-264.4401505968112" y="1552.3691455814578" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>HTTP</tspan>
+        </text>
+    </g>
+    <g data-node-id="2nF5uC6fYKbf0RFgGNHiP" data-type="subtopic" data-title="TCP">
+        <rect x="-222.59015059681118" y="1527.0691455814576" width="63.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-190.94015059681118" y="1552.3691455814578" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>TCP</tspan>
+        </text>
+    </g>
+    <g data-node-id="LC5aTmUKNiw9RuSUt3fSE" data-type="subtopic" data-title="UDP"
+        data-parent-id="uQFzD_ryd-8Dr1ppjorYJ" data-parent-title="Communication">
+        <rect x="-154.09015059681118" y="1527.0691455814576" width="63.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-122.44015059681118" y="1552.3691455814578" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>UDP</tspan>
+        </text>
+    </g>
+    <g data-node-id="ixqucoAkgnphWYAFnsMe-" data-type="subtopic" data-title="RPC">
+        <rect x="-292.5357859406101" y="1593.340516401245" width="83.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-250.8857859406101" y="1618.6405164012451" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>RPC</tspan>
+        </text>
+    </g>
+    <g data-node-id="6-bgmfDTAQ9zABhpmVoHV" data-type="subtopic" data-title="REST">
+        <rect x="-292.5357859406101" y="1646.340516401245" width="83.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-250.8857859406101" y="1671.6405164012451" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>REST</tspan>
+        </text>
+    </g>
+    <g data-node-id="Hw2v1rCYn24qxBhhmdc28" data-type="subtopic" data-title="gRPC">
+        <rect x="-202.9336423217721" y="1595.0513893324853" width="98.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-153.7836423217721" y="1620.3513893324855" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>gRPC</tspan>
+        </text>
+    </g>
+    <g data-node-id="jwv2g2Yeq-6Xv5zSd746R" data-type="subtopic" data-title="GraphQL">
+        <rect x="-202.9336423217721" y="1647.1098863893128" width="98.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-153.7836423217721" y="1672.409886389313" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>GraphQL</tspan>
+        </text>
+    </g>
+    <g data-node-id="p--uEm6klLx_hKxKJiXE5" data-type="topic" data-title="Performance Antipatterns">
+        <rect x="-30.65" y="1660.9821590449483" width="240.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="89.5" y="1686.2821590449485" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Performance Antipatterns</tspan>
+        </text>
+    </g>
+    <g data-node-id="hxiV2uF7tvhZKe4K-4fTn" data-type="subtopic" data-title="Busy Database">
+        <rect x="97.52222469280483" y="1739.9454266172365" width="173.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="184.17222469280483" y="1765.2454266172367" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Busy Database</tspan>
+        </text>
+    </g>
+    <g data-node-id="i_2M3VloG-xTgWDWp4ngt" data-type="subtopic" data-title="Busy Frontend">
+        <rect x="97.52222469280483" y="1792.9454266172365" width="173.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="184.17222469280483" y="1818.2454266172367" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Busy Frontend</tspan>
+        </text>
+    </g>
+    <g data-node-id="0IzQwuYi_E00bJwxDuw2B" data-type="subtopic" data-title="Chatty I/O">
+        <rect x="97.52222469280483" y="1845.9454266172365" width="173.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="184.17222469280483" y="1871.2454266172367" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Chatty I/O</tspan>
+        </text>
+    </g>
+    <g data-node-id="6u3XmtJFWyJnyZUnJcGYb" data-type="subtopic" data-title="Extraneous Fetching">
+        <rect x="-149.61939176792688" y="1953.5482537006028" width="240.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-29.46939176792688" y="1978.848253700603" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Extraneous Fetching</tspan>
+        </text>
+    </g>
+    <g data-node-id="lwMs4yiUHF3nQwcvauers" data-type="subtopic" data-title="Improper Instantiation">
+        <rect x="-149.61939176792688" y="1741.5482537006028" width="240.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-29.46939176792688" y="1766.848253700603" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Improper Instantiation</tspan>
+        </text>
+    </g>
+    <g data-node-id="p1QhCptnwzTGUXVMnz_Oz" data-type="subtopic" data-title="Monolithic Persistence">
+        <rect x="-149.61939176792688" y="1794.5482537006028" width="240.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-29.46939176792688" y="1819.848253700603" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Monolithic Persistence</tspan>
+        </text>
+    </g>
+    <g data-node-id="klvHk1_e03Jarn5T46QNi" data-type="subtopic" data-title="No Caching">
+        <rect x="97.52222469280483" y="1951.9454266172365" width="173.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="184.17222469280483" y="1977.2454266172367" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>No Caching</tspan>
+        </text>
+    </g>
+    <g data-node-id="r7uQxmurvfsYtTCieHqly" data-type="subtopic" data-title="Noisy Neighbor">
+        <rect x="-149.61939176792688" y="1847.5482537006028" width="240.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-29.46939176792688" y="1872.848253700603" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Noisy Neighbor</tspan>
+        </text>
+    </g>
+    <g data-node-id="LNmAJmh2ndFtOQIpvX_ga" data-type="subtopic" data-title="Retry Storm">
+        <rect x="97.52222469280483" y="1898.9454266172365" width="173.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="184.17222469280483" y="1924.2454266172367" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Retry Storm</tspan>
+        </text>
+    </g>
+    <g data-node-id="Ihnmxo_bVgZABDwg1QGGk" data-type="subtopic" data-title="Synchronous I/O">
+        <rect x="-149.61939176792688" y="1900.5482537006028" width="240.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-29.46939176792688" y="1925.848253700603" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Synchronous I/O</tspan>
+        </text>
+    </g>
+    <g data-node-id="hDFYlGFYwcwWXLmrxodFX" data-type="topic" data-title="Monitoring"
+        data-parent-id="p--uEm6klLx_hKxKJiXE5" data-parent-title="Performance Antipatterns">
+        <rect x="279.85" y="2044.3219489680732" width="143.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="351.5" y="2069.6219489680734" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="hkjYvLoVt9xKDzubm0Jy3" data-type="subtopic" data-title="Health Monitoring"
+        data-parent-id="hDFYlGFYwcwWXLmrxodFX" data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="1885.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="1910.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Health Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="rVrwaioGURvrqNBufF2dj" data-type="subtopic"
+        data-title="Availability Monitoring" data-parent-id="hDFYlGFYwcwWXLmrxodFX"
+        data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="1938.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="1963.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Availability Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="x1i3qWFtNNjd00-kAvFHw" data-type="subtopic" data-title="Performance Monitoring"
+        data-parent-id="hDFYlGFYwcwWXLmrxodFX" data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="1991.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="2016.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Performance Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="I_NfmDcBph8-oyFVFTknL" data-type="subtopic" data-title="Security Monitoring"
+        data-parent-id="hDFYlGFYwcwWXLmrxodFX" data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="2044.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="2069.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Security Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="eSZq74lROh5lllLyTBK5a" data-type="subtopic" data-title="Usage Monitoring"
+        data-parent-id="hDFYlGFYwcwWXLmrxodFX" data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="2097.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="2122.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Usage Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="Q0fKphqmPwjTD0dhqiP6K" data-type="subtopic" data-title="Instrumentation"
+        data-parent-id="hDFYlGFYwcwWXLmrxodFX" data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="2150.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="2175.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Instrumentation</tspan>
+        </text>
+    </g>
+    <g data-node-id="IwMOTpsYHApdvHZOhXtIw" data-type="subtopic"
+        data-title="Visualization &amp; Alerts" data-parent-id="hDFYlGFYwcwWXLmrxodFX"
+        data-parent-title="Monitoring">
+        <rect x="523.4207860146842" y="2203.3219489680732" width="229.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="638.0707860146841" y="2228.6219489680734" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Visualization &amp; Alerts</tspan>
+        </text>
+    </g>
+    <g data-node-id="8ZK2iHO4D3cONYu2JN74F" data-type="paragraph">
+        <rect x="-301.1901505968112" y="2040.2219489680733" width="463" height="137.5" rx="5"
+            fill="#121318" stroke="rgba(255,255,255,0.15)" stroke-width="2.5"></rect>
+        <text fill="#f8fafc">
+            <tspan x="-283.9401505968112" y="2068.9719489680733" dy="0" text-anchor="start"
+                dominant-baseline="middle" font-size="17">The design patterns given in this section
+                are of varying</tspan>
+            <tspan x="-283.9401505968112" y="2068.9719489680733" dy="25.5" text-anchor="start"
+                dominant-baseline="middle" font-size="17">importance. You don't need to master all
+                of them.</tspan>
+            <tspan x="-283.9401505968112" y="2068.9719489680733" dy="51" text-anchor="start"
+                dominant-baseline="middle" font-size="17">Simply get an overview of each and this
+                will give you</tspan>
+            <tspan x="-283.9401505968112" y="2068.9719489680733" dy="76.5" text-anchor="start"
+                dominant-baseline="middle" font-size="17">some insight into designing scalable
+                systems.</tspan>
+        </text>
+    </g>
+    <g data-node-id="THlzcZTNnPGLRiHPWT-Jv" data-type="topic" data-title="Cloud Design Patterns">
+        <rect x="139.85" y="2252.3219489680732" width="283.3" height="46.3" rx="5" fill="#6366f1"
+            stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="281.5" y="2277.6219489680734" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Cloud Design Patterns</tspan>
+        </text>
+    </g>
+    <g data-node-id="MPrL72ZLsxJeLKHHCIo3s" data-type="vertical">
+        <line x1="353" y1="2091.9719489680733" x2="353" y2="2252.9719489680733"
+            style="stroke-linecap: round; stroke-width: 3.65; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="dsWpta3WIBvv2K9pNVPo0" data-type="topic" data-title="Messaging">
+        <rect x="251.1429647384103" y="2340.3415694361565" width="283.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="392.7929647384103" y="2365.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Messaging</tspan>
+        </text>
+    </g>
+    <g data-node-id="VgvUWAC6JYFyPZKBRoEqf" data-type="subtopic" data-title="Sequential Convoy">
+        <rect x="262.14296473841034" y="2397.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2422.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Sequential Convoy</tspan>
+        </text>
+    </g>
+    <g data-node-id="uR1fU6pm7zTtdBcNgSRi4" data-type="subtopic"
+        data-title="Scheduling Agent Supervisor">
+        <rect x="262.14296473841034" y="2450.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2475.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Scheduling Agent Supervisor</tspan>
+        </text>
+    </g>
+    <g data-node-id="LncTxPg-wx8loy55r5NmV" data-type="subtopic"
+        data-title="Queue-Based Load Leveling">
+        <rect x="262.14296473841034" y="2503.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2528.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Queue-Based Load Leveling</tspan>
+        </text>
+    </g>
+    <g data-node-id="2ryzJhRDTo98gGgn9mAxR" data-type="subtopic" data-title="Publisher/Subscriber">
+        <rect x="262.14296473841034" y="2556.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2581.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Publisher/Subscriber</tspan>
+        </text>
+    </g>
+    <g data-node-id="DZcZEOi7h3u0744YhASet" data-type="subtopic" data-title="Priority Queue">
+        <rect x="262.14296473841034" y="2609.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2634.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Priority Queue</tspan>
+        </text>
+    </g>
+    <g data-node-id="siXdR3TB9-4wx_qWieJ5w" data-type="subtopic" data-title="Pipes and Filters">
+        <rect x="262.14296473841034" y="2662.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2687.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Pipes and Filters</tspan>
+        </text>
+    </g>
+    <g data-node-id="9Ld07KLOqP0ICtXEjngYM" data-type="subtopic" data-title="Competing Consumers">
+        <rect x="262.14296473841034" y="2715.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2740.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Competing Consumers</tspan>
+        </text>
+    </g>
+    <g data-node-id="aCzRgUkVBvtHUeLU6p5ZH" data-type="subtopic" data-title="Choreography">
+        <rect x="262.14296473841034" y="2768.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2793.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Choreography</tspan>
+        </text>
+    </g>
+    <g data-node-id="kl4upCnnZvJSf2uII1Pa0" data-type="subtopic" data-title="Claim Check">
+        <rect x="262.14296473841034" y="2821.3415694361565" width="264.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.2929647384103" y="2846.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Claim Check</tspan>
+        </text>
+    </g>
+    <g data-node-id="eNFNXPsFiryVxFe4unVxk" data-type="subtopic" data-title="Async Request Reply">
+        <rect x="263.14296473841034" y="2874.3415694361565" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="394.7929647384103" y="2899.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Async Request Reply</tspan>
+        </text>
+    </g>
+    <g data-node-id="W0cUCrhiwH_Nrzxw50x3L" data-type="topic" data-title="Data Management">
+        <rect x="20.56310958899096" y="2340.3415694361565" width="232.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="136.71310958899096" y="2365.6415694361567" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Data Management</tspan>
+        </text>
+    </g>
+    <g data-node-id="stZOcr8EUBOK_ZB48uToj" data-type="subtopic" data-title="Valet Key">
+        <rect x="28.56310958899096" y="2398.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2423.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Valet Key</tspan>
+        </text>
+    </g>
+    <g data-node-id="-lKq-LT7EPK7r3xbXLgwS" data-type="subtopic" data-title="Static Content Hosting">
+        <rect x="28.56310958899096" y="2451.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2476.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Static Content Hosting</tspan>
+        </text>
+    </g>
+    <g data-node-id="R6YehzA3X6DDo6oGBoBAx" data-type="subtopic" data-title="Sharding">
+        <rect x="28.56310958899096" y="2504.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2529.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Sharding</tspan>
+        </text>
+    </g>
+    <g data-node-id="WB7vQ4IJ0TPh2MbZvxP6V" data-type="subtopic" data-title="Materialized View">
+        <rect x="28.56310958899096" y="2557.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2582.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Materialized View</tspan>
+        </text>
+    </g>
+    <g data-node-id="AH0nVeVsfYOjcI3vZvcdz" data-type="subtopic" data-title="Index Table">
+        <rect x="28.56310958899096" y="2610.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2635.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Index Table</tspan>
+        </text>
+    </g>
+    <g data-node-id="7OgRKlwFqrk3XO2z49EI1" data-type="subtopic" data-title="Event Sourcing">
+        <rect x="28.56310958899096" y="2663.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2688.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Event Sourcing</tspan>
+        </text>
+    </g>
+    <g data-node-id="LTD3dn05c0ruUJW0IQO7z" data-type="subtopic" data-title="CQRS">
+        <rect x="28.56310958899096" y="2716.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2741.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>CQRS</tspan>
+        </text>
+    </g>
+    <g data-node-id="PK4V9OWNVi8StdA2N13X2" data-type="subtopic" data-title="Cache-Aside">
+        <rect x="28.56310958899096" y="2769.4336910533134" width="216.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="136.71310958899096" y="2794.7336910533136" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Cache-Aside</tspan>
+        </text>
+    </g>
+    <g data-node-id="PtJ7-v1VCLsyaWWYHYujV" data-type="topic"
+        data-title="Design &amp; Implementation" data-parent-id="THlzcZTNnPGLRiHPWT-Jv"
+        data-parent-title="Cloud Design Patterns">
+        <rect x="-340.84669367734" y="2252.563852028059" width="332.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="-174.69669367734002" y="2277.8638520280592" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Design &amp; Implementation</tspan>
+        </text>
+    </g>
+    <g data-node-id="VIbXf7Jh9PbQ9L-g6pHUG" data-type="subtopic" data-title="Strangler Fig">
+        <rect x="-332.84669367734" y="2309.563852028059" width="165.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-250.19669367734002" y="2334.8638520280592" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Strangler Fig</tspan>
+        </text>
+    </g>
+    <g data-node-id="izPT8NfJy1JC6h3i7GJYl" data-type="subtopic" data-title="Static Content Hosting">
+        <rect x="-332.84669367734" y="2362.563852028059" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.69669367734002" y="2387.8638520280592" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Static Content Hosting</tspan>
+        </text>
+    </g>
+    <g data-node-id="AAgOGrra5Yz3_eG6tD2Fx" data-type="subtopic" data-title="Sidecar">
+        <rect x="-160.84669367733997" y="2309.563852028059" width="144.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-88.69669367733997" y="2334.8638520280592" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Sidecar</tspan>
+        </text>
+    </g>
+    <g data-node-id="WkoFezOXLf1H2XI9AtBtv" data-type="subtopic" data-title="Pipes &amp; Filters">
+        <rect x="-332.84669367734" y="2470.222440135695" width="166.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-249.69669367734002" y="2495.522440135695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Pipes &amp; Filters</tspan>
+        </text>
+    </g>
+    <g data-node-id="beWKUIB6Za27yhxQwEYe3" data-type="subtopic" data-title="Leader Election">
+        <rect x="-332.84669367734" y="2415.779860708825" width="166.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-249.69669367734002" y="2441.079860708825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Leader Election</tspan>
+        </text>
+    </g>
+    <g data-node-id="LXH_mDlILqcyIKtMYTWqy" data-type="subtopic" data-title="Gateway Routing">
+        <rect x="-332.8466936773399" y="2524.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2550.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Gateway Routing</tspan>
+        </text>
+    </g>
+    <g data-node-id="0SOWAA8hrLM-WsG5k66fd" data-type="subtopic" data-title="Gateway Offloading">
+        <rect x="-332.8466936773399" y="2577.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2603.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Gateway Offloading</tspan>
+        </text>
+    </g>
+    <g data-node-id="bANGLm_5zR9mqMd6Oox8s" data-type="subtopic" data-title="Gateway Aggregation">
+        <rect x="-332.8466936773399" y="2630.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2656.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Gateway Aggregation</tspan>
+        </text>
+    </g>
+    <g data-node-id="BrgXwf7g2F-6Rqfjryvpj" data-type="subtopic" data-title="External Config Store">
+        <rect x="-332.8466936773399" y="2683.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2709.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>External Config Store</tspan>
+        </text>
+    </g>
+    <g data-node-id="ODjVoXnvJasPvCS2A5iMO" data-type="subtopic"
+        data-title="Compute Resource Consolidation">
+        <rect x="-332.8466936773399" y="2736.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2762.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Compute Resource Consolidation</tspan>
+        </text>
+    </g>
+    <g data-node-id="ivr3mh0OES5n86FI1PN4N" data-type="subtopic" data-title="CQRS">
+        <rect x="-159.34669367733997" y="2415.779860708825" width="141.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-88.69669367733997" y="2441.079860708825" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>CQRS</tspan>
+        </text>
+    </g>
+    <g data-node-id="n4It-lr7FFtSY83DcGydX" data-type="subtopic" data-title="Backends for Frontend">
+        <rect x="-332.8466936773399" y="2789.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2815.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Backends for Frontend</tspan>
+        </text>
+    </g>
+    <g data-node-id="4hi7LvjLcv8eR6m-uk8XQ" data-type="subtopic" data-title="Anti-Corruption Layer">
+        <rect x="-332.8466936773399" y="2842.806208798985" width="316.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-174.6966936773399" y="2868.1062087989853" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Anti-Corruption Layer</tspan>
+        </text>
+    </g>
+    <g data-node-id="Hja4YF3JcgM6CPwB1mxmo" data-type="subtopic" data-title="Ambassador">
+        <rect x="-159.34669367733997" y="2470.222440135695" width="141.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-88.69669367733997" y="2495.522440135695" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Ambassador</tspan>
+        </text>
+    </g>
+    <g data-node-id="DYkdM_L7T2GcTPAoZNnUR" data-type="topic" data-title="Reliability Patterns"
+        data-parent-id="THlzcZTNnPGLRiHPWT-Jv" data-parent-title="Cloud Design Patterns">
+        <rect x="528.1429647384103" y="2959.3821887577433" width="184.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="620.2929647384103" y="2984.6821887577435" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Reliability Patterns</tspan>
+        </text>
+    </g>
+    <g data-node-id="DOvQbApZ6k15FwOTAi9kP" data-type="horizontal">
+        <line x1="-348.2070352615897" y1="2982.5321887577434" x2="527.7929647384103"
+            y2="2982.5321887577434"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0;"></line>
+    </g>
+    <g data-node-id="Xzkvf4naveszLGV9b-8ih" data-type="topic" data-title="Availability">
+        <rect x="-350.86273166220633" y="3021.6340884377796" width="281.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="-210.21273166220635" y="3046.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Availability</tspan>
+        </text>
+    </g>
+    <g data-node-id="FPPJw-I1cw8OxKwmDh0dT" data-type="subtopic" data-title="Deployment Stamps">
+        <rect x="-342.86273166220633" y="3078.6340884377796" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-211.21273166220635" y="3103.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Deployment Stamps</tspan>
+        </text>
+    </g>
+    <g data-node-id="Ml9lPDGjRAJTHkBnX51Un" data-type="subtopic" data-title="Geodes">
+        <rect x="-342.86273166220633" y="3131.6340884377796" width="108.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-288.71273166220635" y="3156.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Geodes</tspan>
+        </text>
+    </g>
+    <g data-node-id="cNJQoMNZmxNygWAJIA8HI" data-type="subtopic"
+        data-title="Health Endpoint Monitoring">
+        <rect x="-342.86273166220633" y="3184.6340884377796" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-211.21273166220635" y="3209.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Health Endpoint Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="-M3Zd8w79sKBAY6_aJRE8" data-type="subtopic"
+        data-title="Queue-Based Load Leveling">
+        <rect x="-342.86273166220633" y="3237.6340884377796" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-211.21273166220635" y="3262.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Queue-Based Load Leveling</tspan>
+        </text>
+    </g>
+    <g data-node-id="6YVkguDOtwveyeP4Z1NL3" data-type="subtopic" data-title="Throttling">
+        <rect x="-226.09015059681118" y="3131.1340884377796" width="148.3" height="47.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-151.94015059681118" y="3156.93408843778" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Throttling</tspan>
+        </text>
+    </g>
+    <g data-node-id="wPe7Xlwqws7tEpTAVvYjr" data-type="topic" data-title="High Availability">
+        <rect x="-70.28171528418139" y="3022.3683671746803" width="270.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="64.86828471581862" y="3047.6683671746805" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>High Availability</tspan>
+        </text>
+    </g>
+    <g data-node-id="Ze471tPbAwlwZyU4oIzH9" data-type="subtopic" data-title="Deployment Stamps">
+        <rect x="-62.28171528418138" y="3079.3683671746803" width="254.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="64.86828471581862" y="3104.6683671746805" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Deployment Stamps</tspan>
+        </text>
+    </g>
+    <g data-node-id="6hOSEZJZ7yezVN67h5gmS" data-type="subtopic" data-title="Geodes">
+        <rect x="-62.28171528418138" y="3132.3683671746803" width="121.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="-1.6317152841813822" y="3157.6683671746805" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Geodes</tspan>
+        </text>
+    </g>
+    <g data-node-id="uK5o7NgDvr2pV0ulF0Fh9" data-type="subtopic"
+        data-title="Health Endpoint Monitoring">
+        <rect x="-62.28171528418138" y="3185.3683671746803" width="254.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="64.86828471581862" y="3210.6683671746805" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Health Endpoint Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="IR2_kgs2U9rnAJiDBmpqK" data-type="subtopic" data-title="Bulkhead">
+        <rect x="65.71828471581861" y="3132.8496104690043" width="126.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="128.86828471581862" y="3158.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Bulkhead</tspan>
+        </text>
+    </g>
+    <g data-node-id="D1OmCoqvd3-_af3u0ciHr" data-type="subtopic" data-title="Circuit Breaker">
+        <rect x="-62.28171528418138" y="3236.35" width="254.3" height="46.3" rx="5" fill="#1e2029"
+            stroke="rgba(255,255,255,0.15)" stroke-width="2.7" style="--hover-color: #f3c950"></rect>
+        <text x="64.86828471581862" y="3261.65" text-anchor="middle" dominant-baseline="middle"
+            font-size="17" fill="#f8fafc">
+            <tspan>Circuit Breaker</tspan>
+        </text>
+    </g>
+    <g data-node-id="wlAWMjxZF6yav3ZXOScxH" data-type="topic" data-title="Resiliency">
+        <rect x="199.46213811444724" y="3022.8496104690043" width="281.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="340.11213811444725" y="3048.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Resiliency</tspan>
+        </text>
+    </g>
+    <g data-node-id="PLn9TF9GYnPcbpTdDMQbG" data-type="subtopic" data-title="Bulkhead">
+        <rect x="209.46213811444724" y="3079.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3105.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Bulkhead</tspan>
+        </text>
+    </g>
+    <g data-node-id="O4zYDqvVWD7sMI27k_0Nl" data-type="subtopic" data-title="Circuit Breaker">
+        <rect x="209.46213811444724" y="3132.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3158.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Circuit Breaker</tspan>
+        </text>
+    </g>
+    <g data-node-id="MNlWNjrG8eh5OzPVlbb9t" data-type="subtopic"
+        data-title="Compensating Transaction">
+        <rect x="209.46213811444724" y="3185.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3211.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Compensating Transaction</tspan>
+        </text>
+    </g>
+    <g data-node-id="CKCNk3obx4u43rBqUj2Yf" data-type="subtopic"
+        data-title="Health Endpoint Monitoring">
+        <rect x="209.46213811444724" y="3238.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3264.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Health Endpoint Monitoring</tspan>
+        </text>
+    </g>
+    <g data-node-id="AJLBFyAsEdQYF6ygO0MmQ" data-type="subtopic" data-title="Leader Election">
+        <rect x="209.46213811444724" y="3291.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3317.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Leader Election</tspan>
+        </text>
+    </g>
+    <g data-node-id="NybkOwl1lgaglZPRJQJ_Z" data-type="subtopic"
+        data-title="Queue-Based Load Leveling">
+        <rect x="209.46213811444724" y="3344.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3370.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Queue-Based Load Leveling</tspan>
+        </text>
+    </g>
+    <g data-node-id="xX_9VGUaOkBYFH3jPjnww" data-type="subtopic" data-title="Retry ">
+        <rect x="209.46213811444724" y="3397.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3423.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Retry </tspan>
+        </text>
+    </g>
+    <g data-node-id="RTEJHZ26znfBLrpQPtNvn" data-type="subtopic"
+        data-title="Scheduler Agent Supervisor">
+        <rect x="209.46213811444724" y="3450.8496104690043" width="263.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="341.11213811444725" y="3476.1496104690045" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Scheduler Agent Supervisor</tspan>
+        </text>
+    </g>
+    <g data-node-id="ZvYpE6-N5dAtRDIwqcAu6" data-type="topic" data-title="Security">
+        <rect x="-71.21981288497383" y="3293.6371372731005" width="272.3" height="46.3" rx="5"
+            fill="#6366f1" stroke="#818cf8" stroke-width="2.7" style="--hover-color: #d6d700"></rect>
+        <text x="64.93018711502617" y="3318.9371372731007" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Security</tspan>
+        </text>
+    </g>
+    <g data-node-id="lHPl-kr1ArblR7bJeQEB9" data-type="subtopic" data-title="Federated Identity">
+        <rect x="-56.21981288497383" y="3350.6371372731005" width="244.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="65.93018711502617" y="3375.9371372731007" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Federated Identity</tspan>
+        </text>
+    </g>
+    <g data-node-id="DTQJu0AvgWOhMFcOYqzTD" data-type="subtopic" data-title="Gatekeeper">
+        <rect x="-56.21981288497383" y="3403.6371372731005" width="244.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="65.93018711502617" y="3428.9371372731007" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Gatekeeper</tspan>
+        </text>
+    </g>
+    <g data-node-id="VltZgIrApHOwZ8YHvdmHB" data-type="subtopic" data-title="Valet Key">
+        <rect x="-56.21981288497383" y="3456.6371372731005" width="244.3" height="46.3" rx="5"
+            fill="#1e2029" stroke="rgba(255,255,255,0.15)" stroke-width="2.7"
+            style="--hover-color: #f3c950"></rect>
+        <text x="65.93018711502617" y="3481.9371372731007" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#f8fafc">
+            <tspan>Valet Key</tspan>
+        </text>
+    </g>
+    <g data-node-id="0vLaVNJaJSHZ_bHli6Qzs" data-type="paragraph">
+        <rect x="-71.42045304080784" y="3566.0016539612006" width="431" height="112.5" rx="5"
+            fill="#2d2d2d" stroke="#38bdf8" stroke-width="2.5"></rect>
+        <text fill="#f8fafc">
+            <tspan x="142.82954695919216" y="3594.7516539612006" dy="0" text-anchor="middle"
+                dominant-baseline="middle" font-size="17">Visit the following relevant tracks to
+                learn more</tspan>
+        </text>
+    </g>
+    <g data-link="https://roadmap.sh/backend" data-node-id="OIcmPSbdsuWapb6HZ4BEi"
+        data-type="button">
+        <rect x="-58.762268267679836" y="3620.24731139431" width="129.3" height="46.3" rx="5"
+            fill="#4136D6" stroke="#4136D6" stroke-width="2.7"></rect>
+        <text x="5.887731732320162" y="3645.5473113943103" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#090a0f">
+            <tspan>Backend</tspan>
+        </text>
+    </g>
+    <g data-node-id="xi0QAi4kXm3-IFKgopnOP" data-type="vertical">
+        <line x1="144.83680999419494" y1="3681.8813239972997" x2="144.83680999419494"
+            y2="3766.8813239972997"
+            style="stroke-linecap: round; stroke-width: 3.5; stroke: #2B78E4; stroke-dasharray: 0.8 8;"></line>
+    </g>
+    <g data-link="https://roadmap.sh/software-architect" data-node-id="CH_K6mmFX_GdSzi2n1ID7"
+        data-type="button">
+        <rect x="76.23773173232016" y="3620.24731139431" width="157.3" height="46.3" rx="5"
+            fill="#4136D6" stroke="#4136D6" stroke-width="2.7"></rect>
+        <text x="154.88773173232016" y="3645.5473113943103" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#090a0f">
+            <tspan>Software Architect</tspan>
+        </text>
+    </g>
+    <g data-link="https://roadmap.sh/devops" data-node-id="-sFboM4eFUMVq1tlPl-fV" data-type="button">
+        <rect x="239.23773173232016" y="3620.24731139431" width="105.3" height="46.3" rx="5"
+            fill="#4136D6" stroke="#4136D6" stroke-width="2.7"></rect>
+        <text x="291.88773173232016" y="3645.5473113943103" text-anchor="middle"
+            dominant-baseline="middle" font-size="17" fill="#090a0f">
+            <tspan>DevOps</tspan>
+        </text>
+    </g>
+    
+ 
+
+</svg>

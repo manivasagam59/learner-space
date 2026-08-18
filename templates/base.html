@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Learner Space | Visual Roadmaps & Interactive Guides{% endblock %}</title>
+  <meta name="description" content="{% block description %} Interactive visual roadmaps and technical implementation guides for software engineering, system design, databases, frontend, and backend development.{% endblock %}">
+  
+  <!-- Google Fonts & Boxicons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="{{ url_for('index') }}" class="brand-logo">
+          <i class='bx bx-cube-alt'></i>
+          <span>LEARNER SPACE</span>
+        </a>
+
+        <!-- Navigation Action Buttons -->
+        <nav class="nav-actions">
+          <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+            <i class='bx bx-home-alt'></i> Home
+          </a>
+          <a href="{{ url_for('topics') }}" class="nav-link {% if request.endpoint == 'topics' %}active{% endif %}">
+            <i class='bx bx-grid-alt'></i> Posts
+          </a>
+          <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('admin') %}active{% endif %}">
+            <i class='bx bx-cog'></i> Admin
+          </a>
+          <button class="nav-btn-icon" id="savedCountBtn" onclick="openWishlistModal()" title="View & Manage Wishlist">
+            <i class='bx bx-bookmark'></i>
+            <span id="savedCount" style="font-size: 0.75rem; font-weight: 700; margin-left: 2px;">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Main Content Block -->
+  {% block content %}{% endblock %}
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <i class='bx bx-cube-alt' style="font-size: 1.4rem; color: var(--text-primary);"></i>
+          <span style="font-weight: 600; color: var(--text-primary);">Learner Space</span>
+          <span style="color: var(--text-dim);">| Interactive Roadmaps & Content</span>
+        </div>
+        <div>
+          Powered by Python, Flask & SQLite Database.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Wishlist & Bookmarks Manager Modal Overlay -->
+  <div id="wishlistModalOverlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div style="width: 100%; max-width: 560px; max-height: 85vh; background: #121318; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+      
+      <!-- Modal Header -->
+      <div style="padding: 1rem 1.4rem; background: #1a1c23; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <div style="width: 34px; height: 34px; border-radius: 6px; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+            <i class='bx bx-bookmark' style="font-size: 1.25rem;"></i>
+          </div>
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">My Wishlist & Saved Articles</h3>
+        </div>
+        <button type="button" onclick="closeWishlistModal()" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <!-- Wishlist Content Body -->
+      <div id="wishlistModalList" style="padding: 1.25rem; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+        <!-- Dynamically populated wishlist items -->
+      </div>
+
+      <!-- Modal Footer Bar -->
+      <div style="padding: 0.85rem 1.4rem; background: #14151b; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 0.8rem; color: var(--text-muted);" id="wishlistTotalText">0 saved items</span>
+        <button type="button" onclick="clearAllWishlistItems()" style="padding: 0.45rem 0.95rem; font-size: 0.8rem; font-weight: 600; border-radius: 6px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+          <i class='bx bx-trash'></i> Clear All
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Core Reusable Script -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

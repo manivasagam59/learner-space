@@ -1,0 +1,1398 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal - Topic & Post Management{% endblock %}
+
+{% block content %}
+<main class="container page-content">
+  
+  <!-- Admin Header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+    <div>
+      <div class="card-cat-badge" style="display: inline-block; margin-bottom: 0.5rem;">Admin Control Center</div>
+      <p style="color: var(--text-secondary); font-size: 0.95rem;">Manage Topics (Roadmaps) and Content Posts across your platform.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <button type="button" onclick="const m = document.getElementById('changeCredentialsModalOverlay'); if (m) m.style.display='flex';" style="padding: 0.50rem 1.1rem; font-size: 0.88rem; text-wrap: nowrap; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; transition: all 0.2s ease;">
+        <i class='bx bx-key'></i> Credentials
+      </button>
+      <a href="{{ url_for('logout') }}" style="padding: 0.50rem 1.2rem; font-size: 0.88rem; text-wrap: nowrap; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; transition: all 0.2s ease;">
+        <i class='bx bx-log-out'></i> Sign Out
+      </a>
+    </div>
+  </div>
+
+  <!-- Dashboard 2-Column Grid Layout -->
+  <div class="article-layout" style="grid-template-columns: 280px 1fr; gap: 2.5rem;">
+
+    <!-- Left Sidebar (Topics List) -->
+    <aside class="toc-sidebar" style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.25rem; overflow-x: hidden; overflow-y: auto;">
+      
+      <!-- Quick Actions -->
+      <div class="toc-title" style="margin-bottom: 0.75rem;">Quick Actions</div>
+      <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 2rem;">
+        <a href="{{ url_for('admin_dashboard', roadmap='all') }}" class="nav-link {% if selected_roadmap == 'all' %}active{% endif %}" style="width: 100%; justify-content: flex-start; text-decoration: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid {% if selected_roadmap == 'all' %}rgba(56, 189, 248, 0.4){% else %}transparent{% endif %}; background: {% if selected_roadmap == 'all' %}rgba(56, 189, 248, 0.12){% else %}transparent{% endif %}; color: {% if selected_roadmap == 'all' %}#38bdf8{% else %}var(--text-secondary){% endif %};">
+          <i class='bx bx-home-alt' style="font-size: 1.1rem; flex-shrink: 0;"></i> Home
+        </a>
+        
+        <button type="button" onclick="openParentTopicModal()" class="nav-link" style="width: 100%; justify-content: flex-start; cursor: pointer; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">
+          <i class='bx bx-map-alt' style="font-size: 1.1rem; flex-shrink: 0;"></i> Create Topic
+        </button>
+      </div>
+
+      <!-- Topics Section -->
+      <div class="toc-title" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+        <span>Topics</span>
+        <span style="font-size: 0.75rem; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-weight: 700;">{{ roadmaps|length }}</span>
+      </div>
+
+      <ul class="toc-list" style="margin: 0; padding: 0; list-style: none;">
+        {% for rm in roadmaps %}
+        <li style="display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; margin-bottom: 0.2rem;">
+          <a href="{{ url_for('admin_dashboard', roadmap=rm.slug) }}" class="{% if selected_roadmap == rm.slug %}active{% endif %}" style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; text-decoration: none; padding: 0.35rem 0.45rem; font-size: 0.82rem; border-radius: 6px;" title="{{ rm.title }}">
+            <span style="display: flex; align-items: center; gap: 0.35rem; min-width: 0; overflow: hidden; flex: 1;">
+              <i class='bx {{ rm.icon }}' style="color: #38bdf8; font-size: 0.95rem; flex-shrink: 0;"></i>
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 0.82rem;">{{ rm.title }}</span>
+            </span>
+            <span style="font-size: 0.68rem; padding: 0.08rem 0.35rem; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-weight: 600; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; margin-left: 0.25rem;">
+              {{ rm.topic_count }}
+            </span>
+          </a>
+          <div style="display: flex; align-items: center; gap: 0.1rem; flex-shrink: 0;">
+            <button type="button" onclick="editParentTopic({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}', '{{ rm.description|escape }}', '{{ rm.icon|escape }}')" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 0.88rem; padding: 0.15rem 0.2rem;" title="Edit Topic">
+              <i class='bx bx-edit-alt'></i>
+            </button>
+            <button type="button" onclick="deleteParentTopic({{ rm.id }}, '{{ rm.title|escape }}')" style="background: transparent; border: none; color: #f87171; cursor: pointer; font-size: 0.88rem; padding: 0.15rem 0.2rem;" title="Delete Topic">
+              <i class='bx bx-trash'></i>
+            </button>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+
+    </aside>
+
+    <!-- Right Main Panel -->
+    <div style="display: flex; flex-direction: column; gap: 1.75rem; min-width: 0;">
+      
+      {% if selected_roadmap == 'all' %}
+      <!-- Overview Statistics Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.15rem; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;">Available Topics</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: #c084fc; font-family: 'JetBrains Mono', monospace; margin-top: 0.2rem;">{{ stats.total_topics }}</div>
+          </div>
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); display: flex; align-items: center; justify-content: center; color: #c084fc; font-size: 1.35rem;">
+            <i class='bx bx-map-alt'></i>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.15rem; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;">Total Posts</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; font-family: 'JetBrains Mono', monospace; margin-top: 0.2rem;">{{ stats.total_posts }}</div>
+          </div>
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.35rem;">
+            <i class='bx bx-file'></i>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.15rem; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;">Published Posts</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: #4ade80; font-family: 'JetBrains Mono', monospace; margin-top: 0.2rem;">{{ stats.published_posts }}</div>
+          </div>
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(74, 222, 128, 0.15); border: 1px solid rgba(74, 222, 128, 0.3); display: flex; align-items: center; justify-content: center; color: #4ade80; font-size: 1.35rem;">
+            <i class='bx bx-check-circle'></i>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <!-- Available Topics List Overview -->
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-lg);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-light);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class='bx bx-list-ul' style="color: #c084fc; font-size: 1.25rem;"></i>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">Topics Overview</h3>
+          </div>
+          <button type="button" onclick="openParentTopicModal()" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: 6px; border: 1px solid rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.15); color: #c084fc; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem;">
+            <i class='bx bx-plus'></i> New Topic
+          </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          {% for rm in roadmaps %}
+          <div style="background: var(--bg-surface-active); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#38bdf8'" onmouseout="this.style.borderColor='var(--border-light)'">
+            
+            <div style="display: flex; align-items: center; gap: 0.85rem; flex: 1; min-width: 240px;">
+              <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.2rem; flex-shrink: 0;">
+                <i class='bx {{ rm.icon }}'></i>
+              </div>
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">{{ rm.title }}</span>
+                  <span style="font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 10px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-weight: 700; font-family: 'JetBrains Mono', monospace;">
+                    {{ rm.topic_count }} posts
+                  </span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px;">
+                  {{ rm.description or 'No topic description configured.' }}
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
+              <a href="{{ url_for('admin_dashboard', roadmap=rm.slug) }}" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-weight: 600;">
+                View Posts
+              </a>
+              <button type="button" onclick="openChildPostModal('{{ rm.slug }}')" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; color: #38bdf8; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;">
+                <i class='bx bx-plus-circle'></i> Post
+              </button>
+              <button type="button" onclick="openSvgEditorModal({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}')" style="background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; cursor: pointer; font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem;" title="Edit SVG Roadmap Graphic">
+                <i class='bx bx-code-alt'></i> Edit SVG
+              </button>
+              <button type="button" onclick="editParentTopic({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}', '{{ rm.description|escape }}', '{{ rm.icon|escape }}')" style="background: transparent; border: 1px solid var(--border-light); color: #888; cursor: pointer; font-size: 0.88rem; padding: 0.35rem 0.5rem; border-radius: 6px;" title="Edit Topic Meta">
+                <i class='bx bx-edit-alt'></i>
+              </button>
+            </div>
+
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if selected_roadmap != 'all' %}
+      <!-- Posts Table Box (Rendered only when a specific Topic track is selected) -->
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); height: fit-content;">
+      
+      <!-- Table Header Bar -->
+      <div style="padding: 1rem 1.5rem; background: var(--bg-surface-active); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <span style="font-weight: 700; font-size: 1.05rem; color: var(--text-primary);">
+            Posts in Topic: <span style="color: #38bdf8;">{{ selected_roadmap }}</span>
+          </span>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 0.82rem; color: var(--text-muted); margin-right: 0.5rem;" id="adminPageRange">Showing 1–10</span>
+          <button type="button" class="page-btn" id="adminPrevBtn" onclick="changeAdminPage(-1)" style="min-width: 34px; height: 34px; font-size: 0.85rem;" title="Previous Page">
+            <i class='bx bx-chevron-left'></i> Prev
+          </button>
+          <button type="button" class="page-btn" id="adminNextBtn" onclick="changeAdminPage(1)" style="min-width: 34px; height: 34px; font-size: 0.85rem;" title="Next Page">
+            Next <i class='bx bx-chevron-right'></i>
+          </button>
+          <button type="button" onclick="openChildPostModal('{{ selected_roadmap }}')" class="page-btn active" style="min-width: 34px; height: 34px; font-size: 1.15rem; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.15); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: var(--radius-sm); transition: all 0.2s ease;" title="Create New Post">
+            <i class='bx bx-plus-circle'></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts Table -->
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-medium); background: rgba(255, 255, 255, 0.02); color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="padding: 1rem 1.25rem;">ID</th>
+              <th style="padding: 1rem 1.25rem;">Post Title & Slug</th>
+              <th style="padding: 1rem 1.25rem;">Category</th>
+              <th style="padding: 1rem 1.25rem;">Status</th>
+              <th style="padding: 1rem 1.25rem; text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-secondary);">
+            {% for topic in topics %}
+            <tr class="admin-topic-row" style="border-bottom: 1px solid var(--border-light); transition: var(--transition-fast);" onmouseover="this.style.background='var(--bg-surface-hover)'" onmouseout="this.style.background='transparent'">
+              <td style="padding: 1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-muted);">#{{ topic.id }}</td>
+              <td style="padding: 1rem 1.25rem;">
+                <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">
+                  <i class='bx {{ topic.icon }}' style="margin-right: 0.35rem; color: #38bdf8;"></i> {{ topic.title }}
+                </div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                  <span>/topic/{{ topic.slug }}</span>
+                  {% if topic.roadmap_block %}
+                  <span style="font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 4px; background: rgba(168, 85, 247, 0.12); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);" title="Mapped SVG Roadmap Block">
+                    <i class='bx bx-link'></i> {{ topic.roadmap_block }}
+                  </span>
+                  {% endif %}
+                </div>
+              </td>
+              
+              <td style="padding: 1rem 1.25rem;">
+                <span class="card-cat-badge">{{ topic.category }}</span>
+              </td>
+              <td style="padding: 1rem 1.25rem;">
+                {% if topic.content and topic.is_upcoming == 0 %}
+                <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 0.2rem 0.55rem; border-radius: var(--radius-sm); border: 1px solid rgba(74, 222, 128, 0.25);">
+                  <i class='bx bx-check-circle'></i> Completed
+                </span>
+                {% else %}
+                <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 0.2rem 0.55rem; border-radius: var(--radius-sm); border: 1px solid rgba(251, 191, 36, 0.25);">
+                  <i class='bx bx-edit-alt'></i> Draft
+                </span>
+                {% endif %}
+              </td>
+              <td style="padding: 1rem 1.25rem; text-align: right;">
+                <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;">
+                  <button type="button" class="page-btn" style="min-width: 32px; height: 32px; font-size: 0.88rem; color: #c084fc; border-color: rgba(168, 85, 247, 0.35); background: rgba(168, 85, 247, 0.1);" onclick="openMapPostModal({{ topic.id }}, '{{ topic.title|escape }}', '{{ (topic.roadmap_slug or 'system-design')|escape }}', '{{ (topic.roadmap_block or '')|escape }}')" title="Map Post to Roadmap Block">
+                    <i class='bx bx-link-external'></i>
+                  </button>
+                  <a href="{{ url_for('topic_detail', slug=topic.slug) }}" target="_blank" class="page-btn" style="min-width: 32px; height: 32px; font-size: 0.85rem;" title="View Live Post">
+                    <i class='bx bx-show'></i>
+                  </a>
+                  <a href="{{ url_for('admin_edit_topic', topic_id=topic.id) }}" class="page-btn active" style="min-width: 32px; height: 32px; font-size: 0.85rem;" title="Edit Post Code & Content">
+                    <i class='bx bx-edit-alt'></i>
+                  </a>
+                  <button type="button" class="page-btn" style="min-width: 32px; height: 32px; font-size: 0.85rem; color: #f87171; border-color: rgba(248, 113, 113, 0.3);" onclick="deleteChildPost({{ topic.id }}, '{{ topic.title|escape }}')" title="Delete Post">
+                    <i class='bx bx-trash'></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" style="padding: 4rem 2rem; text-align: center;">
+                <i class='bx bx-file-blank' style="font-size: 2.75rem; color: var(--text-muted); display: block; margin-bottom: 0.65rem;"></i>
+                <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem;">No posts yet in this topic</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.15rem;">This topic doesn't have any posts yet. Create the first post!</div>
+                <button type="button" onclick="openChildPostModal('{{ selected_roadmap }}')" style="padding: 0.55rem 1.15rem; font-size: 0.85rem; font-weight: 700; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.15); color: #38bdf8; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class='bx bx-plus-circle'></i> Create First Post
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+    {% else %}
+    <!-- Dashboard Home Callout (Rendered on Home View) -->
+    <div style="padding: 3.5rem 2rem; text-align: center; background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+      <i class='bx bx-map-alt' style="font-size: 3.2rem; color: #38bdf8; margin-bottom: 0.85rem; display: block;"></i>
+      <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.4rem;">Select a Topic Track to Manage Posts</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem auto; line-height: 1.6;">
+        Choose a specific topic from the left sidebar or click <strong>View Posts</strong> on any topic card above to inspect, create, edit, and map posts for that roadmap.
+      </p>
+    </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+</main>
+
+<!-- Modal 1: TOPIC MODAL (Topic Name, Description, Icon, Roadmap SVG) -->
+<div id="parentTopicModalOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+  <div style="width: 100%; max-width: 580px; max-height: 90vh; background: #121318; border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+    
+    <!-- Modal Header -->
+    <div style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; color: #c084fc;">
+          <i class='bx bx-map-alt' style="font-size: 1.25rem;"></i>
+        </div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;" id="parentTopicModalTitle">Create Topic (Roadmap Track)</h3>
+      </div>
+      <button type="button" onclick="closeParentTopicModal()" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Modal Form -->
+    <form id="parentTopicForm" enctype="multipart/form-data" onsubmit="saveParentTopicForm(event)" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;">
+      <input type="hidden" id="parentTopicIdInput" name="id">
+      
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Topic Name (Roadmap Track)</label>
+        <input type="text" id="parentTopicTitleInput" name="title" required placeholder="e.g. System Design, Frontend Development, DevOps" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.9rem; outline: none;">
+      </div>
+
+      <input type="hidden" id="parentTopicSlugInput" name="slug">
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Description</label>
+        <textarea id="parentTopicDescInput" name="description" rows="3" placeholder="Brief summary of this topic..." style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none; resize: vertical;"></textarea>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Boxicon Class</label>
+        <input type="text" id="parentTopicIconInput" name="icon" value="bx-map-alt" placeholder="e.g. bx-sitemap, bx-code-alt, bx-cloud" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; outline: none;">
+      </div>
+
+      <!-- Roadmap SVG: shown only in Create mode -->
+      <div id="parentSvgCreateSection" style="border: 1px solid var(--border-medium); border-radius: 8px; padding: 1rem; background: rgba(255, 255, 255, 0.02);">
+        <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #c084fc; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem;">
+          <i class='bx bx-file'></i> Roadmap SVG Diagram (roadmap.svg)
+        </label>
+        
+        <!-- Toggle Tabs: Upload File vs Paste Code -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <button type="button" id="tabUploadSvgBtn" onclick="switchParentSvgTab('upload')" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: 6px; border: 1px solid #c084fc; background: rgba(168, 85, 247, 0.15); color: #c084fc; cursor: pointer; font-weight: 600;">
+            <i class='bx bx-upload'></i> Upload SVG File
+          </button>
+          <button type="button" id="tabPasteSvgBtn" onclick="switchParentSvgTab('paste')" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: 6px; border: 1px solid #333; background: transparent; color: #94a3b8; cursor: pointer; font-weight: 600;">
+            <i class='bx bx-code-alt'></i> Paste SVG Code
+          </button>
+        </div>
+
+        <!-- Upload File Area -->
+        <div id="parentSvgUploadPane" style="display: block;">
+          <input type="file" id="parentSvgFileInput" name="svg_file" accept=".svg" onchange="previewParentUploadedSvg(this)" style="display: none;">
+          <label for="parentSvgFileInput" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 1.25rem; border: 2px dashed #333; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; background: #09090b;">
+            <i class='bx bx-cloud-upload' style="font-size: 1.8rem; color: #c084fc;"></i>
+            <span style="font-size: 0.82rem; font-weight: 600; color: #e2e8f0;" id="parentSvgFileNameLabel">Click to select or drop roadmap.svg file</span>
+            <span style="font-size: 0.72rem; color: #64748b;">Supports XML .svg graphic diagrams</span>
+          </label>
+        </div>
+
+        <!-- Paste Code Area -->
+        <div id="parentSvgPastePane" style="display: none;">
+          <textarea id="parentSvgCodeInput" name="svg_code" rows="5" placeholder="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'>...</svg>" oninput="previewParentPastedSvg(this.value)" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #c084fc; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; outline: none; resize: vertical;"></textarea>
+        </div>
+
+        <!-- Live Preview Box -->
+        <div id="parentSvgLivePreviewBox" style="margin-top: 0.75rem; padding: 0.75rem; background: #09090b; border: 1px solid #222; border-radius: 6px; display: none; max-height: 140px; overflow: hidden; align-items: center; justify-content: center;">
+          <div id="parentSvgPreviewContainer" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"></div>
+        </div>
+      </div>
+
+      <!-- SVG Edit Button: shown only in Edit mode -->
+      <div id="parentSvgEditSection" style="display: none; border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 8px; padding: 1rem; background: rgba(168, 85, 247, 0.04); align-items: center; justify-content: space-between; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.35); display: flex; align-items: center; justify-content: center; color: #c084fc; font-size: 1.2rem; flex-shrink: 0;">
+            <i class='bx bx-image-alt'></i>
+          </div>
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">Roadmap SVG Diagram</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.1rem;">Use the SVG editor to view and update the roadmap graphic.</div>
+          </div>
+        </div>
+        <button type="button" id="openSvgEditorFromEditBtn" onclick="openSvgEditorFromTopicEdit()" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 700; border-radius: 6px; border: 1px solid rgba(168, 85, 247, 0.45); background: rgba(168, 85, 247, 0.15); color: #c084fc; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(168,85,247,0.25)'" onmouseout="this.style.background='rgba(168,85,247,0.15)'">
+          <i class='bx bx-code-alt'></i> Edit SVG
+        </button>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+        <button type="button" onclick="closeParentTopicModal()" style="padding: 0.6rem 1rem; background: transparent; border: 1px solid #333; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; cursor: pointer;">Cancel</button>
+        <button type="submit" class="drawer-full-btn" style="padding: 0.6rem 1.25rem; font-size: 0.88rem; background: #9333ea; border-color: #9333ea;">Save Topic</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal 2: CHILD POST MODAL (Post Title, Topic Select, Category, Description) -->
+<div id="childPostModalOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+  <div style="width: 100%; max-width: 580px; max-height: 90vh; background: #121318; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+    
+    <!-- Modal Header -->
+    <div style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+          <i class='bx bx-plus-circle' style="font-size: 1.25rem;"></i>
+        </div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">Create Post</h3>
+      </div>
+      <button type="button" onclick="closeChildPostModal()" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Modal Form -->
+    <form id="childPostModalForm" onsubmit="saveChildPostForm(event)" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;">
+      <input type="hidden" name="open_editor" value="1">
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Post Title</label>
+        <input type="text" id="childPostTitle" name="title" required placeholder="e.g. Consistent Hashing with Virtual Nodes" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.9rem; outline: none;">
+      </div>
+
+      <input type="hidden" id="childPostParentTopic" name="roadmap_slug" value="{{ selected_roadmap if selected_roadmap != 'all' else 'system-design' }}">
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Category</label>
+        <select id="childPostCategory" name="category" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none;">
+          <option value="Foundations">Foundations</option>
+          <option value="Data Systems">Data Systems</option>
+          <option value="Infrastructure">Infrastructure</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Case Studies">Case Studies</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Post Description</label>
+        <textarea id="childPostDescription" name="description" rows="3" placeholder="Brief summary of post content and key takeaways..." style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none; resize: vertical;"></textarea>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">Icon (Boxicons Class)</label>
+        <input type="text" id="childPostIcon" name="icon" value="bx-book-open" placeholder="e.g. bx-database, bx-server, bx-code-alt" style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; outline: none;">
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+        <button type="button" onclick="closeChildPostModal()" style="padding: 0.6rem 1rem; background: transparent; border: 1px solid #333; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; cursor: pointer;">Cancel</button>
+        <button type="submit" class="drawer-full-btn" style="padding: 0.6rem 1.25rem; font-size: 0.88rem;">Create Post & Open Editor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal 3: POST ROADMAP BLOCK MAPPING MODAL (Visual Click-to-Map) -->
+<div id="mapPostModalOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 1.5rem;">
+  <div style="width: 100%; max-width: 820px; max-height: 90vh; background: #121318; border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+    
+    <!-- Modal Header -->
+    <div style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; color: #c084fc;">
+          <i class='bx bx-pointer' style="font-size: 1.25rem;"></i>
+        </div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">Visual Click-to-Map Post</h3>
+      </div>
+      <button type="button" onclick="closeMapPostModal()" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Modal Content Grid -->
+    <form id="mapPostForm" onsubmit="saveMapPostForm(event)" style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; flex: 1;">
+      <input type="hidden" id="mapPostIdInput" name="post_id">
+
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-medium); border-radius: 8px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-shrink: 0;">
+        <div>
+          <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;">Target Post</div>
+          <div id="mapPostTitleDisplay" style="font-size: 0.95rem; font-weight: 700; color: #fff;">Post Title</div>
+        </div>
+        <div id="mapSelectedBadge" style="display: none; padding: 0.35rem 0.75rem; border-radius: 20px; background: rgba(74, 222, 128, 0.15); border: 1px solid rgba(74, 222, 128, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;">
+          <i class='bx bx-check-circle'></i> <span id="mapSelectedBadgeText">Mapped</span>
+        </div>
+      </div>
+
+      <!-- Visual Click-to-Map Interactive SVG Diagram Container -->
+      <div style="border: 1px solid var(--border-medium); border-radius: 8px; background: #090a0f; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: #c084fc;">
+          <span><i class='bx bx-pointer'></i> Click any block on the diagram below to select mapping:</span>
+          <span style="font-size: 0.74rem; color: #94a3b8; font-weight: 400;">Interactive Visual SVG Roadmap</span>
+        </div>
+
+        <div id="mapSvgVisualContainer" style="width: 100%; max-height: 280px; overflow: auto; background: radial-gradient(circle at center, #11131a 0%, #090a0f 100%); border-radius: 6px; padding: 1rem; border: 1px solid rgba(255, 255, 255, 0.06); display: flex; align-items: flex-start; justify-content: center;">
+          <div style="color: #38bdf8; font-size: 0.85rem; padding: 1rem;"><i class='bx bx-loader-alt bx-spin'></i> Loading Interactive Roadmap SVG Diagram...</div>
+        </div>
+      </div>
+
+      <!-- Controls: Dropdown Select + Manual Input -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: flex-end;">
+        <div>
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
+            Select Node Dropdown
+          </label>
+          <select id="mapBlockSelect" onchange="onMapSelectChange(this.value)" style="width: 100%; padding: 0.6rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.85rem; outline: none;">
+            <option value="">-- Select Block from Roadmap SVG --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
+            Roadmap Block Name
+          </label>
+          <input type="text" id="mapBlockCustomInput" name="roadmap_block" placeholder="e.g. Caching, Load Balancing..." oninput="onMapInputType(this.value)" style="width: 100%; padding: 0.6rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #38bdf8; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; outline: none;">
+        </div>
+      </div>
+
+      <!-- Actions Bar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; flex-shrink: 0;">
+        <button type="button" onclick="clearMapPostForm()" style="padding: 0.6rem 1rem; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; color: #fca5a5; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+          Unlink / Clear Mapping
+        </button>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" onclick="closeMapPostModal()" style="padding: 0.6rem 1rem; background: transparent; border: 1px solid #333; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; cursor: pointer;">Cancel</button>
+          <button type="submit" id="saveMapBtn" style="padding: 0.6rem 1.25rem; font-size: 0.88rem; font-weight: 700; border-radius: 8px; background: #9333ea; border: 1px solid #c084fc; color: #fff; cursor: pointer;">Save Mapping</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal 4: CUSTOM DELETE CONFIRMATION MODAL -->
+<div id="confirmDeleteModalOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+  <div style="width: 100%; max-width: 460px; background: #121318; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.95); overflow: hidden;">
+    
+    <!-- Modal Header -->
+    <div style="padding: 1rem 1.5rem; background: rgba(239, 68, 68, 0.08); border-bottom: 1px solid rgba(239, 68, 68, 0.2); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 34px; height: 34px; border-radius: 8px; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.25rem;">
+          <i class='bx bx-trash'></i>
+        </div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;" id="customConfirmModalTitle">Confirm Deletion</h3>
+      </div>
+      <button type="button" onclick="closeCustomConfirmModal()" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Modal Content Body -->
+    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+      <div style="font-size: 0.92rem; color: #e2e8f0; line-height: 1.6;" id="customConfirmModalMessage">
+        Are you sure you want to permanently delete this item?
+      </div>
+
+      <div style="padding: 0.75rem 1rem; background: rgba(239, 68, 68, 0.06); border-left: 3px solid #ef4444; border-radius: 0 6px 6px 0; font-size: 0.8rem; color: #fca5a5; display: flex; align-items: center; gap: 0.5rem;">
+        <i class='bx bx-error-circle' style="font-size: 1.1rem; flex-shrink: 0;"></i>
+        <span>Warning: This operation is permanent and cannot be undone.</span>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+        <button type="button" onclick="closeCustomConfirmModal()" style="padding: 0.6rem 1.1rem; background: transparent; border: 1px solid #333; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+          Cancel
+        </button>
+        <button type="button" id="confirmDeleteActionBtn" style="padding: 0.6rem 1.25rem; font-size: 0.88rem; font-weight: 700; border-radius: 8px; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); border: 1px solid #ef4444; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);">
+          <i class='bx bx-trash'></i> Delete Permanently
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: CHANGE ADMIN CREDENTIALS MODAL -->
+<div id="changeCredentialsModalOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+  <div style="width: 100%; max-width: 480px; background: #121318; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+    <div style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+          <i class='bx bx-key' style="font-size: 1.25rem;"></i>
+        </div>
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">Change Admin Credentials</h3>
+      </div>
+      <button type="button" onclick="document.getElementById('changeCredentialsModalOverlay').style.display='none'" style="background: transparent; border: none; color: #888; cursor: pointer; font-size: 1.4rem;">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <form id="changeCredentialsForm" onsubmit="saveChangeCredentialsForm(event)" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.15rem;">
+      <div>
+        <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">New Username</label>
+        <input type="text" id="newUsernameInput" name="username" value="{{ session.get('username', 'system') }}" required style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">New Password</label>
+        <input type="password" id="newPasswordInput" name="password" placeholder="Enter new admin password" required style="width: 100%; padding: 0.65rem 0.85rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none;">
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+        <button type="button" onclick="document.getElementById('changeCredentialsModalOverlay').style.display='none'" style="padding: 0.6rem 1rem; background: transparent; border: 1px solid #333; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; cursor: pointer;">Cancel</button>
+        <button type="submit" id="saveCredsBtn" style="padding: 0.6rem 1.25rem; font-size: 0.88rem; font-weight: 700; border-radius: 8px; background: #0284c7; border: 1px solid #38bdf8; color: #fff; cursor: pointer;">Update Credentials</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Helper for SVG Editor Theme Preview
+window.transformSvgToThemeJS = function(svgCode) {
+  if (!svgCode) return '';
+  return svgCode;
+};
+
+// Modal 5: Change Admin Credentials Functions
+window.openChangeCredentialsModal = function() {
+  const pwdInput = document.getElementById('newPasswordInput');
+  if (pwdInput) pwdInput.value = '';
+  const overlay = document.getElementById('changeCredentialsModalOverlay');
+  if (overlay) overlay.style.display = 'flex';
+};
+
+window.closeChangeCredentialsModal = function() {
+  const overlay = document.getElementById('changeCredentialsModalOverlay');
+  if (overlay) overlay.style.display = 'none';
+};
+
+window.saveChangeCredentialsForm = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const form = document.getElementById('changeCredentialsForm');
+  const formData = new FormData(form);
+  const saveBtn = document.getElementById('saveCredsBtn');
+
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Updating...';
+  }
+
+  fetch('/admin/change-credentials', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Update Credentials';
+    }
+    if (data.success) {
+      alert(data.message || 'Credentials updated successfully!');
+      closeChangeCredentialsModal();
+      window.location.reload();
+    } else {
+      alert('Error updating credentials: ' + (data.error || 'Unknown error'));
+    }
+  })
+  .catch((err) => {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Update Credentials';
+    }
+    alert('Failed to update credentials.');
+  });
+};
+
+let currentAdminPage = 1;
+const ADMIN_PER_PAGE = 10;
+
+function updateAdminTablePagination() {
+  const rows = document.querySelectorAll('tbody tr.admin-topic-row');
+  const totalRows = rows.length;
+  const totalPages = Math.ceil(totalRows / ADMIN_PER_PAGE) || 1;
+
+  if (currentAdminPage > totalPages) currentAdminPage = totalPages;
+  if (currentAdminPage < 1) currentAdminPage = 1;
+
+  const start = (currentAdminPage - 1) * ADMIN_PER_PAGE;
+  const end = Math.min(start + ADMIN_PER_PAGE, totalRows);
+
+  rows.forEach((row, idx) => {
+    if (idx >= start && idx < end) {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+
+  const rangeEl = document.getElementById('adminPageRange');
+  if (rangeEl) {
+    rangeEl.textContent = totalRows === 0 ? '0 posts' : `Showing ${start + 1}–${end} of ${totalRows}`;
+  }
+
+  const prevBtn = document.getElementById('adminPrevBtn');
+  const nextBtn = document.getElementById('adminNextBtn');
+  if (prevBtn) prevBtn.disabled = (currentAdminPage === 1);
+  if (nextBtn) nextBtn.disabled = (currentAdminPage === totalPages || totalPages === 0);
+}
+
+function changeAdminPage(direction) {
+  currentAdminPage += direction;
+  updateAdminTablePagination();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateAdminTablePagination();
+});
+
+// Topic Modal Functions
+function openParentTopicModal() {
+  document.getElementById('parentTopicModalTitle').textContent = 'Create Topic (Roadmap Track)';
+  document.getElementById('parentTopicIdInput').value = '';
+  document.getElementById('parentTopicTitleInput').value = '';
+  document.getElementById('parentTopicSlugInput').value = '';
+  document.getElementById('parentTopicDescInput').value = '';
+  document.getElementById('parentTopicIconInput').value = 'bx-map-alt';
+  document.getElementById('parentSvgFileInput').value = '';
+  document.getElementById('parentSvgCodeInput').value = '';
+  document.getElementById('parentSvgFileNameLabel').textContent = 'Click to select or drop roadmap.svg file';
+  document.getElementById('parentSvgLivePreviewBox').style.display = 'none';
+  // Create mode: show upload section, hide edit button
+  document.getElementById('parentSvgCreateSection').style.display = 'block';
+  document.getElementById('parentSvgEditSection').style.display = 'none';
+  switchParentSvgTab('upload');
+  document.getElementById('parentTopicModalOverlay').style.display = 'flex';
+}
+
+function editParentTopic(id, title, slug, description, icon) {
+  document.getElementById('parentTopicModalTitle').textContent = 'Edit Topic';
+  document.getElementById('parentTopicIdInput').value = id;
+  document.getElementById('parentTopicTitleInput').value = title;
+  document.getElementById('parentTopicSlugInput').value = slug;
+  document.getElementById('parentTopicDescInput').value = description;
+  document.getElementById('parentTopicIconInput').value = icon || 'bx-map-alt';
+  // Edit mode: hide upload section, show Edit SVG button instead
+  document.getElementById('parentSvgCreateSection').style.display = 'none';
+  document.getElementById('parentSvgEditSection').style.display = 'flex';
+  // Store slug for the SVG editor button
+  document.getElementById('openSvgEditorFromEditBtn').setAttribute('data-slug', slug);
+  document.getElementById('openSvgEditorFromEditBtn').setAttribute('data-title', title);
+  document.getElementById('openSvgEditorFromEditBtn').setAttribute('data-id', id);
+  document.getElementById('parentTopicModalOverlay').style.display = 'flex';
+}
+
+function openSvgEditorFromTopicEdit() {
+  const btn = document.getElementById('openSvgEditorFromEditBtn');
+  const slug = btn.getAttribute('data-slug');
+  const title = btn.getAttribute('data-title');
+  const id = btn.getAttribute('data-id');
+  // Close topic modal first, then open SVG editor
+  closeParentTopicModal();
+  setTimeout(() => openSvgEditorModal(id, title, slug), 150);
+}
+
+function closeParentTopicModal() {
+  document.getElementById('parentTopicModalOverlay').style.display = 'none';
+}
+
+function switchParentSvgTab(tab) {
+  const uploadPane = document.getElementById('parentSvgUploadPane');
+  const pastePane = document.getElementById('parentSvgPastePane');
+  const tabUploadBtn = document.getElementById('tabUploadSvgBtn');
+  const tabPasteBtn = document.getElementById('tabPasteSvgBtn');
+
+  if (tab === 'upload') {
+    uploadPane.style.display = 'block';
+    pastePane.style.display = 'none';
+    tabUploadBtn.style.background = 'rgba(168, 85, 247, 0.15)';
+    tabUploadBtn.style.borderColor = '#c084fc';
+    tabUploadBtn.style.color = '#c084fc';
+    tabPasteBtn.style.background = 'transparent';
+    tabPasteBtn.style.borderColor = '#333';
+    tabPasteBtn.style.color = '#94a3b8';
+  } else {
+    uploadPane.style.display = 'none';
+    pastePane.style.display = 'block';
+    tabPasteBtn.style.background = 'rgba(168, 85, 247, 0.15)';
+    tabPasteBtn.style.borderColor = '#c084fc';
+    tabPasteBtn.style.color = '#c084fc';
+    tabUploadBtn.style.background = 'transparent';
+    tabUploadBtn.style.borderColor = '#333';
+    tabUploadBtn.style.color = '#94a3b8';
+  }
+}
+
+function transformSvgToThemeJS(svgText) {
+  if (!svgText || !svgText.includes('<svg')) return svgText;
+  
+  let res = svgText;
+  res = res.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, '&amp;');
+  res = res.replace(/font-family:\s*[^;"']+/gi, "font-family: 'Inter', system-ui, sans-serif");
+  res = res.replace(/stroke="#2b78e4"/gi, 'stroke="#38bdf8"');
+  res = res.replace(/stroke="#2B78E4"/gi, 'stroke="#38bdf8"');
+  res = res.replace(/stroke="#4136D4"/gi, 'stroke="#c084fc"');
+  res = res.replace(/fill="#fdff00"/gi, 'fill="#1e293b"');
+  res = res.replace(/fill="#ffe599"/gi, 'fill="#14161d"');
+  res = res.replace(/fill="#ffffff"/gi, 'fill="#090a0f"');
+  res = res.replace(/fill="#fff"/gi, 'fill="#090a0f"');
+  res = res.replace(/stroke="black"/gi, 'stroke="#38bdf8"');
+  res = res.replace(/stroke="#000000"/gi, 'stroke="#38bdf8"');
+  res = res.replace(/stroke="#000"/gi, 'stroke="#38bdf8"');
+  // Text/fill color — attribute form (black + dark greys)
+  const darkFills = /#000000|#000(?![0-9a-f])|black|#1a1a1a|#111111|#111(?![0-9a-f])|#222222|#222(?![0-9a-f])|#333333|#333(?![0-9a-f])|#444444|#444(?![0-9a-f])/gi;
+  res = res.replace(/fill="(#000000|#000|black|#1a1a1a|#111111|#111|#222222|#222|#333333|#333|#444444|#444)"/gi, 'fill="#f8fafc"');
+  // fill/color inside style="" attributes
+  res = res.replace(/(style="[^"]*\bfill\s*:\s*)(#000000|#000|black|#1a1a1a|#111111|#111|#222222|#222|#333333|#333|#444444|#444)/gi, '$1#f8fafc');
+  res = res.replace(/(style="[^"]*\bcolor\s*:\s*)(#000000|#000|black|#1a1a1a|#111111|#111|#222222|#222|#333333|#333|#444444|#444)/gi, '$1#f8fafc');
+  // Standalone fill: <dark> inside <style> blocks
+  res = res.replace(/(\bfill\s*:\s*)(#000000|#000|black|#1a1a1a|#111111|#111|#222222|#222|#333333|#333|#444444|#444)(?=[;\s}])/gi, '$1#f8fafc');
+
+
+  const themeStyle = `<style type="text/css">
+    <![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap');
+      svg { font-family: 'Inter', system-ui, sans-serif !important; background: transparent; }
+      rect { rx: 6px; ry: 6px; }
+      g[data-type="topic"]:hover rect, g[data-type="subtopic"]:hover rect, rect:hover { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.6)); stroke: #38bdf8 !important; }
+      text { font-family: 'Inter', system-ui, sans-serif !important; font-weight: 600; }
+    ]]>
+  </style>`;
+
+  if (!res.includes('<style')) {
+    res = res.replace(/(<svg[^>]*>)/i, '$1' + themeStyle);
+  }
+  return res;
+}
+
+function previewParentUploadedSvg(input) {
+  if (input.files && input.files[0]) {
+    const file = input.files[0];
+    document.getElementById('parentSvgFileNameLabel').textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const themedSvg = transformSvgToThemeJS(e.target.result);
+      document.getElementById('parentSvgPreviewContainer').innerHTML = themedSvg;
+      document.getElementById('parentSvgLivePreviewBox').style.display = 'flex';
+    };
+    reader.readAsText(file);
+  }
+}
+
+function previewParentPastedSvg(code) {
+  if (code.trim().startsWith('<svg')) {
+    const themedSvg = transformSvgToThemeJS(code);
+    document.getElementById('parentSvgPreviewContainer').innerHTML = themedSvg;
+    document.getElementById('parentSvgLivePreviewBox').style.display = 'flex';
+  } else {
+    document.getElementById('parentSvgLivePreviewBox').style.display = 'none';
+  }
+}
+
+function saveParentTopicForm(e) {
+  e.preventDefault();
+  const formData = new FormData(document.getElementById('parentTopicForm'));
+  fetch('/admin/roadmap/save', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      window.location.href = data.redirect;
+    }
+  });
+}
+
+// Custom Delete Confirmation Modal Functions
+let onConfirmDeleteCallback = null;
+
+function showCustomConfirmModal(options) {
+  document.getElementById('customConfirmModalTitle').textContent = options.title || 'Confirm Deletion';
+  document.getElementById('customConfirmModalMessage').innerHTML = options.message || 'Are you sure you want to delete this item?';
+  onConfirmDeleteCallback = options.onConfirm || null;
+
+  const actionBtn = document.getElementById('confirmDeleteActionBtn');
+  actionBtn.disabled = false;
+  actionBtn.innerHTML = "<i class='bx bx-trash'></i> Delete Permanently";
+  actionBtn.onclick = () => {
+    actionBtn.disabled = true;
+    actionBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Deleting...";
+    if (onConfirmDeleteCallback) {
+      onConfirmDeleteCallback();
+    }
+  };
+
+  document.getElementById('confirmDeleteModalOverlay').style.display = 'flex';
+}
+
+function closeCustomConfirmModal() {
+  document.getElementById('confirmDeleteModalOverlay').style.display = 'none';
+  onConfirmDeleteCallback = null;
+}
+
+function deleteParentTopic(topicId, title) {
+  showCustomConfirmModal({
+    title: 'Delete Topic',
+    message: `Are you sure you want to delete topic <strong>"${title}"</strong>?<br><span style="font-size:0.82rem; color:#94a3b8; margin-top:0.35rem; display:block;">Assigned posts will revert to the default System Design track.</span>`,
+    onConfirm: () => {
+      fetch(`/admin/roadmap/delete/${topicId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            closeCustomConfirmModal();
+            window.location.reload();
+          } else {
+            alert('Error deleting topic: ' + (data.error || 'Unknown error'));
+            closeCustomConfirmModal();
+          }
+        })
+        .catch(() => {
+          alert('Failed to delete topic.');
+          closeCustomConfirmModal();
+        });
+    }
+  });
+}
+
+function deleteChildPost(postId, title) {
+  showCustomConfirmModal({
+    title: 'Delete Article Post',
+    message: `Are you sure you want to delete post article <strong>"${title}"</strong>?<br><span style="font-size:0.82rem; color:#94a3b8; margin-top:0.35rem; display:block;">This will permanently remove its article content, snippets, and roadmap mappings.</span>`,
+    onConfirm: () => {
+      fetch(`/admin/topic/delete/${postId}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            closeCustomConfirmModal();
+            window.location.reload();
+          } else {
+            alert('Error deleting post: ' + (data.error || 'Unknown error'));
+            closeCustomConfirmModal();
+          }
+        })
+        .catch(() => {
+          alert('Failed to delete post.');
+          closeCustomConfirmModal();
+        });
+    }
+  });
+}
+
+// Child Post Modal Functions
+function openChildPostModal(preselectedSlug) {
+  document.getElementById('childPostTitle').value = '';
+  document.getElementById('childPostDescription').value = '';
+  document.getElementById('childPostIcon').value = 'bx-book-open';
+  const targetTopic = preselectedSlug || '{{ selected_roadmap if selected_roadmap != "all" else "system-design" }}';
+  const hiddenInput = document.getElementById('childPostParentTopic');
+  if (hiddenInput) hiddenInput.value = targetTopic;
+  document.getElementById('childPostModalOverlay').style.display = 'flex';
+}
+
+function closeChildPostModal() {
+  document.getElementById('childPostModalOverlay').style.display = 'none';
+}
+
+function saveChildPostForm(e) {
+  e.preventDefault();
+  const formData = new FormData(document.getElementById('childPostModalForm'));
+  fetch('/admin/topic/save', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      window.location.href = data.redirect;
+    }
+  });
+}
+
+// Post to Roadmap Block Mapping Modal Functions (Visual Click-to-Map)
+function openMapPostModal(postId, postTitle, roadmapSlug, currentBlock) {
+  document.getElementById('mapPostIdInput').value = postId;
+  document.getElementById('mapPostTitleDisplay').textContent = postTitle;
+  document.getElementById('mapBlockCustomInput').value = currentBlock || '';
+  
+  const badgeEl = document.getElementById('mapSelectedBadge');
+  const badgeText = document.getElementById('mapSelectedBadgeText');
+  if (currentBlock) {
+    badgeEl.style.display = 'inline-flex';
+    badgeText.textContent = `Mapped: "${currentBlock}"`;
+  } else {
+    badgeEl.style.display = 'none';
+  }
+
+  const selectEl = document.getElementById('mapBlockSelect');
+  selectEl.innerHTML = '<option value="">-- Loading blocks from roadmap SVG... --</option>';
+
+  const visualBox = document.getElementById('mapSvgVisualContainer');
+  visualBox.innerHTML = '<div style="color: #38bdf8; font-size: 0.85rem; padding: 1.5rem;"><i class="bx bx-loader-alt bx-spin"></i> Loading Interactive Roadmap SVG Diagram...</div>';
+
+  document.getElementById('mapPostModalOverlay').style.display = 'flex';
+
+  fetch(`/admin/roadmap/get_svg/${roadmapSlug}`)
+    .then(res => res.json())
+    .then(data => {
+      selectEl.innerHTML = '<option value="">-- Select Block from Roadmap SVG --</option>';
+      if (data.success && data.svg_code) {
+        visualBox.innerHTML = data.svg_code;
+        const svgEl = visualBox.querySelector('svg');
+        if (svgEl) {
+          svgEl.style.width = '100%';
+          svgEl.style.height = 'auto';
+          svgEl.style.maxWidth = '100%';
+          svgEl.style.display = 'block';
+
+          let styleEl = svgEl.querySelector('style#modalMapHoverStyle');
+          if (!styleEl) {
+            styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+            styleEl.id = 'modalMapHoverStyle';
+            styleEl.textContent = `
+              g[data-type="topic"], g[data-type="subtopic"], g[data-type="title"], g.node, text {
+                cursor: pointer !important;
+                transition: all 0.2s ease;
+              }
+              g[data-type="topic"]:hover rect, g[data-type="subtopic"]:hover rect, g.node:hover rect {
+                stroke: #38bdf8 !important;
+                stroke-width: 3px !important;
+                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+              }
+              .selected-map-node rect {
+                stroke: #4ade80 !important;
+                stroke-width: 3.5px !important;
+                filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.9)) !important;
+              }
+              .selected-map-node text {
+                fill: #4ade80 !important;
+                font-weight: bold !important;
+              }
+            `;
+            svgEl.appendChild(styleEl);
+          }
+
+          let nodes = Array.from(svgEl.querySelectorAll('g[data-type="topic"], g[data-type="subtopic"], g[data-type="title"], g.node'));
+          if (!nodes || nodes.length === 0) {
+            const gWithText = Array.from(svgEl.querySelectorAll('g')).filter(g => g.querySelector('text') && g.textContent.trim().length > 0);
+            nodes = gWithText.length > 0 ? gWithText : Array.from(svgEl.querySelectorAll('text'));
+          }
+
+          const titles = new Set();
+
+          nodes.forEach(n => {
+            n.style.cursor = 'pointer';
+            let t = n.getAttribute('data-title') || '';
+            if (!t) {
+              const textEl = n.querySelector('text') || n;
+              t = (textEl.textContent || '').trim();
+            }
+            t = t.replace(/\s+/g, ' ').trim();
+            if (t && t.length > 1 && t.length < 80 && !t.includes('<') && !t.includes('{')) {
+              titles.add(t);
+            }
+
+            if (currentBlock && t.toLowerCase() === currentBlock.toLowerCase()) {
+              n.classList.add('selected-map-node');
+            }
+
+            n.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+
+              svgEl.querySelectorAll('.selected-map-node').forEach(el => el.classList.remove('selected-map-node'));
+              n.classList.add('selected-map-node');
+
+              document.getElementById('mapBlockCustomInput').value = t;
+              selectEl.value = t;
+              badgeEl.style.display = 'inline-flex';
+              badgeText.textContent = `Selected Node: "${t}"`;
+            });
+          });
+
+          Array.from(titles).sort().forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.textContent = t;
+            if (currentBlock && currentBlock.toLowerCase() === t.toLowerCase()) {
+              opt.selected = true;
+            }
+            selectEl.appendChild(opt);
+          });
+        }
+      } else {
+        visualBox.innerHTML = '<div style="color: #94a3b8; font-size: 0.82rem; padding: 1.5rem;">No SVG diagram available for this roadmap track. Use dropdown or text input below.</div>';
+      }
+    })
+    .catch(() => {
+      selectEl.innerHTML = '<option value="">-- Enter custom block title below --</option>';
+      visualBox.innerHTML = '<div style="color: #f87171; font-size: 0.82rem; padding: 1.5rem;">Could not load SVG diagram preview. Use dropdown or text input below.</div>';
+    });
+}
+
+function onMapSelectChange(val) {
+  if (val) {
+    document.getElementById('mapBlockCustomInput').value = val;
+    const badgeEl = document.getElementById('mapSelectedBadge');
+    const badgeText = document.getElementById('mapSelectedBadgeText');
+    if (badgeEl && badgeText) {
+      badgeEl.style.display = 'inline-flex';
+      badgeText.textContent = `Selected: "${val}"`;
+    }
+  }
+}
+
+function onMapInputType(val) {
+  const selectEl = document.getElementById('mapBlockSelect');
+  if (selectEl) selectEl.value = val;
+  const badgeEl = document.getElementById('mapSelectedBadge');
+  const badgeText = document.getElementById('mapSelectedBadgeText');
+  if (badgeEl && badgeText) {
+    if (val.trim()) {
+      badgeEl.style.display = 'inline-flex';
+      badgeText.textContent = `Custom Node: "${val.trim()}"`;
+    } else {
+      badgeEl.style.display = 'none';
+    }
+  }
+}
+
+function closeMapPostModal() {
+  document.getElementById('mapPostModalOverlay').style.display = 'none';
+}
+
+function saveMapPostForm(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const formData = new FormData(document.getElementById('mapPostForm'));
+  const saveBtn = document.getElementById('saveMapBtn');
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+  }
+
+  fetch('/admin/post/map', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save Mapping';
+    }
+    if (data.success) {
+      closeMapPostModal();
+      window.location.reload();
+    } else {
+      alert('Error saving mapping: ' + (data.error || 'Unknown error'));
+    }
+  })
+  .catch(() => {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save Mapping';
+    }
+    alert('Failed to save mapping.');
+  });
+}
+
+function clearMapPostForm() {
+  document.getElementById('mapBlockCustomInput').value = '';
+  document.getElementById('mapBlockSelect').value = '';
+  saveMapPostForm();
+}
+
+// SVG Format / Pretty-Print XML (custom, works without a language server)
+function formatSvgCode() {
+  if (!window._svgMonacoEditor) return;
+  const raw = window._svgMonacoEditor.getValue().trim();
+  if (!raw) return;
+
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(raw, 'image/svg+xml');
+    const parserErr = doc.querySelector('parsererror');
+    if (parserErr) {
+      alert('Cannot format: invalid XML.\n' + parserErr.textContent.slice(0, 250));
+      return;
+    }
+
+    function serializeNode(node, indent) {
+      const pad = '  '.repeat(indent);
+      if (node.nodeType === Node.TEXT_NODE) {
+        const t = node.textContent.trim();
+        return t ? pad + t + '\n' : '';
+      }
+      if (node.nodeType === Node.COMMENT_NODE) {
+        return pad + '<!--' + node.textContent + '-->\n';
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+      const tag = node.tagName;
+      const attrs = Array.from(node.attributes)
+        .map(a => ` ${a.name}="${a.value}"`)
+        .join('');
+
+      const children = Array.from(node.childNodes);
+      const hasChildren = children.some(c =>
+        c.nodeType === Node.ELEMENT_NODE ||
+        (c.nodeType === Node.TEXT_NODE && c.textContent.trim())
+      );
+
+      if (!hasChildren) {
+        return `${pad}<${tag}${attrs}/>\n`;
+      }
+
+      let out = `${pad}<${tag}${attrs}>\n`;
+      children.forEach(child => { out += serializeNode(child, indent + 1); });
+      out += `${pad}</${tag}>\n`;
+      return out;
+    }
+
+    const formatted = serializeNode(doc.documentElement, 0).trimEnd();
+    window._svgMonacoEditor.setValue(formatted);
+    // Move cursor to top
+    window._svgMonacoEditor.setPosition({ lineNumber: 1, column: 1 });
+    window._svgMonacoEditor.revealPosition({ lineNumber: 1, column: 1 });
+  } catch (e) {
+    alert('Format error: ' + e.message);
+  }
+}
+
+// SVG Code Editor Modal Functions
+let currentEditingSvgSlug = '';
+
+function openSvgEditorModal(topicId, title, slug) {
+  currentEditingSvgSlug = slug;
+  document.getElementById('svgEditorTopicTitle').textContent = title;
+  document.getElementById('svgEditorFilename').textContent = slug + '.svg';
+  document.getElementById('svgEditorModalOverlay').style.display = 'flex';
+  document.getElementById('svgEditorPreviewContainer').innerHTML = '<div style="color:#38bdf8;font-family:monospace;">Fetching SVG XML...</div>';
+
+  // Init or reveal Monaco editor
+  setTimeout(() => {
+    if (!window._svgMonacoEditor) {
+      initMonacoEditor('');
+    }
+    fetch(`/admin/roadmap/get_svg/${slug}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          const model = window._svgMonacoEditor.getModel();
+          monaco.editor.setModelLanguage(model, 'xml');
+          window._svgMonacoEditor.setValue(data.svg_code);
+          onMonacoChange(data.svg_code);
+        }
+      })
+      .catch(() => {
+        document.getElementById('svgEditorPreviewContainer').innerHTML = '<div style="color:#f87171;">Failed to load SVG content.</div>';
+      });
+  }, 100);
+}
+
+function initMonacoEditor(initialValue) {
+  if (window._svgMonacoEditor) return;
+  window._svgMonacoEditor = monaco.editor.create(
+    document.getElementById('monacoEditorContainer'), {
+      value: initialValue,
+      language: 'xml',
+      theme: 'vs-dark',
+      fontSize: 13,
+      fontFamily: "'JetBrains Mono', 'Fira Code', Consolas, monospace",
+      fontLigatures: true,
+      lineNumbers: 'on',
+      minimap: { enabled: true, scale: 1 },
+      scrollBeyondLastLine: false,
+      wordWrap: 'off',
+      automaticLayout: true,
+      tabSize: 2,
+      insertSpaces: true,
+      folding: true,
+      bracketPairColorization: { enabled: true },
+      renderWhitespace: 'boundary',
+      smoothScrolling: true,
+      cursorBlinking: 'expand',
+      cursorSmoothCaretAnimation: 'on',
+      scrollbar: { verticalScrollbarSize: 8, horizontalScrollbarSize: 8 },
+      formatOnPaste: true,
+    }
+  );
+  window._svgMonacoEditor.onDidChangeModelContent(() => {
+    const val = window._svgMonacoEditor.getValue();
+    document.getElementById('svgEditorCharCount').textContent = val.length + ' chars';
+    onMonacoChange(val);
+  });
+}
+
+function onMonacoChange(rawCode) {
+  document.getElementById('svgEditorCharCount').textContent = rawCode.length + ' chars';
+  if (rawCode.trim().includes('<svg')) {
+    const themedSvg = transformSvgToThemeJS(rawCode);
+    document.getElementById('svgEditorPreviewContainer').innerHTML = themedSvg;
+  } else {
+    document.getElementById('svgEditorPreviewContainer').innerHTML = '<div style="color:var(--text-muted);">Enter valid &lt;svg&gt; XML code to preview.</div>';
+  }
+}
+
+function closeSvgEditorModal() {
+  document.getElementById('svgEditorModalOverlay').style.display = 'none';
+}
+
+function saveSvgCodeEditor() {
+  const svgCode = window._svgMonacoEditor ? window._svgMonacoEditor.getValue() : '';
+  if (!svgCode.trim()) { alert('SVG content cannot be empty.'); return; }
+  const saveBtn = document.getElementById('saveSvgBtn');
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Saving...";
+  const formData = new FormData();
+  formData.append('slug', currentEditingSvgSlug);
+  formData.append('svg_code', svgCode);
+  fetch('/admin/roadmap/save_svg', { method: 'POST', body: formData })
+    .then(res => res.json())
+    .then(data => {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = "<i class='bx bx-save'></i> Save SVG Roadmap";
+      if (data.success) { closeSvgEditorModal(); window.location.reload(); }
+      else { alert('Error saving SVG: ' + (data.error || 'Unknown error')); }
+    })
+    .catch(() => {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = "<i class='bx bx-save'></i> Save SVG Roadmap";
+      alert('Failed to save SVG roadmap.');
+    });
+}
+</script>
+
+<!-- Monaco Editor (VS Code engine) loader -->
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
+<script>
+require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs' } });
+require(['vs/editor/editor.main'], function() {
+  // Monaco is now ready; editor will be created lazily on first modal open
+  window._monacoReady = true;
+});
+</script>
+
+<!-- VS Code-style SVG Code Editor & Real-Time Live Preview Modal -->
+<div id="svgEditorModalOverlay" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem;">
+  <div style="width: 94vw; max-width: 1400px; height: 90vh; background: #0d0e12; border: 1px solid var(--border-medium); border-radius: var(--radius-lg); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.8);">
+    
+    <!-- VS Code Top Window Header -->
+    <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; gap: 0.4rem; margin-right: 0.5rem;">
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
+        </div>
+        <i class='bx bx-code-alt' style="color: #38bdf8; font-size: 1.25rem;"></i>
+        <h3 style="font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+          SVG Roadmap Editor - <span id="svgEditorTopicTitle" style="color: #38bdf8;">Topic</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #a1a1aa; background: rgba(255,255,255,0.05); padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #27272a;" id="svgEditorFilename">roadmap.svg</span>
+        </h3>
+      </div>
+      <button type="button" onclick="closeSvgEditorModal()" style="background: transparent; border: none; color: #a1a1aa; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0.2rem; border-radius: 6px; transition: all 0.2s ease;" onmouseover="this.style.color='#f8fafc'; this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.color='#a1a1aa'; this.style.background='transparent'">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Split Screen Code Editor & Live Preview Body -->
+    <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;">
+      
+      <!-- Left: Monaco VS Code Editor Pane -->
+      <div style="display: flex; flex-direction: column; border-right: 1px solid #27272a; background: #1e1e1e; overflow: hidden;">
+        <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; flex-shrink: 0;">
+          <div style="display: flex; align-items: center; gap: 0.4rem; color: #38bdf8; font-weight: 600;">
+            <i class='bx bxl-xml'></i> XML SVG Code Editor
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <span id="svgEditorCharCount" style="font-size: 0.75rem;">0 chars</span>
+            <button type="button" onclick="formatSvgCode()" title="Format Document (Alt+Shift+F)" style="padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 700; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); color: #38bdf8; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; font-family: 'JetBrains Mono', monospace; transition: all 0.15s ease;" onmouseover="this.style.background='rgba(56,189,248,0.2)'" onmouseout="this.style.background='rgba(56,189,248,0.1)'">
+              <i class='bx bx-code-curly'></i> Format
+            </button>
+          </div>
+        </div>
+        <!-- Monaco Editor Mount Point -->
+        <div id="monacoEditorContainer" style="flex: 1; min-height: 0;"></div>
+      </div>
+
+      <!-- Right: Real-time Live SVG Preview Pane -->
+      <div style="display: flex; flex-direction: column; background: #090a0f; min-height: 0; overflow: hidden;">
+        <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; flex-shrink: 0;">
+          <div style="display: flex; align-items: center; gap: 0.4rem; color: #4ade80; font-weight: 600;">
+            <i class='bx bx-show-alt'></i> Real-Time Dark Theme Live Preview
+          </div>
+          <span style="font-size: 0.75rem; color: #38bdf8;"><i class='bx bx-check-double'></i> Auto-Themed</span>
+        </div>
+        <div id="svgEditorPreviewContainer" style="flex: 1; min-height: 0; padding: 1.5rem; overflow: auto; overflow-x: auto; overflow-y: auto; display: block; background: radial-gradient(circle at center, #11131a 0%, #090a0f 100%); scrollbar-width: thin; scrollbar-color: #27272a #090a0f;">
+          <div style="color: var(--text-muted); font-size: 0.85rem;">Loading preview...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VS Code Bottom Status & Action Footer Bar -->
+    <div style="background: #14151b; border-top: 1px solid #27272a; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; color: #a1a1aa; font-family: 'JetBrains Mono', monospace;">
+        <span><i class='bx bx-check-circle' style="color: #4ade80;"></i> XML UTF-8</span>
+        <span><i class='bx bx-palette' style="color: #c084fc;"></i> Cyan/Slate Dark Mode Palette</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" onclick="closeSvgEditorModal()" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid #27272a; color: var(--text-secondary); font-weight: 600; cursor: pointer;">
+          Cancel
+        </button>
+        <button type="button" onclick="saveSvgCodeEditor()" id="saveSvgBtn" style="padding: 0.5rem 1.25rem; font-size: 0.85rem; border-radius: 6px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border: 1px solid #38bdf8; color: #ffffff; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);">
+          <i class='bx bx-save'></i> Save SVG Roadmap
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

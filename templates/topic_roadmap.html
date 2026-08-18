@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+
+{% block title %}{{ active_roadmap.title }} - Topic & Roadmap | Learner Space{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    
+    <h1 class="hero-title">{{ active_roadmap.title }}</h1>
+    <p class="hero-subtitle">
+      {{ active_roadmap.description or 'An interactive, end-to-end architectural roadmap covering core concepts, patterns, and implementation strategies.' }}
+    </p>
+
+    <!-- View Mode Tab Switcher: Roadmap vs Posts -->
+    <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 2rem;">
+      <button type="button" id="tabRoadmapBtn" onclick="switchTopicTab('roadmap')" style="padding: 0.65rem 1.6rem; font-size: 0.95rem; font-weight: 700; border-radius: 30px; border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.2); color: #38bdf8; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);">
+        <i class='bx bx-map-alt' style="font-size: 1.15rem;"></i> Roadmap
+      </button>
+      <button type="button" id="tabPostsBtn" onclick="switchTopicTab('posts')" style="padding: 0.65rem 1.6rem; font-size: 0.95rem; font-weight: 700; border-radius: 30px; border: 1px solid var(--border-medium); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s ease;">
+        <i class='bx bx-file' style="font-size: 1.15rem;"></i> Posts <span style="font-size: 0.78rem; background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.6rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace;">{{ child_posts|length }}</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Tab 1: Roadmap View Section -->
+<div id="roadmapViewTab">
+
+  <!-- Compact Accordion Learning Progress Tracker Bar -->
+  <div class="container" style="margin-top: 1.25rem;">
+    <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.3s ease;">
+      
+      <!-- Accordion Header Bar (Clickable) -->
+      <div onclick="toggleProgressAccordion()" style="padding: 0.75rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; user-select: none;">
+        
+        <!-- Left: Title & Progress Track -->
+        <div style="display: flex; align-items: center; gap: 0.85rem; flex: 1; min-width: 0;">
+          <i class='bx bx-trophy' style="color: #4ade80; font-size: 1.2rem; flex-shrink: 0;"></i>
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); white-space: nowrap;">Mastery Progress</span>
+          
+          <!-- Slim Progress Bar Track -->
+          <div style="flex: 1; max-width: 450px; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; margin: 0 0.5rem;">
+            <div id="roadmapProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #4ade80); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); border-radius: 3px;"></div>
+          </div>
+        </div>
+
+        <!-- Right: Percentage & Accordion Chevron Toggle -->
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+          <span id="roadmapProgressPercent" style="font-size: 0.85rem; font-weight: 800; color: #4ade80; font-family: 'JetBrains Mono', monospace;">0%</span>
+          <div style="width: 26px; height: 26px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-medium); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: transform 0.3s ease;" id="progressAccordionBtn">
+            <i class='bx bx-chevron-down' id="progressAccordionIcon" style="font-size: 1.15rem;"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Accordion Expandable Details Body -->
+      <div id="progressAccordionBody" style="display: none; padding: 0.85rem 1.25rem 1.1rem 1.25rem; border-top: 1px solid var(--border-light); background: rgba(0, 0, 0, 0.2);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.85rem;">
+          <button type="button" onclick="resetTopicLearningProgress()" title="Reset all node progress for this roadmap" style="padding: 0.35rem 0.8rem; font-size: 0.78rem; font-weight: 600; border-radius: 6px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(239, 68, 68, 0.25)'" onmouseout="this.style.background='rgba(239, 68, 68, 0.12)'">
+            <i class='bx bx-refresh' style="font-size: 1rem;"></i> Reset Progress
+          </button>
+          
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; flex-wrap: wrap;">
+            <span style="padding: 0.3rem 0.75rem; border-radius: 6px; background: rgba(74, 222, 128, 0.12); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); display: inline-flex; align-items: center; gap: 0.35rem;">
+              <i class='bx bx-check-circle'></i> Learned: <strong id="roadmapLearnedCount">0</strong>
+            </span>
+            <span style="padding: 0.3rem 0.75rem; border-radius: 6px; background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); display: inline-flex; align-items: center; gap: 0.35rem;">
+              <i class='bx bx-time-five'></i> In Progress: <strong id="roadmapInProgressCount">0</strong>
+            </span>
+            <span style="padding: 0.3rem 0.75rem; border-radius: 6px; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid var(--border-light); display: inline-flex; align-items: center; gap: 0.35rem;">
+              <i class='bx bx-circle'></i> Remaining: <strong id="roadmapRemainingCount">0</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="roadmap-section">
+    <div class="container">
+      <div class="roadmap-card">
+        <div class="roadmap-viewer-wrapper">
+          <object data="{{ url_for('static', filename=svg_filename) }}" type="image/svg+xml" id="roadmapObject" style="width: 100%; max-width: 1050px; height: auto; display: block; border-radius: var(--radius-md);">
+            <img src="{{ url_for('static', filename=svg_filename) }}" alt="{{ active_roadmap.title }}" style="width: 100%; max-width: 1050px; height: auto; display: block; border-radius: var(--radius-md);">
+          </object>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Tab 2: Posts View Section -->
+<div id="postsViewTab" style="display: none;">
+  <section style="padding: 2.5rem 0 5rem;">
+    <div class="container">
+      
+      <!-- Posts Search & Header Filter Bar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+        <div>
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary);">Posts in {{ active_roadmap.title }}</h2>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.2rem;">Browse all articles and technical implementation guides under this topic track.</p>
+        </div>
+        
+        <div class="search-box" style="width: 320px;">
+          <i class='bx bx-search'></i>
+          <input type="text" id="postListSearch" oninput="onPostSearchChange()" class="search-input" placeholder="Filter topic posts..." autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Child Posts List Layout -->
+      {% if child_posts %}
+      <div id="postsListContainer" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        {% for post in child_posts %}
+        <div class="post-list-row-item" 
+             data-title="{{ post.title|lower }}" 
+             data-desc="{{ post.description|lower if post.description else '' }}" 
+             data-cat="{{ post.category|lower if post.category else '' }}" 
+             data-tags="{{ (post.tags_list|join(' '))|lower if post.tags_list else '' }}"
+             style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.15rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; transition: all 0.2s ease; box-shadow: var(--shadow-sm);" 
+             onmouseover="this.style.borderColor='#38bdf8'; this.style.transform='translateX(4px)';" 
+             onmouseout="this.style.borderColor='var(--border-medium)'; this.style.transform='none';">
+          
+          <div style="flex: 1; min-width: 280px;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
+              <span class="card-cat-badge" style="font-size: 0.72rem;font-family: 'JetBrains Mono', monospace;padding: 0.15rem 0.5rem; ">{{ post.category }}</span>
+             
+              {% if post.roadmap_block %}
+              <span style="font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 4px; background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-family: 'JetBrains Mono', monospace;">
+                <i class='bx bx-link'></i> {{ post.roadmap_block }}
+              </span>
+              {% endif %}
+            </div>
+
+            <h3 style="font-size: 1.08rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem; line-height: 1.35;">
+              <a href="{{ url_for('topic_detail', slug=post.slug) }}" style="color: inherit; text-decoration: none;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='inherit'">
+                <i class='bx {{ post.icon }}' style="color: #38bdf8; margin-right: 0.35rem;"></i> {{ post.title }}
+              </a>
+            </h3>
+
+            <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+              {{ post.description or 'Detailed architecture guide and concept breakdown.' }}
+            </p>
+
+            {% if post.tags_list %}
+            <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+              {% for tag in post.tags_list %}
+              <span style="font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 4px; background: rgba(255,255,255,0.04); color: var(--text-muted); border: 1px solid var(--border-light); font-family: 'JetBrains Mono', monospace;">
+                #{{ tag }}
+              </span>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+
+          <div style="flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem;">
+            <button type="button" onclick="toggleWishlistItem({ slug: '{{ post.slug }}', title: '{{ post.title|replace('\'', '\\\'') }}', category: '{{ post.category }}', url: '{{ url_for('topic_detail', slug=post.slug) }}', icon: '{{ post.icon }}' })" title="Save to Wishlist" style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-medium); color: #38bdf8; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(56, 189, 248, 0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+              <i class='bx bx-bookmark' style="font-size: 1.15rem;"></i>
+            </button>
+            <a href="{{ url_for('topic_detail', slug=post.slug) }}" class="drawer-full-btn" style="text-decoration: none; padding: 0.55rem 1.1rem; font-weight: 600; font-size: 0.85rem; border-radius: 8px;">
+              Read Article <i class='bx bx-right-arrow-alt' style="margin-left: 0.25rem; font-size: 1.1rem;"></i>
+            </a>
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination Controls Bar -->
+      <div id="postsListPagination" style="margin-top: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--border-light);">
+        <div style="font-size: 0.85rem; color: var(--text-secondary);" id="postsListRange">
+          Showing 1–5 of {{ child_posts|length }} articles
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.4rem;" id="postsListPaginationBtns">
+          <!-- Dynamically populated page buttons -->
+        </div>
+      </div>
+
+      {% else %}
+      <div style="text-align: center; padding: 4rem 2rem; background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg);">
+        <i class='bx bx-book-open' style="font-size: 3rem; color: var(--text-muted); margin-bottom: 0.75rem;"></i>
+        <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">No Articles Found</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">No child posts have been added under this topic track yet.</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </section>
+</div>
+
+<!-- Topic Preview Drawer Slide-Over Component -->
+<div class="drawer-overlay" id="topicDrawerOverlay"></div>
+<aside class="topic-drawer" id="topicDrawer">
+  <!-- Draggable Vertical Resizer Handle Bar -->
+  <div id="drawerResizeHandle" class="drawer-resizer" title="Drag to resize drawer width"></div>
+
+  <div class="drawer-header" style="gap: 0.75rem; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0; flex: 1;">
+      <h3 class="drawer-title" id="drawerTitle" style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Topic Title</h3>
+    </div>
+    
+    <!-- Top-Right Compact Learning Progress Icon Toggle -->
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
+      <div style="display: inline-flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-medium); border-radius: 8px; padding: 2px; gap: 2px;" id="drawerStatusPicker">
+        <button type="button" class="drawer-status-btn" data-status="to-learn" onclick="setNodeProgressStatus('to-learn')" title="To Learn (Click to mark)" style="width: 28px; height: 28px; border-radius: 6px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease;">
+          <i class='bx bx-circle' style="font-size: 1.15rem;"></i>
+        </button>
+        <button type="button" class="drawer-status-btn" data-status="in-progress" onclick="setNodeProgressStatus('in-progress')" title="In Progress (Click to mark)" style="width: 28px; height: 28px; border-radius: 6px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease;">
+          <i class='bx bx-time-five' style="font-size: 1.15rem;"></i>
+        </button>
+        <button type="button" class="drawer-status-btn" data-status="learned" onclick="setNodeProgressStatus('learned')" title="Learned (Click to mark)" style="width: 28px; height: 28px; border-radius: 6px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease;">
+          <i class='bx bx-check-circle' style="font-size: 1.15rem;"></i>
+        </button>
+      </div>
+
+      <span id="drawerStatusBadge" style="font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 700; font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.06); color: var(--text-muted); text-wrap: nowrap; border: 1px solid var(--border-medium);">To Learn</span>
+
+      <button class="drawer-close-btn" id="closeDrawerBtn" title="Close Preview" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px;">
+        <i class='bx bx-x' style="font-size: 1.4rem;"></i>
+      </button>
+    </div>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    
+
+    <div id="drawerContent" class="drawer-content article-body" style="border-top:none;padding-top: 0;"></div>
+
+    <!-- Referral / External Resources Section -->
+    <div class="referral-box" id="drawerReferralBox" style="display: none;">
+      <h4 class="referral-title"><i class='bx bx-link-external'></i> Recommended Resources</h4>
+      <div class="referral-links" id="drawerReferralLinks"></div>
+    </div>
+  </div>
+
+  <div class="drawer-footer">
+    <a href="#" id="drawerFullBtn" class="drawer-full-btn">
+      View Full Article & Implementation <i class='bx bx-right-arrow-alt'></i>
+    </a>
+  </div>
+</aside>
+
+<script>
+window.topicPostsData = {{ child_posts|tojson|safe if child_posts else '[]' }};
+
+let currentTopicPostsPage = 1;
+const TOPIC_POSTS_PER_PAGE = 5;
+
+function filterPostCards() {
+  onPostSearchChange();
+}
+
+function onPostSearchChange() {
+  currentTopicPostsPage = 1;
+  updatePostsListUI();
+}
+
+function updatePostsListUI() {
+  const query = (document.getElementById('postListSearch')?.value || '').toLowerCase().trim();
+  const allRows = Array.from(document.querySelectorAll('#postsListContainer .post-list-row-item'));
+  if (!allRows || allRows.length === 0) return;
+
+  // Filter matching rows
+  const matchingRows = allRows.filter(row => {
+    const title = row.getAttribute('data-title') || '';
+    const desc = row.getAttribute('data-desc') || '';
+    const cat = row.getAttribute('data-cat') || '';
+    const tags = row.getAttribute('data-tags') || '';
+    
+    if (!query) return true;
+    return title.includes(query) || desc.includes(query) || cat.includes(query) || tags.includes(query);
+  });
+
+  // Hide all rows initially
+  allRows.forEach(r => r.style.display = 'none');
+
+  // Calculate pagination
+  const total = matchingRows.length;
+  const totalPages = Math.ceil(total / TOPIC_POSTS_PER_PAGE) || 1;
+
+  if (currentTopicPostsPage > totalPages) currentTopicPostsPage = totalPages;
+  if (currentTopicPostsPage < 1) currentTopicPostsPage = 1;
+
+  const start = (currentTopicPostsPage - 1) * TOPIC_POSTS_PER_PAGE;
+  const end = Math.min(start + TOPIC_POSTS_PER_PAGE, total);
+
+  // Show page slice
+  matchingRows.slice(start, end).forEach(r => {
+    r.style.display = 'flex';
+  });
+
+  // Update Range text indicator
+  const rangeEl = document.getElementById('postsListRange');
+  if (rangeEl) {
+    rangeEl.textContent = total === 0 ? '0 articles found' : `Showing ${start + 1}–${end} of ${total} articles`;
+  }
+
+  // Build pagination buttons
+  const btnsContainer = document.getElementById('postsListPaginationBtns');
+  if (btnsContainer) {
+    btnsContainer.innerHTML = '';
+    if (totalPages > 1) {
+      // Prev Button
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.innerHTML = "<i class='bx bx-chevron-left'></i> Prev";
+      prevBtn.disabled = (currentTopicPostsPage === 1);
+      prevBtn.style.cssText = "padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-medium); color: var(--text-primary); cursor: pointer;";
+      if (prevBtn.disabled) prevBtn.style.opacity = '0.4';
+      prevBtn.onclick = () => { currentTopicPostsPage--; updatePostsListUI(); };
+      btnsContainer.appendChild(prevBtn);
+
+      // Page Number buttons
+      for (let i = 1; i <= totalPages; i++) {
+        const pBtn = document.createElement('button');
+        pBtn.type = 'button';
+        pBtn.textContent = i;
+        const isActive = (i === currentTopicPostsPage);
+        pBtn.style.cssText = `padding: 0.4rem 0.75rem; font-size: 0.82rem; font-weight: 700; border-radius: 6px; border: 1px solid ${isActive ? '#38bdf8' : 'var(--border-medium)'}; background: ${isActive ? '#0284c7' : 'transparent'}; color: ${isActive ? '#fff' : 'var(--text-secondary)'}; cursor: pointer;`;
+        pBtn.onclick = () => { currentTopicPostsPage = i; updatePostsListUI(); };
+        btnsContainer.appendChild(pBtn);
+      }
+
+      // Next Button
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.innerHTML = "Next <i class='bx bx-chevron-right'></i>";
+      nextBtn.disabled = (currentTopicPostsPage === totalPages);
+      nextBtn.style.cssText = "padding: 0.4rem 0.85rem; font-size: 0.82rem; font-weight: 600; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-medium); color: var(--text-primary); cursor: pointer;";
+      if (nextBtn.disabled) nextBtn.style.opacity = '0.4';
+      nextBtn.onclick = () => { currentTopicPostsPage++; updatePostsListUI(); };
+      btnsContainer.appendChild(nextBtn);
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updatePostsListUI();
+});
+
+function toggleProgressAccordion() {
+  const body = document.getElementById('progressAccordionBody');
+  const icon = document.getElementById('progressAccordionIcon');
+  if (!body) return;
+  if (body.style.display === 'none' || !body.style.display) {
+    body.style.display = 'block';
+    if (icon) icon.className = 'bx bx-chevron-up';
+  } else {
+    body.style.display = 'none';
+    if (icon) icon.className = 'bx bx-chevron-down';
+  }
+}
+
+function resetTopicLearningProgress() {
+  if (confirm('Are you sure you want to reset all progress for this roadmap?')) {
+    try {
+      localStorage.removeItem('sd_roadmap_progress');
+    } catch(e) {}
+    if (typeof saveRoadmapProgress === 'function') {
+      saveRoadmapProgress({});
+    }
+    if (typeof updateProgressHeaderStats === 'function') {
+      updateProgressHeaderStats();
+    }
+    window.location.reload();
+  }
+}
+
+function toggleDrawerWidth() {
+  const drawer = document.getElementById('topicDrawer');
+  const icon = document.getElementById('expandDrawerIcon');
+  if (!drawer) return;
+  drawer.classList.toggle('expanded');
+  if (drawer.classList.contains('expanded')) {
+    if (icon) icon.className = 'bx bx-exit-fullscreen';
+  } else {
+    if (icon) icon.className = 'bx bx-expand-alt';
+  }
+}
+
+// Draggable vertical bar to adjust drawer width smoothly
+(function initDrawerResizer() {
+  document.addEventListener('DOMContentLoaded', () => {
+    const drawer = document.getElementById('topicDrawer');
+    const resizer = document.getElementById('drawerResizeHandle');
+    if (!drawer || !resizer) return;
+
+    let isResizing = false;
+
+    resizer.addEventListener('mousedown', (e) => {
+      isResizing = true;
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+      resizer.classList.add('active');
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isResizing) return;
+      const newWidth = window.innerWidth - e.clientX;
+      const minW = 340;
+      const maxW = Math.round(window.innerWidth * 0.95);
+      if (newWidth >= minW && newWidth <= maxW) {
+        drawer.style.width = newWidth + 'px';
+        drawer.style.maxWidth = 'none';
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isResizing) {
+        isResizing = false;
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+        resizer.classList.remove('active');
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+function switchTopicTab(tab) {
+  const roadmapTab = document.getElementById('roadmapViewTab');
+  const postsTab = document.getElementById('postsViewTab');
+  const rBtn = document.getElementById('tabRoadmapBtn');
+  const pBtn = document.getElementById('tabPostsBtn');
+
+  if (tab === 'roadmap') {
+    roadmapTab.style.display = 'block';
+    postsTab.style.display = 'none';
+    rBtn.style.background = 'rgba(56, 189, 248, 0.2)';
+    rBtn.style.borderColor = '#38bdf8';
+    rBtn.style.color = '#38bdf8';
+    rBtn.style.boxShadow = '0 4px 15px rgba(56, 189, 248, 0.2)';
+    pBtn.style.background = 'var(--bg-surface)';
+    pBtn.style.borderColor = 'var(--border-medium)';
+    pBtn.style.color = 'var(--text-secondary)';
+    pBtn.style.boxShadow = 'none';
+  } else {
+    roadmapTab.style.display = 'none';
+    postsTab.style.display = 'block';
+    pBtn.style.background = 'rgba(56, 189, 248, 0.2)';
+    pBtn.style.borderColor = '#38bdf8';
+    pBtn.style.color = '#38bdf8';
+    pBtn.style.boxShadow = '0 4px 15px rgba(56, 189, 248, 0.2)';
+    rBtn.style.background = 'var(--bg-surface)';
+    rBtn.style.borderColor = 'var(--border-medium)';
+    rBtn.style.color = 'var(--text-secondary)';
+    rBtn.style.boxShadow = 'none';
+  }
+}
+
+function filterPostCards() {
+  const query = document.getElementById('postListSearch').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.post-card-item');
+  cards.forEach(card => {
+    const title = card.getAttribute('data-title') || '';
+    const desc = card.getAttribute('data-desc') || '';
+    if (!query || title.includes(query) || desc.includes(query)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+{% endblock %}

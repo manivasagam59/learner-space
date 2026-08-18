@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if topic %}Edit: {{ topic.title }}{% else %}Untitled document{% endif %} | VS Code Dark Editor</title>
+
+  <!-- Google Fonts & Boxicons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    :root {
+      --vscode-bg: #1e1e1e;
+      --vscode-header-bg: #181818;
+      --vscode-sidebar-bg: #252526;
+      --vscode-border: #333333;
+      --vscode-accent: #0e639c;
+      --vscode-accent-hover: #1177bb;
+      --text-main: #cccccc;
+      --text-bright: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--vscode-bg);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       1. Top VS Code Header Navigation Bar
+       -------------------------------------------------------------------------- */
+    .vscode-header {
+      height: 54px;
+      background: var(--vscode-header-bg);
+      border-bottom: 1px solid var(--vscode-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      z-index: 50;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #2d2d2d;
+      border: 1px solid #3c3c3c;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #3c3c3c;
+    }
+
+    .doc-title-input {
+      background: transparent;
+      border: none;
+      color: var(--text-bright);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      min-width: 50px;
+      max-width: 80%;
+    }
+
+    .doc-title-input::placeholder {
+      color: #888;
+    }
+
+    .char-counter {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.5rem;
+    }
+
+    .status-badge.saved {
+      color: #4ade80;
+    }
+
+    .btn-vscode {
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #3c3c3c;
+      background: #2d2d2d;
+      color: var(--text-bright);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-vscode:hover {
+      background: #3c3c3c;
+    }
+
+    .btn-publish {
+      background: var(--vscode-accent);
+      border-color: var(--vscode-accent);
+      color: #fff;
+    }
+
+    .btn-publish:hover {
+      background: var(--vscode-accent-hover);
+    }
+
+    /* --------------------------------------------------------------------------
+       2. Editor Workspace Container
+       -------------------------------------------------------------------------- */
+    .editor-workspace {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 54px);
+      overflow: hidden;
+    }
+
+    .editor-main-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--vscode-bg);
+    }
+
+    /* --------------------------------------------------------------------------
+       3. Code Snippet Toolbar
+       -------------------------------------------------------------------------- */
+    .toolbar-container {
+      background: #252526;
+      border-bottom: 1px solid var(--vscode-border);
+      padding: 0.4rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .snippet-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .snippet-btn {
+      background: #333333;
+      border: 1px solid #444444;
+      color: #cccccc;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .snippet-btn:hover {
+      background: #444444;
+      color: #ffffff;
+    }
+
+    .btn-vscode.active {
+      background: var(--vscode-accent, #0e639c) !important;
+      border-color: var(--vscode-accent, #0e639c) !important;
+      color: #ffffff !important;
+    }
+
+    /* View Mode Switcher Tabs */
+    .view-mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #18181b;
+      padding: 0.2rem;
+      border-radius: 6px;
+      border: 1px solid #333;
+    }
+
+    .mode-tab-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a1a1aa;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .mode-tab-btn:hover {
+      color: #fff;
+    }
+
+    .mode-tab-btn.active {
+      background: #27272a;
+      color: #38bdf8;
+      border: 1px solid #3f3f46;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. Monaco Code Editor & WYSIWYG View
+       -------------------------------------------------------------------------- */
+    .code-view-container {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      background: var(--vscode-bg);
+    }
+
+    #monacoContainer {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    #wysiwygContainer {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+      background: #09090b;
+      padding: 2.5rem 3.5rem;
+      overflow-y: auto;
+      display: none;
+    }
+
+    #wysiwygEditor {
+      min-height: 100%;
+      outline: none;
+      color: #cbd5e1;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    #wysiwygEditor img,
+    .topic-content img,
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      object-fit: contain;
+      border-radius: 8px;
+      margin: 1.25rem auto;
+      display: block;
+    }
+
+    #wysiwygEditor table,
+    .topic-content table,
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: #121318;
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #wysiwygEditor th,
+    .topic-content th,
+    .data-table th {
+      background: #1a1c23;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #3f3f46;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    #wysiwygEditor td,
+    .topic-content td,
+    .data-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #27272a;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* --------------------------------------------------------------------------
+       5. Right Document Settings Sidebar
+       -------------------------------------------------------------------------- */
+    .editor-sidebar {
+      width: 350px;
+      min-width: 350px;
+      background: var(--vscode-sidebar-bg);
+      border-left: 1px solid var(--vscode-border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .editor-sidebar.collapsed {
+      width: 0px !important;
+      min-width: 0px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      border-left-color: transparent !important;
+    }
+
+    .editor-sidebar.collapsed * {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .sidebar-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--vscode-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar-header:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .sidebar-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-bright);
+    }
+
+    .sidebar-section {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--vscode-border);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888888;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #aaaaaa;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: #1e1e1e;
+      border: 1px solid var(--vscode-border);
+      border-radius: 4px;
+      color: var(--text-bright);
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--vscode-accent);
+    }
+
+    select.form-control option {
+      background: #18181b;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Header Navigation Bar -->
+  <header class="vscode-header">
+    <div class="header-left">
+      <a href="{{ url_for('admin_dashboard') }}" class="back-btn" title="Back to Admin Dashboard">
+        <i class='bx bx-chevron-left'></i>
+      </a>
+      <input type="text" id="docTitleInput" class="doc-title-input" placeholder="Untitled document"
+        value="{{ topic.title if topic else '' }}" maxlength="255">
+      <span class="char-counter"><span id="titleLength">0</span>/255</span>
+    </div>
+
+    <div class="header-right">
+      <div class="status-badge" id="saveStatusBadge">
+        <i class='bx bx-check-circle'></i> <span id="statusText">DRAFT</span>
+      </div>
+
+      <button type="button" class="btn-vscode" id="openSitePreviewBtn"
+        style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 600;">
+        <i class='bx bx-show'></i> Preview
+      </button>
+
+      <button type="button" class="btn-vscode" id="getAiPromptBtn"
+        style="background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.4); color: #e9d5ff;">
+        <i class='bx bx-bot' style="font-size: 1.1rem; color: #c084fc;"></i> Get AI Prompt
+      </button>
+
+      <button type="button" class="btn-vscode" id="toggleSidebarTopBtn" title="Toggle Document Settings Sidebar"
+        onclick="toggleDocumentSettingsSidebar()">
+        <i class='bx bx-sidebar' style="font-size: 1.1rem; color: #38bdf8;"></i> Settings
+      </button>
+
+      <button type="button" class="btn-vscode" id="saveDraftBtn">
+        <i class='bx bx-save'></i> Save Draft
+      </button>
+
+      <button type="button" class="btn-vscode btn-publish" id="publishBtn">
+        Publish <i class='bx bx-right-arrow-alt'></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Workspace Container -->
+  <div class="editor-workspace">
+
+    <!-- Main Editor Panel -->
+    <div class="editor-main-panel">
+
+      <!-- Snippet Actions Toolbar & Mode Selector -->
+      <div class="toolbar-container">
+
+        <!-- Snippet Actions -->
+        <div class="snippet-group">
+          <button type="button" class="snippet-btn" onclick="formatRichText('bold')" title="Bold Text">
+            <i class='bx bx-bold'></i>
+          </button>
+          <button type="button" class="snippet-btn" onclick="formatRichText('italic')" title="Italic Text">
+            <i class='bx bx-italic'></i>
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('ul')" title="Insert Bullet List">
+            <i class='bx bx-list-ul'></i> List
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('ol')" title="Insert Numbered List">
+            <i class='bx bx-list-ol'></i> Numbered
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('h2')" title="Insert H2 Heading">
+            <i class='bx bx-heading'></i> H2
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('h3')" title="Insert H3 Subheading">
+            <i class='bx bx-heading'></i> H3
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('quote')" title="Insert Custom Quote">
+            <i class='bx bx-quote-left'></i> Quote
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('callout')" title="Insert Callout Box">
+            <i class='bx bx-info-circle'></i> Callout
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('code')" title="Insert Code Block">
+            <i class='bx bx-code-alt'></i> Code Block
+          </button>
+          <button type="button" class="snippet-btn" onclick="insertSnippet('table')" title="Insert Data Table">
+            <i class='bx bx-table'></i> Table
+          </button>
+
+          <span style="display: inline-block; width: 1px; height: 18px; background: #444; margin: 0 0.25rem;"></span>
+
+          <button type="button" class="snippet-btn" id="formatCodeBtn" title="Format & Auto-Indent HTML Code"
+            style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8; font-weight: 600;">
+            <i class='bx bx-code-curly'></i> Format Code
+          </button>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="view-mode-tabs">
+          <button type="button" class="mode-tab-btn active" id="modeCodeBtn">
+            <i class='bx bx-code-alt'></i> Code View
+          </button>
+          <button type="button" class="mode-tab-btn" id="modeWysiwygBtn">
+            <i class='bx bx-edit'></i> Visual Rich Text Editor
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Coordinated View Modes Container -->
+      <div class="code-view-container">
+        <div id="monacoContainer"></div>
+        <div id="wysiwygContainer">
+          <div id="wysiwygEditor" contenteditable="true" class="topic-content article-body"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Document Settings Sidebar -->
+    <aside class="editor-sidebar">
+      <div class="sidebar-header" onclick="toggleDocumentSettingsSidebar()" title="Click to Collapse / Expand Sidebar">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class='bx bx-slider-alt' style="font-size: 1.1rem; color: #38bdf8;"></i>
+          <span class="sidebar-title">Document Settings</span>
+        </div>
+        <button type="button" class="btn-vscode" id="toggleSidebarBtn"
+          style="padding: 0.2rem 0.4rem; font-size: 0.8rem; background: transparent; border: none; color: #a1a1aa;"
+          title="Collapse Settings">
+          <i class='bx bx-chevron-right' id="sidebarToggleIcon"
+            style="font-size: 1.25rem; transition: transform 0.3s ease;"></i>
+        </button>
+      </div>
+
+      <form id="topicSaveForm">
+        <input type="hidden" name="id" value="{{ topic.id if topic else '' }}">
+        <input type="hidden" name="title" id="formTitle">
+        <input type="hidden" name="content" id="formContent">
+        <input type="hidden" name="is_upcoming" id="formIsUpcoming" value="{{ topic.is_upcoming if topic else 0 }}">
+
+        <!-- Post Info -->
+        <div class="sidebar-section">
+          <div class="section-label">Post Info</div>
+
+          <div class="form-group">
+            <label class="form-label" for="roadmapSelect">Roadmap Track</label>
+            <select id="roadmapSelect" name="roadmap_slug" class="form-control">
+              {% if roadmaps %}
+                {% for r in roadmaps %}
+                  <option value="{{ r.slug }}" {% if (topic and topic.roadmap_slug == r.slug) or (not topic and r.slug == 'system-design') %}selected{% endif %}>
+                    {{ r.title }}
+                  </option>
+                {% endfor %}
+              {% else %}
+                <option value="system-design" selected>System Design Roadmap</option>
+              {% endif %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roadmapBlockInput">Mapped Roadmap Node Block</label>
+            <input type="text" id="roadmapBlockInput" name="roadmap_block" class="form-control" placeholder="e.g. What is System Design?" value="{{ topic.roadmap_block if topic and topic.roadmap_block else '' }}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="categorySelect">Category</label>
+            <select id="categorySelect" name="category" class="form-control">
+              <option value="Foundations" {% if topic and topic.category=='Foundations' %}selected{% endif %}>
+                Foundations</option>
+              <option value="Data Systems" {% if topic and topic.category=='Data Systems' %}selected{% endif %}>Data
+                Systems</option>
+              <option value="Infrastructure" {% if topic and topic.category=='Infrastructure' %}selected{% endif %}>
+                Infrastructure</option>
+              <option value="Architecture" {% if topic and topic.category=='Architecture' %}selected{% endif %}>
+                Architecture</option>
+              <option value="Case Studies" {% if topic and topic.category=='Case Studies' %}selected{% endif %}>Case
+                Studies</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="excerptInput">Description</label>
+            <textarea id="excerptInput" name="description" class="form-control" style="resize: vertical;" rows="4"
+              placeholder="Description of topic..." maxlength="500">{{ topic.description if topic else '' }}</textarea>
+            <div
+              style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #888; margin-top: 0.3rem;">
+              <span>0/500</span>
+              <span id="wordCounter">0 words</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tagsInput">Tags (Comma separated)</label>
+            <input type="text" id="tagsInput" name="tags" class="form-control" placeholder="e.g. Redis, Caching"
+              value="{{ topic.tags if topic else '' }}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="statsInput">Difficulty / Pillar Tag</label>
+            <input type="text" id="statsInput" name="stats" class="form-control" placeholder="e.g. High Demand"
+              value="{{ topic.stats if topic else 'Core Concept' }}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="iconInput">Boxicons Icon</label>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <div id="iconPreviewBadge"
+                style="width: 36px; height: 36px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.25rem; flex-shrink: 0;">
+                <i class='bx {{ topic.icon if topic else "bx-book-open" }}' id="iconPreviewEl"></i>
+              </div>
+              <input type="text" id="iconInput" name="icon" class="form-control" placeholder="bx-book-open"
+                value="{{ topic.icon if topic else 'bx-book-open' }}">
+              <button type="button" class="btn-vscode" id="openIconPickerBtn" onclick="openIconPickerModal()"
+                style="white-space: nowrap; padding: 0.5rem 0.75rem; font-size: 0.82rem; cursor: pointer;">
+                <i class='bx bx-grid-alt'></i> Choose Icon
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referral Links -->
+        <div class="sidebar-section">
+          <div class="section-label">Referral Links & Resources</div>
+          <div class="form-group">
+            <label class="form-label" for="refLinksInput">External Links (1 per line)</label>
+            <textarea id="refLinksInput" name="referral_links" class="form-control" rows="3"
+              placeholder="https://swimm.io&#10;https://crio.do">{{ topic.referral_links if topic and topic.referral_links else '' }}</textarea>
+          </div>
+        </div>
+
+      </form>
+    </aside>
+
+  </div>
+
+  <!-- Monaco Editor CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+
+  <script>
+    let monacoEditor;
+
+    // Load Monaco Editor
+    require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' } });
+    require(['vs/editor/editor.main'], function () {
+      const initialCode = `{% if topic and topic.content %}{{ topic.content|safe }}{% else %}<div class="topic-content">
+  <h2>Architecture Overview</h2>
+  <p>Write your detailed system design guide code here...</p>
+
+  <blockquote class="custom-quote">
+    <i class='bx bx-quote-left'></i>
+    "Architecture trade-offs dictate system resilience under high concurrency."
+  </blockquote>
+</div>{% endif %}`;
+
+      monacoEditor = monaco.editor.create(document.getElementById('monacoContainer'), {
+        value: initialCode,
+        language: 'html',
+        theme: 'vs-dark',
+        automaticLayout: true,
+        fontSize: 14,
+        fontFamily: "'JetBrains Mono', monospace",
+        minimap: { enabled: true },
+        wordWrap: 'on',
+        lineNumbers: 'on',
+        scrollBeyondLastLine: false,
+        padding: { top: 16, bottom: 16 }
+      });
+
+      monacoEditor.onDidChangeModelContent(() => {
+        updateLivePreview();
+      });
+
+      updateLivePreview();
+    });
+
+    function updateLivePreview() {
+      if (typeof currentViewMode !== 'undefined' && currentViewMode === 'code' && typeof wysiwygEditor !== 'undefined' && wysiwygEditor && typeof monacoEditor !== 'undefined' && monacoEditor) {
+        if (document.activeElement !== wysiwygEditor) {
+          wysiwygEditor.innerHTML = monacoEditor.getValue();
+        }
+      }
+    }
+
+    function toggleDocumentSettingsSidebar() {
+      const sidebar = document.querySelector('.editor-sidebar');
+      const toggleIcon = document.getElementById('sidebarToggleIcon');
+      const topBtn = document.getElementById('toggleSidebarTopBtn');
+
+      if (!sidebar) return;
+
+      sidebar.classList.toggle('collapsed');
+      const isCollapsed = sidebar.classList.contains('collapsed');
+
+      if (toggleIcon) {
+        toggleIcon.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      if (topBtn) {
+        topBtn.style.color = isCollapsed ? '#38bdf8' : '';
+        topBtn.style.background = isCollapsed ? 'rgba(56, 189, 248, 0.15)' : '';
+      }
+
+      setTimeout(() => {
+        if (typeof monacoEditor !== 'undefined' && monacoEditor) {
+          monacoEditor.layout();
+        }
+      }, 310);
+    }
+
+    window.toggleDocumentSettingsSidebar = toggleDocumentSettingsSidebar;
+
+    // Character & Word Counter
+    const docTitleInput = document.getElementById('docTitleInput');
+    const titleLength = document.getElementById('titleLength');
+    const excerptInput = document.getElementById('excerptInput');
+    const wordCounter = document.getElementById('wordCounter');
+
+    function updateTitleCount() {
+      titleLength.textContent = docTitleInput.value.length;
+    }
+
+    function updateWordCount() {
+      const text = excerptInput.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      wordCounter.textContent = `${words} words`;
+    }
+
+    docTitleInput.addEventListener('input', updateTitleCount);
+    excerptInput.addEventListener('input', updateWordCount);
+    updateTitleCount();
+    updateWordCount();
+
+    // Coordinated View Modes (Code View vs Visual Rich Text Editor)
+    let currentViewMode = 'code';
+    const modeCodeBtn = document.getElementById('modeCodeBtn');
+    const modeWysiwygBtn = document.getElementById('modeWysiwygBtn');
+    const monacoContainer = document.getElementById('monacoContainer');
+    const wysiwygContainer = document.getElementById('wysiwygContainer');
+    const wysiwygEditor = document.getElementById('wysiwygEditor');
+
+    // Sync Monaco to WYSIWYG on initial model load
+    if (monacoEditor) {
+      monacoEditor.onDidChangeModelContent(() => {
+        if (currentViewMode === 'code' && wysiwygEditor) {
+          wysiwygEditor.innerHTML = monacoEditor.getValue();
+        }
+      });
+      if (wysiwygEditor) {
+        wysiwygEditor.innerHTML = monacoEditor.getValue();
+      }
+    }
+
+    if (wysiwygEditor) {
+      wysiwygEditor.addEventListener('input', () => {
+        if (currentViewMode === 'wysiwyg' && monacoEditor) {
+          monacoEditor.setValue(wysiwygEditor.innerHTML);
+        }
+      });
+    }
+
+    function switchMode(mode) {
+      currentViewMode = mode;
+      if (mode === 'code') {
+        if (modeCodeBtn) modeCodeBtn.classList.add('active');
+        if (modeWysiwygBtn) modeWysiwygBtn.classList.remove('active');
+        if (wysiwygContainer) wysiwygContainer.style.display = 'none';
+        if (monacoContainer) monacoContainer.style.display = 'block';
+
+        if (monacoEditor && wysiwygEditor) {
+          monacoEditor.setValue(wysiwygEditor.innerHTML);
+          monacoEditor.layout();
+        }
+      } else {
+        if (modeWysiwygBtn) modeWysiwygBtn.classList.add('active');
+        if (modeCodeBtn) modeCodeBtn.classList.remove('active');
+        if (monacoContainer) monacoContainer.style.display = 'none';
+        if (wysiwygContainer) wysiwygContainer.style.display = 'block';
+
+        if (monacoEditor && wysiwygEditor) {
+          wysiwygEditor.innerHTML = monacoEditor.getValue();
+        }
+      }
+    }
+
+    if (modeCodeBtn) modeCodeBtn.addEventListener('click', () => switchMode('code'));
+    if (modeWysiwygBtn) modeWysiwygBtn.addEventListener('click', () => switchMode('wysiwyg'));
+
+    // Formatting Controls for both Code & WYSIWYG modes
+    function formatRichText(command) {
+      if (currentViewMode === 'wysiwyg' && wysiwygEditor) {
+        wysiwygEditor.focus();
+        document.execCommand(command, false, null);
+        if (monacoEditor) {
+          monacoEditor.setValue(wysiwygEditor.innerHTML);
+        }
+      } else {
+        insertSnippet(command);
+      }
+    }
+
+    // Site Rendered Preview Modal Logic
+    const openSitePreviewBtn = document.getElementById('openSitePreviewBtn');
+    const closeSitePreviewModalBtn = document.getElementById('closeSitePreviewModalBtn');
+    const fullSitePreviewModalOverlay = document.getElementById('fullSitePreviewModalOverlay');
+
+    function openSitePreview() {
+      if (currentViewMode === 'wysiwyg' && wysiwygEditor && monacoEditor) {
+        monacoEditor.setValue(wysiwygEditor.innerHTML);
+      }
+
+      const rawContent = (monacoEditor ? monacoEditor.getValue() : '') || (wysiwygEditor ? wysiwygEditor.innerHTML : '');
+      const docTitle = (docTitleInput ? docTitleInput.value.trim() : '') || 'Untitled document';
+      const category = (document.getElementById('categorySelect') ? document.getElementById('categorySelect').value : 'Foundations') || 'Foundations';
+      const description = (document.getElementById('excerptInput') ? document.getElementById('excerptInput').value.trim() : '') || '';
+      const stats = (document.getElementById('statsInput') ? document.getElementById('statsInput').value : 'Core Concept') || 'Core Concept';
+      const tags = (document.getElementById('tagsInput') ? document.getElementById('tagsInput').value : '') || '';
+
+      document.getElementById('previewHeaderTitle').textContent = docTitle;
+      document.getElementById('sitePreviewUrl').textContent = `systemdesign.dev/topic/${docTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      document.getElementById('previewBreadcrumbCategory').textContent = category;
+      document.getElementById('previewHeaderBadge').textContent = category;
+      document.getElementById('previewHeaderStats').textContent = stats;
+
+      const previewDescEl = document.getElementById('previewHeaderDesc');
+      if (previewDescEl) {
+        if (description) {
+          previewDescEl.textContent = description;
+          previewDescEl.style.display = 'block';
+        } else {
+          previewDescEl.style.display = 'none';
+        }
+      }
+
+      const tagsContainer = document.getElementById('previewHeaderTags');
+      if (tagsContainer) {
+        tagsContainer.innerHTML = tags ? tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') : '';
+      }
+
+      const previewArticleBody = document.getElementById('previewArticleBody');
+      if (previewArticleBody) {
+        previewArticleBody.innerHTML = rawContent;
+      }
+
+      const tocList = document.getElementById('previewTocList');
+      if (tocList && previewArticleBody) {
+        const h2Elements = previewArticleBody.querySelectorAll('h2');
+        if (h2Elements.length > 0) {
+          let tocHtml = '';
+          h2Elements.forEach((h2, idx) => {
+            const h2Id = `preview-section-${idx}`;
+            h2.id = h2Id;
+            tocHtml += `<li><a href="#${h2Id}" style="color: #38bdf8; text-decoration: none;">${h2.textContent}</a></li>`;
+          });
+          tocList.innerHTML = tocHtml;
+        } else {
+          tocList.innerHTML = '<li><a href="#" style="color: #38bdf8;">Overview</a></li>';
+        }
+      }
+
+      if (fullSitePreviewModalOverlay) {
+        fullSitePreviewModalOverlay.style.display = 'flex';
+      }
+    }
+
+    if (openSitePreviewBtn) {
+      openSitePreviewBtn.addEventListener('click', openSitePreview);
+    }
+
+    if (closeSitePreviewModalBtn) {
+      closeSitePreviewModalBtn.addEventListener('click', () => {
+        if (fullSitePreviewModalOverlay) fullSitePreviewModalOverlay.style.display = 'none';
+      });
+    }
+
+    // Code Snippet Inserter Helper (Supports both Code View & WYSIWYG Editor)
+    function insertSnippet(type) {
+      const snippets = {
+        ul: '\n<ul>\n  <li>First list item explanation...</li>\n  <li>Second list item detail...</li>\n  <li>Third list item note...</li>\n</ul>\n',
+        ol: '\n<ol>\n  <li>First step or concept...</li>\n  <li>Second step or concept...</li>\n  <li>Third step or concept...</li>\n</ol>\n',
+        h2: '\n<h2>Section Title Here</h2>\n',
+        h3: '\n<h3>Subheading Title Here</h3>\n',
+        quote: '\n<blockquote class="custom-quote">\n  <i class="bx bx-quote-left"></i>\n  "Architecture trade-offs dictate system resilience under high concurrency."\n</blockquote>\n',
+        callout: '\n<div class="callout-box">\n  <i class="bx bx-info-circle callout-icon"></i>\n  <div class="callout-content">\n    <div class="callout-title">Key Architectural Note</div>\n    Write your key take-away or reference note here...\n  </div>\n</div>\n',
+        code: '\n<div class="code-block">\n  <div class="code-header">\n    <span>python</span>\n    <span class="copy-btn"><i class="bx bx-copy"></i> Copy</span>\n  </div>\n  <pre><code># Insert code snippet here\nclass SystemDesignService:\n    pass</code></pre>\n</div>\n',
+        table: '\n<div class="table-wrapper">\n  <table class="data-table">\n    <thead>\n      <tr><th>Feature</th><th>Option A</th><th>Option B</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Latency</td><td>Sub-ms</td><td>50ms</td></tr>\n    </tbody>\n  </table>\n</div>\n'
+      };
+
+      const snippet = snippets[type] || '';
+
+      if (currentViewMode === 'code' && monacoEditor) {
+        const selection = monacoEditor.getSelection();
+        const op = { range: selection, text: snippet, forceMoveMarkers: true };
+        monacoEditor.executeEdits("my-source", [op]);
+        monacoEditor.focus();
+      } else if (wysiwygEditor) {
+        wysiwygEditor.focus();
+        document.execCommand('insertHTML', false, snippet);
+        if (monacoEditor) {
+          monacoEditor.setValue(wysiwygEditor.innerHTML);
+        }
+      }
+    }
+
+    // Format & Auto-Indent HTML Code Helper
+    const formatCodeBtn = document.getElementById('formatCodeBtn');
+
+    function formatCodeInEditor() {
+      if (!monacoEditor) return;
+
+      const formatAction = monacoEditor.getAction('editor.action.formatDocument');
+      if (formatAction) {
+        formatAction.run().then(() => {
+          updateLivePreview();
+          flashFormatSuccess();
+        }).catch(() => {
+          prettyPrintHtml();
+        });
+      } else {
+        prettyPrintHtml();
+      }
+    }
+
+    function prettyPrintHtml() {
+      if (!monacoEditor) return;
+      let rawHtml = monacoEditor.getValue();
+      if (!rawHtml.trim()) return;
+
+      try {
+        let formatted = '';
+        let pad = 0;
+        let tokens = rawHtml.replace(/(>)(<)(\/*)/g, '$1\r\n$2$3').split('\r\n');
+
+        tokens.forEach(line => {
+          let trimmed = line.trim();
+          if (!trimmed) return;
+
+          let indent = 0;
+          if (trimmed.match(/.+<\/\w[^>]*>$/)) {
+            indent = 0;
+          } else if (trimmed.match(/^<\/\w/)) {
+            if (pad !== 0) pad -= 1;
+          } else if (trimmed.match(/^<\w[^>]*[^\/]>.*$/) && !trimmed.startsWith('<!')) {
+            indent = 1;
+          }
+
+          let padding = '  '.repeat(pad);
+          formatted += padding + trimmed + '\n';
+          pad += indent;
+        });
+
+        monacoEditor.setValue(formatted.trim());
+        updateLivePreview();
+        flashFormatSuccess();
+      } catch (err) {
+        console.warn('Pretty print fallback notice:', err);
+      }
+    }
+
+    function flashFormatSuccess() {
+      if (formatCodeBtn) {
+        const originalHtml = formatCodeBtn.innerHTML;
+        formatCodeBtn.innerHTML = "<i class='bx bx-check'></i> Formatted!";
+        formatCodeBtn.style.color = "#4ade80";
+        formatCodeBtn.style.borderColor = "rgba(74, 222, 128, 0.4)";
+        setTimeout(() => {
+          formatCodeBtn.innerHTML = originalHtml;
+          formatCodeBtn.style.color = "#38bdf8";
+          formatCodeBtn.style.borderColor = "rgba(56, 189, 248, 0.3)";
+        }, 2000);
+      }
+    }
+
+    if (formatCodeBtn) {
+      formatCodeBtn.addEventListener('click', formatCodeInEditor);
+    }
+
+    // Save Logic (Draft vs Publish)
+    function saveTopicData(isUpcoming) {
+      if (!monacoEditor) return;
+
+      const form = document.getElementById('topicSaveForm');
+      document.getElementById('formTitle').value = docTitleInput.value.trim() || 'Untitled document';
+      document.getElementById('formContent').value = monacoEditor.getValue();
+      document.getElementById('formIsUpcoming').value = isUpcoming ? 1 : 0;
+
+      const formData = new FormData(form);
+
+      document.getElementById('statusText').textContent = 'SAVING...';
+
+      fetch('/admin/topic/save', {
+        method: 'POST',
+        body: formData
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            document.getElementById('saveStatusBadge').classList.add('saved');
+            document.getElementById('statusText').textContent = isUpcoming ? 'DRAFT SAVED' : 'PUBLISHED';
+            setTimeout(() => {
+              window.location.href = data.redirect;
+            }, 500);
+          }
+        })
+        .catch(err => {
+          console.error('Save failed:', err);
+          document.getElementById('statusText').textContent = 'SAVE ERROR';
+        });
+    }
+
+    document.getElementById('saveDraftBtn').addEventListener('click', () => saveTopicData(1));
+    document.getElementById('publishBtn').addEventListener('click', () => saveTopicData(0));
+  </script>
+
+  <!-- AI Prompt Generator Modal -->
+  <div id="aiPromptModalOverlay"
+    style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+    <div
+      style="width: 100%; max-width: 820px; max-height: 90vh; background: #121318; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+
+      <!-- Modal Header -->
+      <div
+        style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--vscode-border); display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <div
+            style="width: 34px; height: 34px; border-radius: 6px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; color: #c084fc;">
+            <i class='bx bx-bot' style="font-size: 1.25rem;"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">AI Prompt Generator</h3>
+            <p style="font-size: 0.78rem; color: #94a3b8;">Copy this prompt into ChatGPT, Gemini, or Claude to generate
+              or refine your guide code.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-vscode" id="closeAiPromptModalBtn" style="padding: 0.35rem 0.65rem;">
+          <i class='bx bx-x' style="font-size: 1.2rem;"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div style="padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+
+        <div
+          style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.82rem; color: #e9d5ff; display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5;">
+          <i class='bx bx-info-circle' style="font-size: 1.2rem; color: #c084fc; flex-shrink: 0; margin-top: 2px;"></i>
+          <div>
+            <strong>Active Code Included:</strong> This prompt automatically incorporates your active editor code,
+            instructing the AI to modify or enhance your guide without adding conflicting HTML wrapper tags
+            (<code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>).
+          </div>
+        </div>
+
+        <div style="position: relative;">
+          <label
+            style="display: block; font-size: 0.78rem; font-weight: 700; color: #a1a1aa; text-transform: uppercase; margin-bottom: 0.4rem; letter-spacing: 0.05em;">
+            Generated AI Prompt (Includes Active Code)
+          </label>
+          <textarea id="aiPromptTextarea"
+            style="width: 100%; height: 280px; background: #09090b; color: #e2e8f0; border: 1px solid #333; border-radius: 8px; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; outline: none;"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div
+        style="padding: 1rem 1.5rem; background: #1a1c23; border-top: 1px solid var(--vscode-border); display: flex; align-items: center; justify-content: space-between;">
+        <span id="copyPromptStatus"
+          style="font-size: 0.85rem; font-weight: 600; color: #4ade80; display: none; align-items: center; gap: 0.35rem;">
+          <i class='bx bx-check-circle'></i> Copied to Clipboard!
+        </span>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-left: auto;">
+          <button type="button" class="btn-vscode" id="insertSampleCodeBtn"
+            title="Insert starter HTML template into Monaco editor">
+            <i class='bx bx-code-alt'></i> Insert Starter Template
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Smart Paste Choice Modal -->
+  <div id="pasteModalOverlay"
+    style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+    <div
+      style="width: 100%; max-width: 620px; background: #121318; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden;">
+
+      <!-- Header -->
+      <div
+        style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--vscode-border); display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <div
+            style="width: 34px; height: 34px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+            <i class='bx bx-paste' style="font-size: 1.25rem;"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">Web Page Content Detected</h3>
+            <p style="font-size: 0.78rem; color: #94a3b8;">Choose how to insert your copied web content into Monaco
+              Editor.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-vscode" id="closePasteModalBtn" style="padding: 0.35rem 0.65rem;">
+          <i class='bx bx-x' style="font-size: 1.2rem;"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+
+        <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.5;">
+          You are pasting content copied from an external web page. Select your paste preference below:
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+          <button type="button" id="pasteHtmlBtn"
+            style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 10px; padding: 1.25rem; text-align: left; cursor: pointer; transition: all 0.2s ease;">
+            <div
+              style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.35rem; font-size: 0.95rem;">
+              <i class='bx bx-code-alt' style="font-size: 1.2rem;"></i> Paste as Clean HTML
+            </div>
+            <div style="font-size: 0.78rem; color: #a1a1aa; line-height: 1.4;">
+              Preserves headers, links, lists & code tags stripped of inline styling conflicts.
+            </div>
+          </button>
+
+          <button type="button" id="pasteTextBtn"
+            style="background: rgba(255, 255, 255, 0.03); border: 1px solid #3c3c3c; border-radius: 10px; padding: 1.25rem; text-align: left; cursor: pointer; transition: all 0.2s ease;">
+            <div
+              style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; font-size: 0.95rem;">
+              <i class='bx bx-text' style="font-size: 1.2rem;"></i> Paste as Plain Text
+            </div>
+            <div style="font-size: 0.78rem; color: #a1a1aa; line-height: 1.4;">
+              Strips all HTML tags and inserts unformatted plain text.
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Preview Snippet -->
+        <div
+          style="background: #09090b; border: 1px solid #333; border-radius: 8px; padding: 0.85rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #94a3b8; max-height: 90px; overflow: hidden; white-space: pre-wrap; text-overflow: ellipsis;"
+          id="pastePreviewBox">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Site Rendered Preview Modal -->
+  <div id="fullSitePreviewModalOverlay"
+    style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div
+      style="width: 100%; max-width: 1120px; height: 92vh; background: var(--bg-main, #09090b); border: 1px solid var(--border-medium, #333); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.95); overflow: hidden;">
+
+      <!-- Top Bar -->
+      <div
+        style="padding: 0.85rem 1.5rem; background: var(--bg-surface, #121318); border-bottom: 1px solid var(--border-light, #222); display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span
+            style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; display: inline-flex; align-items: center; gap: 0.35rem;">
+            <i class='bx bx-show'></i> Live Site Rendered Preview
+          </span>
+          <span style="font-size: 0.82rem; color: var(--text-muted, #888);"
+            id="sitePreviewUrl">systemdesign.dev/topic/...</span>
+        </div>
+        <button type="button" class="btn-vscode" id="closeSitePreviewModalBtn">
+          <i class='bx bx-x' style="font-size: 1.2rem;"></i> Close Preview
+        </button>
+      </div>
+
+      <!-- Live Article Content Render Frame -->
+      <div style="flex: 1; overflow-y: auto; padding: 2.5rem 3rem;" class="page-content container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" style="margin-bottom: 1.5rem;">
+          <a href="#">Home</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="#">Topics</a>
+          <span class="breadcrumb-separator">/</span>
+          <span id="previewBreadcrumbCategory">Foundations</span>
+        </div>
+
+        <!-- Article Header -->
+        <header class="article-header"
+          style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light, #222);">
+          <div class="card-cat-badge" id="previewHeaderBadge">Foundations</div>
+          <h1 class="article-title" id="previewHeaderTitle"
+            style="font-size: 2.3rem; font-weight: 800; color: #fff; margin: 0.75rem 0 0.75rem 0;">Untitled document
+          </h1>
+          <p class="article-description" id="previewHeaderDesc"
+            style="font-size: 1.05rem; color: #94a3b8; line-height: 1.6; margin-bottom: 1.25rem; display: none;"></p>
+          <div class="article-meta"
+            style="display: flex; gap: 1.5rem; color: var(--text-secondary, #94a3b8); font-size: 0.88rem;">
+            <span><i class='bx bx-bar-chart-alt-2'></i> <span id="previewHeaderStats">Core Concept</span></span>
+          </div>
+          <div class="topic-tags" id="previewHeaderTags" style="margin-top: 1rem;"></div>
+        </header>
+
+        <!-- Article Grid Layout -->
+        <div class="article-layout" style="display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem;">
+          <aside class="toc-sidebar">
+            <div class="toc-title"
+              style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 0.75rem;">
+              Table of Contents</div>
+            <ul class="toc-list" id="previewTocList"
+              style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: #64748b;">
+              <li><a href="#" style="color: #38bdf8;">1. Overview</a></li>
+            </ul>
+          </aside>
+
+          <main class="article-body topic-content" id="previewArticleBody" style="color: #cbd5e1; line-height: 1.8;">
+          </main>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Boxicons Icon Picker Modal -->
+  <div id="iconPickerModalOverlay"
+    style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(10px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 2rem;">
+    <div
+      style="width: 100%; max-width: 740px; max-height: 85vh; background: #121318; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.95); overflow: hidden;">
+
+      <!-- Header -->
+      <div
+        style="padding: 1rem 1.5rem; background: #1a1c23; border-bottom: 1px solid var(--vscode-border); display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <div
+            style="width: 34px; height: 34px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+            <i class='bx bx-grid-alt' style="font-size: 1.25rem;"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff;">Select Boxicons Icon</h3>
+            <p style="font-size: 0.78rem; color: #94a3b8;">Choose an architectural, system design, or code icon for your
+              topic.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-vscode" id="closeIconPickerBtn" onclick="closeIconPickerModal()"
+          style="padding: 0.35rem 0.65rem;">
+          <i class='bx bx-x' style="font-size: 1.2rem;"></i>
+        </button>
+      </div>
+
+      <!-- Search Input Bar -->
+      <div style="padding: 1rem 1.5rem 0.5rem 1.5rem; background: #121318; border-bottom: 1px solid #222;">
+        <div style="position: relative;">
+          <input type="text" id="iconSearchInput"
+            placeholder="Search icons by name (e.g. server, database, code, cloud, sitemap)..."
+            style="width: 100%; padding: 0.65rem 1rem 0.65rem 2.5rem; background: #09090b; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 0.88rem; outline: none;">
+          <i class='bx bx-search'
+            style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 1.1rem;"></i>
+        </div>
+      </div>
+
+      <!-- Icons Grid Container -->
+      <div
+        style="padding: 1.5rem; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 0.75rem; max-height: 52vh;"
+        id="iconGridContainer">
+      </div>
+
+      <!-- Modal Footer -->
+      <div
+        style="padding: 0.85rem 1.5rem; background: #1a1c23; border-top: 1px solid var(--vscode-border); display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 0.78rem; color: #94a3b8;">Active Selection: <strong id="selectedIconLabel"
+            style="color: #38bdf8; font-family: 'JetBrains Mono', monospace;">bx-book-open</strong></span>
+        <button type="button" class="btn-vscode" id="closeIconPickerFooterBtn"
+          onclick="closeIconPickerModal()">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // AI Prompt Generator Logic
+    function generateAiPromptText() {
+      const title = (document.getElementById('docTitleInput') ? document.getElementById('docTitleInput').value.trim() : '') || 'Untitled Document';
+      const activeCode = (monacoEditor ? monacoEditor.getValue().trim() : '');
+
+      let prompt = `ROLE: You are an expert Frontend Engineer. Your ONLY job is to take raw content/notes and convert them into clean HTML snippet code styled strictly using our design system.
+
+STRICT EXECUTION RULES:
+1. Do NOT write conversational filler, preambles, or explanations (do NOT say "Here is your code:" or "Hope this helps").
+2. Do NOT add extra unwanted filler topics or unrequested content beyond formatting the input.
+3. Do NOT output document wrapper tags (NO <!DOCTYPE html>, NO <html>, NO <head>, NO <body>). Output ONLY inner body HTML snippet code.
+4. Do NOT add artificial section/sub-section numbers (such as 1., 1.1, 2.3, 5.3) to <h2> or <h3> headings. Keep headings clean (e.g. <h2>Overview</h2>) UNLESS the provided input explicitly includes section numbers.
+5. STRICT DESIGN SYSTEM COMPONENT CLASSES TO USE:
+
+- Section Title: <h2>Overview & Problem Statement</h2>
+- Subheading: <h3>Key Architectural Challenges</h3>
+- Paragraph Text: <p>Formatted content text...</p>
+
+- Callout Info Box:
+<div class="callout-box">
+  <i class="bx bx-info-circle callout-icon"></i>
+  <div class="callout-content">
+    <div class="callout-title">Key Architectural Note</div>
+    Key takeaway or tip...
+  </div>
+</div>
+
+- Custom Quote:
+<blockquote class="custom-quote">
+  <i class="bx bx-quote-left"></i>
+  "Architectural principle or quote..."
+</blockquote>
+
+- Code Snippet Block:
+<div class="code-block">
+  <div class="code-header">
+    <span>python / javascript / sql</span>
+    <span class="copy-btn"><i class="bx bx-copy"></i> Copy</span>
+  </div>
+  <pre><code>// Code implementation here</code></pre>
+</div>
+
+- Data Comparison Table:
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr><th>Property</th><th>Option A</th><th>Option B</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Latency</td><td>Sub-millisecond</td><td>10-50ms</td></tr>
+    </tbody>
+  </table>
+</div>`;
+
+      if (activeCode) {
+        prompt += `\n\n==================================================\nRAW INPUT / ACTIVE EDITOR CODE TO CONVERT:\n==================================================\n\`\`\`html\n${activeCode}\n\`\`\`\n\nTASK FOR FRONTEND ENGINEER: Convert and wrap the content above for topic "${title}" into structured HTML using our design system components. Do NOT add artificial section numbers (1., 1.1) to headings unless present in the input above. Return ONLY raw HTML snippet code inside markdown code fences (\`\`\`html ... \`\`\`).`;
+      } else {
+        prompt += `\n\nTASK FOR FRONTEND ENGINEER: Generate structured HTML code for topic "${title}" using our design system components above. Do NOT add artificial section numbers (1., 1.1) to headings. Return ONLY raw HTML snippet code inside markdown code fences (\`\`\`html ... \`\`\`).`;
+      }
+
+      return prompt;
+    }
+
+    const getAiPromptBtn = document.getElementById('getAiPromptBtn');
+    const closeAiPromptModalBtn = document.getElementById('closeAiPromptModalBtn');
+    const aiPromptModalOverlay = document.getElementById('aiPromptModalOverlay');
+    const copyAiPromptBtn = document.getElementById('copyAiPromptBtn');
+    const aiPromptTextarea = document.getElementById('aiPromptTextarea');
+    const copyPromptStatus = document.getElementById('copyPromptStatus');
+    const insertSampleCodeBtn = document.getElementById('insertSampleCodeBtn');
+
+    if (getAiPromptBtn && aiPromptModalOverlay) {
+      getAiPromptBtn.addEventListener('click', () => {
+        aiPromptTextarea.value = generateAiPromptText();
+        aiPromptModalOverlay.style.display = 'flex';
+        copyPromptStatus.style.display = 'none';
+      });
+    }
+
+    if (closeAiPromptModalBtn) {
+      closeAiPromptModalBtn.addEventListener('click', () => {
+        aiPromptModalOverlay.style.display = 'none';
+      });
+    }
+
+    if (copyAiPromptBtn) {
+      copyAiPromptBtn.addEventListener('click', () => {
+        aiPromptTextarea.select();
+        try {
+          navigator.clipboard.writeText(aiPromptTextarea.value).then(() => {
+            showCopySuccess();
+          }).catch(() => {
+            document.execCommand('copy');
+            showCopySuccess();
+          });
+        } catch (err) {
+          document.execCommand('copy');
+          showCopySuccess();
+        }
+      });
+    }
+
+    function showCopySuccess() {
+      copyPromptStatus.style.display = 'inline-flex';
+      setTimeout(() => {
+        copyPromptStatus.style.display = 'none';
+      }, 3000);
+    }
+
+    if (insertSampleCodeBtn) {
+      insertSampleCodeBtn.addEventListener('click', () => {
+        if (!monacoEditor) return;
+        const sampleCode = `<div class="topic-content">
+  <h2>1. Overview & Problem Statement</h2>
+  <p>Write your detailed system design architectural overview here.</p>
+
+  <div class="callout-box">
+    <i class='bx bx-info-circle callout-icon'></i>
+    <div class="callout-content">
+      <div class="callout-title">Architectural Principle</div>
+      Always balance write latency against read scalability under peak load conditions.
+    </div>
+  </div>
+
+  <h2>2. Implementation & Code</h2>
+  <div class="code-block">
+    <div class="code-header">
+      <span>python</span>
+      <span class="copy-btn"><i class='bx bx-copy'></i> Copy</span>
+    </div>
+    <pre><code># Sample Implementation Snippet
+class SystemDesignService:
+    def execute(self):
+        return {"status": "healthy"}</code></pre>
+  </div>
+</div>`;
+        monacoEditor.setValue(sampleCode);
+        updateLivePreview();
+        aiPromptModalOverlay.style.display = 'none';
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (aiPromptModalOverlay && aiPromptModalOverlay.style.display === 'flex') aiPromptModalOverlay.style.display = 'none';
+        if (pasteModalOverlay && pasteModalOverlay.style.display === 'flex') pasteModalOverlay.style.display = 'none';
+        if (fullSitePreviewModalOverlay && fullSitePreviewModalOverlay.style.display === 'flex') fullSitePreviewModalOverlay.style.display = 'none';
+      }
+    });
+
+    // Smart Paste Choice Logic (Web Page Clipboard Detection)
+    let pendingPastedHtml = '';
+    let pendingPastedText = '';
+
+    const pasteModalOverlay = document.getElementById('pasteModalOverlay');
+    const closePasteModalBtn = document.getElementById('closePasteModalBtn');
+    const pasteHtmlBtn = document.getElementById('pasteHtmlBtn');
+    const pasteTextBtn = document.getElementById('pasteTextBtn');
+    const pastePreviewBox = document.getElementById('pastePreviewBox');
+
+    const monacoBox = document.getElementById('monacoContainer');
+    if (monacoBox) {
+      monacoBox.addEventListener('paste', (e) => {
+        const clipboardData = e.clipboardData || window.clipboardData;
+        if (!clipboardData) return;
+
+        const htmlData = clipboardData.getData('text/html');
+        const textData = clipboardData.getData('text/plain');
+
+        if (htmlData && htmlData.trim() && /<[a-z][\s\S]*>/i.test(htmlData)) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          pendingPastedHtml = cleanPastedHtml(htmlData);
+          pendingPastedText = textData || htmlData.replace(/<[^>]*>/g, '');
+
+          if (pastePreviewBox) {
+            pastePreviewBox.textContent = (pendingPastedText || pendingPastedHtml).substring(0, 220) + '...';
+          }
+
+          if (pasteModalOverlay) {
+            pasteModalOverlay.style.display = 'flex';
+          }
+        }
+      }, true);
+    }
+
+    function cleanPastedHtml(html) {
+      let cleaned = html;
+
+      const fragmentMatch = cleaned.match(/<!--StartFragment-->([\s\S]*?)<!--EndFragment-->/i);
+      if (fragmentMatch && fragmentMatch[1]) {
+        cleaned = fragmentMatch[1];
+      } else {
+        const bodyMatch = cleaned.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+        if (bodyMatch && bodyMatch[1]) {
+          cleaned = bodyMatch[1];
+        }
+      }
+
+      cleaned = cleaned.replace(/<script[\s\S]*?<\/script>/gi, '');
+      cleaned = cleaned.replace(/<style[\s\S]*?<\/style>/gi, '');
+      cleaned = cleaned.replace(/<meta[\s\S]*?>/gi, '');
+      cleaned = cleaned.replace(/<link[\s\S]*?>/gi, '');
+
+      cleaned = cleaned.replace(/\s+style="[^"]*"/gi, '');
+      cleaned = cleaned.replace(/\s+style='[^']*'/gi, '');
+      cleaned = cleaned.replace(/\s+class="[^"]*"/gi, '');
+      cleaned = cleaned.replace(/\s+class='[^']*'/gi, '');
+
+      return cleaned.trim();
+    }
+
+    function doInsertAtCursor(content) {
+      if (!monacoEditor) return;
+      const selection = monacoEditor.getSelection();
+      const op = { range: selection, text: content, forceMoveMarkers: true };
+      monacoEditor.executeEdits("smart-paste", [op]);
+      monacoEditor.focus();
+      updateLivePreview();
+    }
+
+    if (pasteHtmlBtn) {
+      pasteHtmlBtn.addEventListener('click', () => {
+        doInsertAtCursor(pendingPastedHtml);
+        if (pasteModalOverlay) pasteModalOverlay.style.display = 'none';
+      });
+    }
+
+    if (pasteTextBtn) {
+      pasteTextBtn.addEventListener('click', () => {
+        doInsertAtCursor(pendingPastedText);
+        if (pasteModalOverlay) pasteModalOverlay.style.display = 'none';
+      });
+    }
+
+    if (closePasteModalBtn) {
+      closePasteModalBtn.addEventListener('click', () => {
+        if (pasteModalOverlay) pasteModalOverlay.style.display = 'none';
+      });
+    }
+
+    // Boxicons Icon Picker Engine
+    const availableBoxicons = [
+      'bx-book-open', 'bx-layer', 'bx-sitemap', 'bx-cube', 'bx-cubes', 'bx-grid-alt',
+      'bx-git-branch', 'bx-network-chart', 'bx-share-alt', 'bx-atom', 'bx-server',
+      'bx-cloud', 'bx-cloud-upload', 'bx-cloud-download', 'bx-terminal', 'bx-chip',
+      'bx-broadcast', 'bx-radar', 'bx-planet', 'bx-shield', 'bx-lock-alt', 'bx-key',
+      'bx-database', 'bx-data', 'bx-hdd', 'bx-disc', 'bx-bolt', 'bx-refresh',
+      'bx-transfer', 'bx-sync', 'bx-archive', 'bx-folder', 'bx-code-alt', 'bx-code',
+      'bx-code-block', 'bx-brackets', 'bx-laptop', 'bx-cog', 'bx-wrench', 'bx-bug',
+      'bx-revision', 'bx-rocket', 'bx-file', 'bx-bar-chart-alt-2', 'bx-line-chart',
+      'bx-pulse', 'bx-pie-chart-alt-2', 'bx-time-five', 'bx-stopwatch', 'bx-tachometer',
+      'bx-trending-up', 'bx-target-lock', 'bx-star', 'bx-check-shield', 'bx-bulb',
+      'bx-bookmark', 'bx-compass', 'bx-map-alt'
+    ];
+
+    const openIconPickerBtn = document.getElementById('openIconPickerBtn');
+    const closeIconPickerBtn = document.getElementById('closeIconPickerBtn');
+    const closeIconPickerFooterBtn = document.getElementById('closeIconPickerFooterBtn');
+    const iconPickerModalOverlay = document.getElementById('iconPickerModalOverlay');
+    const iconGridContainer = document.getElementById('iconGridContainer');
+    const iconSearchInput = document.getElementById('iconSearchInput');
+    const iconInput = document.getElementById('iconInput');
+    const iconPreviewEl = document.getElementById('iconPreviewEl');
+    const selectedIconLabel = document.getElementById('selectedIconLabel');
+
+    function renderIconGrid(filterText = '') {
+      const iconGridContainer = document.getElementById('iconGridContainer');
+      const iconInput = document.getElementById('iconInput');
+      const iconPreviewEl = document.getElementById('iconPreviewEl');
+      const selectedIconLabel = document.getElementById('selectedIconLabel');
+
+      if (!iconGridContainer) return;
+
+      const currentIcon = (iconInput ? iconInput.value.trim() : 'bx-book-open') || 'bx-book-open';
+      if (selectedIconLabel) selectedIconLabel.textContent = currentIcon;
+
+      const query = filterText.toLowerCase().trim();
+      const filtered = availableBoxicons.filter(icon => icon.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        iconGridContainer.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 2rem; font-size: 0.88rem;">No matching icons found.</div>';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(iconName => {
+        const isSelected = iconName === currentIcon;
+        const borderStyle = isSelected ? 'border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.18);' : 'border: 1px solid #27272a; background: rgba(255, 255, 255, 0.02);';
+
+        html += `
+          <div class="icon-picker-card" data-icon="${iconName}" style="padding: 0.85rem 0.5rem; border-radius: 8px; ${borderStyle} display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; transition: all 0.2s ease;">
+            <i class='bx ${iconName}' style="font-size: 1.5rem; color: ${isSelected ? '#38bdf8' : '#e2e8f0'};"></i>
+            <span style="font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa; max-width: 85px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${iconName.replace('bx-', '')}</span>
+          </div>
+        `;
+      });
+
+      iconGridContainer.innerHTML = html;
+
+      iconGridContainer.querySelectorAll('.icon-picker-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          const selected = card.getAttribute('data-icon');
+          const targetInput = document.getElementById('iconInput');
+          const targetPreview = document.getElementById('iconPreviewEl');
+          const targetLabel = document.getElementById('selectedIconLabel');
+
+          if (targetInput) targetInput.value = selected;
+          if (targetPreview) targetPreview.className = 'bx ' + selected;
+          if (targetLabel) targetLabel.textContent = selected;
+
+          window.closeIconPickerModal();
+        });
+      });
+    }
+
+    function openIconPickerModal() {
+      const modal = document.getElementById('iconPickerModalOverlay');
+      if (modal) {
+        modal.style.display = 'flex';
+        renderIconGrid();
+        const searchInput = document.getElementById('iconSearchInput');
+        if (searchInput) searchInput.value = '';
+      }
+    }
+
+    function closeIconPickerModal() {
+      const modal = document.getElementById('iconPickerModalOverlay');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    window.openIconPickerModal = openIconPickerModal;
+    window.closeIconPickerModal = closeIconPickerModal;
+
+    const iconSearchInputEl = document.getElementById('iconSearchInput');
+    if (iconSearchInputEl) {
+      iconSearchInputEl.addEventListener('input', (e) => {
+        renderIconGrid(e.target.value);
+      });
+    }
+
+    const iconInputEl = document.getElementById('iconInput');
+    if (iconInputEl) {
+      iconInputEl.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        const iconPreviewEl = document.getElementById('iconPreviewEl');
+        if (iconPreviewEl) {
+          iconPreviewEl.className = 'bx ' + (val || 'bx-book-open');
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
