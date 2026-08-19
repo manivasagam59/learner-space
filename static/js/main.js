@@ -272,6 +272,14 @@ function initSVGInteractivity() {
     }
   });
 
+  // Fetch roadmap mappings for Custom URL drawer resolution
+  fetch('/api/roadmap-mappings')
+    .then(res => res.json())
+    .then(data => {
+      window.allRoadmapMappingsData = data;
+    })
+    .catch(() => {});
+
   if (roadmapObj.contentDocument && roadmapObj.contentDocument.querySelector('svg')) {
     handleSVGDoc(roadmapObj.contentDocument);
   }
@@ -455,12 +463,6 @@ function openTopicDrawer(topicSlug, titleFallback) {
   const dataset = (allTopicsData && allTopicsData.length > 0) ? allTopicsData : (window.topicPostsData || []);
   const cleanTitle = (titleFallback || '').toLowerCase().trim();
   const cleanSlug = (topicSlug || '').toLowerCase().trim();
-  
-  // Look up post with EXPLICIT roadmap_block matching this SVG block title or slug
-  let topic = dataset.find(t => t.roadmap_block && (
-    t.roadmap_block.toLowerCase().trim() === cleanSlug ||
-    (cleanTitle && t.roadmap_block.toLowerCase().trim() === cleanTitle)
-  ));
 
   const titleEl = document.getElementById('drawerTitle');
   const categoryEl = document.getElementById('drawerCategory');
@@ -470,6 +472,60 @@ function openTopicDrawer(topicSlug, titleFallback) {
   const tagsEl = document.getElementById('drawerTags');
   const contentEl = document.getElementById('drawerContent');
   const fullPageBtn = document.getElementById('drawerFullPageBtn') || document.getElementById('drawerFullBtn');
+
+  // 0. Check for Custom URL mapping from roadmap_mappings
+  const customUrlMapping = (window.allRoadmapMappingsData || []).find(m => 
+    m.node_title && (
+      m.node_title.toLowerCase().trim() === cleanSlug ||
+      (cleanTitle && m.node_title.toLowerCase().trim() === cleanTitle)
+    ) && m.custom_url
+  );
+
+  if (customUrlMapping && customUrlMapping.custom_url) {
+    const customUrl = customUrlMapping.custom_url;
+    if (titleEl) titleEl.textContent = titleFallback || topicSlug;
+    if (categoryEl) categoryEl.textContent = 'Custom Resource Link';
+    if (readTimeEl) readTimeEl.style.display = 'none';
+    if (statsEl) statsEl.style.display = 'none';
+    if (descEl) {
+      descEl.style.display = 'block';
+      descEl.textContent = `Embedded preview of custom linked resource: ${customUrl}`;
+    }
+    if (tagsEl) tagsEl.innerHTML = '';
+
+    if (contentEl) {
+      contentEl.innerHTML = `
+        <div style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.85rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #14151b; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid var(--border-medium); gap: 0.5rem;">
+            <span style="font-size: 0.8rem; color: #c084fc; font-family: 'JetBrains Mono', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              <i class='bx bx-globe'></i> ${customUrl}
+            </span>
+            <a href="${customUrl}" target="_blank" rel="noopener noreferrer" style="padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 700; border-radius: 6px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border: 1px solid #38bdf8; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; flex-shrink: 0; box-shadow: 0 2px 8px rgba(56,189,248,0.25);">
+              Open in New Tab <i class='bx bx-link-external'></i>
+            </a>
+          </div>
+
+          <div style="width: 100%; height: 480px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-medium); background: #000; position: relative;">
+            <iframe src="${customUrl}" style="width: 100%; height: 100%; border: none; display: block;" title="Embedded Resource Preview"></iframe>
+          </div>
+        </div>
+      `;
+    }
+    if (fullPageBtn) {
+      fullPageBtn.setAttribute('href', customUrl);
+      fullPageBtn.setAttribute('target', '_blank');
+      fullPageBtn.innerHTML = `Open Custom Link <i class='bx bx-link-external'></i>`;
+    }
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    return;
+  }
+  
+  // Look up post with EXPLICIT roadmap_block matching this SVG block title or slug
+  let topic = dataset.find(t => t.roadmap_block && (
+    t.roadmap_block.toLowerCase().trim() === cleanSlug ||
+    (cleanTitle && t.roadmap_block.toLowerCase().trim() === cleanTitle)
+  ));
 
   if (topic) {
     if (titleEl) titleEl.textContent = topic.title;

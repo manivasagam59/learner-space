@@ -154,8 +154,8 @@
               <button type="button" onclick="openChildPostModal('{{ rm.slug }}')" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; color: #38bdf8; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;">
                 <i class='bx bx-plus-circle'></i> Post
               </button>
-              <button type="button" onclick="openSvgEditorModal({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}')" style="background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; cursor: pointer; font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem;" title="Edit SVG Roadmap Graphic">
-                <i class='bx bx-code-alt'></i> Edit SVG
+              <button type="button" onclick="openSvgEditorModal({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}')" style="background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; cursor: pointer; font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem;" title="Edit Roadmap Graphic">
+                <i class='bx bx-git-merge'></i> Edit Roadmap
               </button>
               <button type="button" onclick="editParentTopic({{ rm.id }}, '{{ rm.title|escape }}', '{{ rm.slug|escape }}', '{{ rm.description|escape }}', '{{ rm.icon|escape }}')" style="background: transparent; border: 1px solid var(--border-light); color: #888; cursor: pointer; font-size: 0.88rem; padding: 0.35rem 0.5rem; border-radius: 6px;" title="Edit Topic Meta">
                 <i class='bx bx-edit-alt'></i>
@@ -1365,68 +1365,105 @@ function renderSvgMappingList() {
 
   if (countEl) countEl.textContent = `${nodeTitles.length} node blocks detected`;
 
-  fetch('/api/topics')
-    .then(res => res.json())
-    .then(allTopics => {
-      window.allAdminPostsData = allTopics;
+  Promise.all([
+    fetch('/api/topics').then(r => r.json()),
+    fetch('/api/roadmap-mappings').then(r => r.json())
+  ])
+  .then(([allTopics, allMappings]) => {
+    window.allAdminPostsData = allTopics;
+    window.allRoadmapMappingsData = allMappings;
 
-      const filteredTitles = nodeTitles.filter(t => !searchVal || t.toLowerCase().includes(searchVal));
-      if (filteredTitles.length === 0) {
-        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding: 2rem;">No node blocks match your filter.</div>';
-        return;
-      }
+    const filteredTitles = nodeTitles.filter(t => !searchVal || t.toLowerCase().includes(searchVal));
+    if (filteredTitles.length === 0) {
+      container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding: 2rem;">No node blocks match your filter.</div>';
+      return;
+    }
 
-      let html = '';
-      filteredTitles.forEach(blockTitle => {
-        const cleanBlock = blockTitle.toLowerCase().trim();
-        const mappedPost = allTopics.find(t => t.roadmap_block && t.roadmap_block.toLowerCase().trim() === cleanBlock);
+    let html = '';
+    filteredTitles.forEach((blockTitle, idx) => {
+      const cleanBlock = blockTitle.toLowerCase().trim();
+      const mappedPost = allTopics.find(t => t.roadmap_block && t.roadmap_block.toLowerCase().trim() === cleanBlock);
+      const mappedUrlRecord = allMappings.find(m => m.node_title && m.node_title.toLowerCase().trim() === cleanBlock && m.custom_url);
 
-        if (mappedPost) {
-          html += `
-            <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
-              <div style="min-width: 0; flex: 1;">
-                <div style="font-weight: 700; font-size: 0.86rem; color: #ffffff; display: flex; align-items: center; gap: 0.4rem;">
-                  <i class='bx bx-cube-alt' style="color: #38bdf8; font-size: 1rem;"></i> ${escapeHtml(blockTitle)}
-                </div>
-                <div style="font-size: 0.76rem; color: #4ade80; font-weight: 600; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                  <i class='bx bx-link'></i> Mapped: <strong>${escapeHtml(mappedPost.title)}</strong>
-                </div>
+      if (mappedPost) {
+        html += `
+          <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-weight: 700; font-size: 0.86rem; color: #ffffff; display: flex; align-items: center; gap: 0.4rem;">
+                <i class='bx bx-cube-alt' style="color: #38bdf8; font-size: 1rem;"></i> ${escapeHtml(blockTitle)}
               </div>
-
-              <!-- Unlink Icon Button -->
-              <button type="button" onclick="unlinkBlockInSvgModal(${mappedPost.id}, '${escapeHtml(blockTitle)}')" style="padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; transition: all 0.2s ease;" title="Unlink / Clear post mapping for this block">
-                <i class='bx bx-link-external' style="font-size: 0.95rem;"></i> Unlink
-              </button>
+              <div style="font-size: 0.76rem; color: #4ade80; font-weight: 600; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <i class='bx bx-link'></i> Mapped Post: <strong>${escapeHtml(mappedPost.title)}</strong>
+              </div>
             </div>
-          `;
-        } else {
-          let options = '<option value="">+ Map to Post...</option>';
-          allTopics.forEach(p => {
-            options += `<option value="${p.id}">${escapeHtml(p.title)}</option>`;
-          });
 
-          html += `
-            <div style="background: rgba(15, 23, 42, 0.4); border: 1px dashed var(--border-medium); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
-              <div style="min-width: 0; flex: 1;">
-                <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
-                  <i class='bx bx-circle' style="color: var(--text-muted); font-size: 0.9rem;"></i> ${escapeHtml(blockTitle)}
-                </div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem;">Unmapped Node Block</div>
+            <!-- Unlink Icon Button -->
+            <button type="button" onclick="unlinkBlockInSvgModal(${mappedPost.id}, '${escapeHtml(blockTitle)}')" style="padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; transition: all 0.2s ease;" title="Unlink post mapping for this block">
+              <i class='bx bx-link-external' style="font-size: 0.95rem;"></i> Unlink
+            </button>
+          </div>
+        `;
+      } else if (mappedUrlRecord && mappedUrlRecord.custom_url) {
+        html += `
+          <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(192, 132, 252, 0.4); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-weight: 700; font-size: 0.86rem; color: #ffffff; display: flex; align-items: center; gap: 0.4rem;">
+                <i class='bx bx-globe' style="color: #c084fc; font-size: 1rem;"></i> ${escapeHtml(blockTitle)}
               </div>
+              <div style="font-size: 0.76rem; color: #c084fc; font-weight: 600; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <i class='bx bx-link-external'></i> Mapped URL: <a href="${escapeHtml(mappedUrlRecord.custom_url)}" target="_blank" style="color: #38bdf8; text-decoration: underline;">${escapeHtml(mappedUrlRecord.custom_url)}</a>
+              </div>
+            </div>
 
-              <select onchange="mapBlockInSvgModal(this.value, '${escapeHtml(blockTitle)}')" style="padding: 0.32rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 6px; color: #38bdf8; font-size: 0.78rem; outline: none; cursor: pointer; max-width: 200px;">
+            <!-- Unlink Icon Button -->
+            <button type="button" onclick="unlinkNodeTitleInSvgModal('${escapeHtml(blockTitle)}')" style="padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; transition: all 0.2s ease;" title="Unlink custom URL for this block">
+              <i class='bx bx-link-external' style="font-size: 0.95rem;"></i> Unlink
+            </button>
+          </div>
+        `;
+      } else {
+        let options = '<option value="">+ Assign Article Post...</option>';
+        allTopics.forEach(p => {
+          options += `<option value="${p.id}">${escapeHtml(p.title)}</option>`;
+        });
+
+        const inputId = `customUrlInput_${idx}`;
+
+        html += `
+          <div style="background: rgba(15, 23, 42, 0.4); border: 1px dashed var(--border-medium); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                <i class='bx bx-circle' style="color: var(--text-muted); font-size: 0.9rem;"></i> ${escapeHtml(blockTitle)}
+              </div>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Unmapped Block</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <!-- Option 1: Map Article -->
+              <select onchange="mapBlockInSvgModal(this.value, '${escapeHtml(blockTitle)}')" style="flex: 1; padding: 0.35rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 6px; color: #38bdf8; font-size: 0.78rem; outline: none; cursor: pointer;">
                 ${options}
               </select>
-            </div>
-          `;
-        }
-      });
 
-      container.innerHTML = html;
-    })
-    .catch(() => {
-      container.innerHTML = '<div style="color:#f87171; font-size:0.85rem; padding: 1rem;">Failed to load mapping data.</div>';
+              <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">OR</span>
+
+              <!-- Option 2: Map Custom URL -->
+              <div style="flex: 1.2; display: flex; gap: 0.35rem;">
+                <input type="url" id="${inputId}" placeholder="https://example.com/docs" style="width: 100%; padding: 0.35rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 6px; color: #f8fafc; font-size: 0.78rem; outline: none;">
+                <button type="button" onclick="mapCustomUrlInSvgModal('${escapeHtml(blockTitle)}', '${inputId}')" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700; background: rgba(192, 132, 252, 0.2); border: 1px solid rgba(192, 132, 252, 0.4); color: #c084fc; border-radius: 6px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.2rem;">
+                  <i class='bx bx-link'></i> Save URL
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     });
+
+    container.innerHTML = html;
+  })
+  .catch(() => {
+    container.innerHTML = '<div style="color:#f87171; font-size:0.85rem; padding: 1rem;">Failed to load mapping data.</div>';
+  });
 }
 
 function unlinkBlockInSvgModal(postId, blockTitle) {
@@ -1445,6 +1482,49 @@ function unlinkBlockInSvgModal(postId, blockTitle) {
       renderSvgMappingList();
     } else {
       alert('Failed to unlink block: ' + (data.error || 'Unknown error'));
+    }
+  });
+}
+
+function unlinkNodeTitleInSvgModal(blockTitle) {
+  const formData = new FormData();
+  formData.append('node_title', blockTitle);
+
+  fetch('/admin/roadmap/unmap_node', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      if (typeof showToast === 'function') showToast(`Unlinked URL for "${blockTitle}"`);
+      renderSvgMappingList();
+    } else {
+      alert('Failed to unlink block: ' + (data.error || 'Unknown error'));
+    }
+  });
+}
+
+function mapCustomUrlInSvgModal(blockTitle, inputId) {
+  const inputEl = document.getElementById(inputId);
+  const customUrl = inputEl ? inputEl.value.trim() : '';
+  if (!customUrl) { alert('Please enter a valid URL.'); return; }
+
+  const formData = new FormData();
+  formData.append('node_title', blockTitle);
+  formData.append('custom_url', customUrl);
+
+  fetch('/admin/roadmap/map_url', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      if (typeof showToast === 'function') showToast(`Mapped URL to "${blockTitle}"`);
+      renderSvgMappingList();
+    } else {
+      alert('Failed to map URL: ' + (data.error || 'Unknown error'));
     }
   });
 }

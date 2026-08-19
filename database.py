@@ -431,7 +431,7 @@ def save_roadmap_mapping(node_title, target_slug, custom_url=None, referral_link
         custom_url = excluded.custom_url,
         referral_links = excluded.referral_links,
         override_preview = excluded.override_preview
-    ''', (node_title, target_slug, custom_url, referral_links, override_preview))
+    ''', (node_title, target_slug or '', custom_url, referral_links, override_preview))
     conn.commit()
     conn.close()
 
@@ -439,6 +439,32 @@ def delete_roadmap_mapping(mapping_id):
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute('DELETE FROM roadmap_mappings WHERE id = ?', (mapping_id,))
+    conn.commit()
+    conn.close()
+
+def save_custom_url_mapping(node_title, custom_url):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    clean_title = node_title.strip()
+    clean_url = custom_url.strip() if custom_url else None
+    
+    if not clean_url:
+        cursor.execute('DELETE FROM roadmap_mappings WHERE LOWER(node_title) = LOWER(?)', (clean_title,))
+    else:
+        cursor.execute('''
+        INSERT INTO roadmap_mappings (node_title, target_slug, custom_url, referral_links, override_preview)
+        VALUES (?, '', ?, NULL, NULL)
+        ON CONFLICT(node_title) DO UPDATE SET
+            target_slug = '',
+            custom_url = excluded.custom_url
+        ''', (clean_title, clean_url))
+    conn.commit()
+    conn.close()
+
+def delete_roadmap_mapping_by_node(node_title):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('DELETE FROM roadmap_mappings WHERE LOWER(node_title) = LOWER(?)', (node_title.strip(),))
     conn.commit()
     conn.close()
 

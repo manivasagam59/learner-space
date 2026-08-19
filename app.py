@@ -456,6 +456,26 @@ def admin_map_post():
 
     return jsonify({'success': True, 'post_id': post_id, 'roadmap_block': roadmap_block})
 
+@app.route('/admin/roadmap/map_url', methods=['POST'])
+@login_required
+def admin_map_url():
+    node_title = request.form.get('node_title', '').strip()
+    custom_url = request.form.get('custom_url', '').strip()
+
+    if not node_title:
+        return jsonify({'success': False, 'error': 'Node title is required.'}), 400
+
+    database.save_custom_url_mapping(node_title, custom_url)
+    return jsonify({'success': True, 'node_title': node_title, 'custom_url': custom_url})
+
+@app.route('/admin/roadmap/unmap_node', methods=['POST'])
+@login_required
+def admin_unmap_node():
+    node_title = request.form.get('node_title', '').strip()
+    if node_title:
+        database.delete_roadmap_mapping_by_node(node_title)
+    return jsonify({'success': True, 'node_title': node_title})
+
 @app.route('/admin/topic/delete/<int:topic_id>', methods=['POST'])
 @login_required
 def admin_delete_topic(topic_id):
