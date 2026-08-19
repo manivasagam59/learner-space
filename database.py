@@ -46,6 +46,7 @@ def clear_database():
     cursor.execute("DROP TABLE IF EXISTS roadmaps")
     cursor.execute("DROP TABLE IF EXISTS roadmap_mappings")
     cursor.execute("DROP TABLE IF EXISTS admin_users")
+    cursor.execute("DROP TABLE IF EXISTS media_gallery")
     conn.commit()
     conn.close()
     _db_initialized = False
@@ -104,6 +105,22 @@ def _ensure_db_tables(conn):
         username TEXT UNIQUE NOT NULL,
         password_hash TEXT NOT NULL,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    ''')
+
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS media_gallery (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        filename TEXT NOT NULL,
+        filepath TEXT NOT NULL,
+        title TEXT,
+        alt_text TEXT,
+        caption TEXT,
+        file_size INTEGER DEFAULT 0,
+        mime_type TEXT,
+        width INTEGER,
+        height INTEGER,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     ''')
 
@@ -332,23 +349,48 @@ def update_post(post_id, slug, title, category, description, icon, tags, stats, 
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    # Preserve existing roadmap_block if None
-    if roadmap_block is None:
-        cursor.execute('SELECT roadmap_block FROM topics WHERE id = ?', (post_id,))
-        existing_row = cursor.fetchone()
-        if existing_row and existing_row['roadmap_block']:
-            roadmap_block = existing_row['roadmap_block']
+    # Get existing record to check if roadmap block was changed or cleared
+    cursor.execute('SELECT slug, roadmap_block FROM topics WHERE id = ?', (post_id,))
+    old_row = cursor.fetchone()
+    old_slug = old_row['slug'] if old_row else slug
+    old_block = old_row['roadmap_block'] if old_row else None
+
+    # Handle clearing roadmap block
+    clean_block = roadmap_block.strip() if (roadmap_block and isinstance(roadmap_block, str)) else None
+    if clean_block in ('', 'none', 'null', '0'):
+        clean_block = None
 
     cursor.execute('''
     UPDATE topics
     SET slug = ?, title = ?, category = ?, description = ?, icon = ?, tags = ?, stats = ?, content = ?, is_upcoming = ?, published_date = ?, author = ?, meta_title = ?, referral_links = ?, roadmap_block = ?, roadmap_slug = ?
     WHERE id = ?
-    ''', (slug, title, category, description, icon, tags, stats, content, is_upcoming, published_date, author, meta_title, referral_links, roadmap_block, parent_topic_slug or 'system-design', post_id))
+    ''', (slug, title, category, description, icon, tags, stats, content, is_upcoming, published_date, author, meta_title, referral_links, clean_block, parent_topic_slug or 'system-design', post_id))
+    conn.commit()
+
+    # Synchronize roadmap_mappings table
+    if clean_block:
+        if old_block and old_block.lower() != clean_block.lower():
+            cursor.execute('DELETE FROM roadmap_mappings WHERE LOWER(node_title) = LOWER(?)', (old_block,))
+        cursor.execute('''
+        INSERT INTO roadmap_mappings (node_title, target_slug, custom_url, referral_links, override_preview)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(node_title) DO UPDATE SET
+            target_slug = excluded.target_slug,
+            custom_url = excluded.custom_url,
+            referral_links = excluded.referral_links,
+            override_preview = excluded.override_preview
+        ''', (clean_block, slug, None, referral_links, None))
+    else:
+        # Unlink mapping if cleared
+        if old_slug:
+            cursor.execute('DELETE FROM roadmap_mappings WHERE target_slug = ?', (old_slug,))
+        if slug:
+            cursor.execute('DELETE FROM roadmap_mappings WHERE target_slug = ?', (slug,))
+        if old_block:
+            cursor.execute('DELETE FROM roadmap_mappings WHERE LOWER(node_title) = LOWER(?)', (old_block,))
+
     conn.commit()
     conn.close()
-
-    if roadmap_block:
-        save_roadmap_mapping(roadmap_block, slug, referral_links=referral_links)
 
 def update_topic(topic_id, slug, title, category, description, icon, tags, stats, content, is_upcoming, published_date=None, author=None, meta_title=None, referral_links=None, roadmap_block=None, roadmap_slug='system-design'):
     return update_post(topic_id, slug, title, category, description, icon, tags, stats, content, is_upcoming, published_date, author, meta_title, referral_links, roadmap_block, roadmap_slug)
@@ -356,6 +398,13 @@ def update_topic(topic_id, slug, title, category, description, icon, tags, stats
 def delete_topic(topic_id):
     conn = get_db_connection()
     cursor = conn.cursor()
+    cursor.execute('SELECT slug, roadmap_block FROM topics WHERE id = ?', (topic_id,))
+    row = cursor.fetchone()
+    if row:
+        if row['slug']:
+            cursor.execute('DELETE FROM roadmap_mappings WHERE target_slug = ?', (row['slug'],))
+        if row['roadmap_block']:
+            cursor.execute('DELETE FROM roadmap_mappings WHERE LOWER(node_title) = LOWER(?)', (row['roadmap_block'],))
     cursor.execute('DELETE FROM topics WHERE id = ?', (topic_id,))
     conn.commit()
     conn.close()
@@ -392,3 +441,100 @@ def delete_roadmap_mapping(mapping_id):
     cursor.execute('DELETE FROM roadmap_mappings WHERE id = ?', (mapping_id,))
     conn.commit()
     conn.close()
+
+# ==============================================================================
+# MEDIA GALLERY HELPERS
+# ==============================================================================
+def get_all_media(search_query=None, mime_filter=None):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    query = 'SELECT * FROM media_gallery WHERE 1=1'
+    params = []
+    
+    if search_query:
+        query += ' AND (filename LIKE ? OR title LIKE ? OR alt_text LIKE ? OR caption LIKE ?)'
+        pattern = f'%{search_query}%'
+        params.extend([pattern, pattern, pattern, pattern])
+        
+    if mime_filter and mime_filter != 'all':
+        query += ' AND mime_type LIKE ?'
+        params.append(f'%{mime_filter}%')
+        
+    query += ' ORDER BY id DESC'
+    
+    cursor.execute(query, params)
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+def get_media_by_id(media_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM media_gallery WHERE id = ?', (media_id,))
+    row = cursor.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+def add_media(filename, filepath, title=None, alt_text=None, caption=None, file_size=0, mime_type=None, width=None, height=None):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    if not title:
+        # Default title is readable filename without extension
+        title = os.path.splitext(filename)[0].replace('_', ' ').replace('-', ' ').title()
+    if not alt_text:
+        alt_text = title
+        
+    cursor.execute('''
+    INSERT INTO media_gallery (filename, filepath, title, alt_text, caption, file_size, mime_type, width, height)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (filename, filepath, title, alt_text, caption or '', file_size, mime_type, width, height))
+    new_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return new_id
+
+def update_media(media_id, title=None, alt_text=None, caption=None):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+    UPDATE media_gallery
+    SET title = ?, alt_text = ?, caption = ?
+    WHERE id = ?
+    ''', (title, alt_text, caption, media_id))
+    conn.commit()
+    conn.close()
+
+def rename_media_file(media_id, new_filename, new_filepath):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+    UPDATE media_gallery
+    SET filename = ?, filepath = ?
+    WHERE id = ?
+    ''', (new_filename, new_filepath, media_id))
+    conn.commit()
+    conn.close()
+
+def delete_media(media_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM media_gallery WHERE id = ?', (media_id,))
+    media = cursor.fetchone()
+    if media:
+        media_dict = dict(media)
+        cursor.execute('DELETE FROM media_gallery WHERE id = ?', (media_id,))
+        conn.commit()
+        conn.close()
+        return media_dict
+    conn.close()
+    return None
+
+def get_media_stats():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT COUNT(*) as total_count, COALESCE(SUM(file_size), 0) as total_size FROM media_gallery')
+    row = cursor.fetchone()
+    conn.close()
+    return dict(row) if row else {'total_count': 0, 'total_size': 0}
+

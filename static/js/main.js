@@ -214,24 +214,6 @@ function initSVGInteractivity() {
       svgDoc.querySelector('svg')?.appendChild(styleEl);
     }
 
-    const titleSlugMap = {
-      'introduction': 'introduction',
-      'what is system design?': 'introduction',
-      'how to approach system design?': 'introduction',
-      'performance vs scalability': 'performance-vs-scalability',
-      'latency vs throughput': 'performance-vs-scalability',
-      'cap theorem': 'cap-theorem',
-      'availability vs consistency': 'cap-theorem',
-      'caching': 'caching',
-      'load balancing': 'load-balancing',
-      'database sharding': 'database-sharding',
-      'sharding': 'database-sharding',
-      'async messaging': 'async-messaging',
-      'message queues': 'async-messaging',
-      'cdn & dns': 'cdn-dns',
-      'microservices': 'microservices'
-    };
-
     let nodes = Array.from(svgDoc.querySelectorAll('g[data-type="topic"], g[data-type="subtopic"], g[data-type="title"], g.node'));
     if (!nodes || nodes.length === 0) {
       const gWithText = Array.from(svgDoc.querySelectorAll('g')).filter(g => g.querySelector('text') && g.textContent.trim().length > 0);
@@ -272,9 +254,7 @@ function initSVGInteractivity() {
         rawTitle = rawTitle.replace(/\s+/g, ' ').trim();
         if (!rawTitle || rawTitle.length > 100) return;
 
-        const lowerTitle = rawTitle.toLowerCase();
-        let slug = titleSlugMap[lowerTitle] || lowerTitle.replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
-
+        const slug = rawTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
         openTopicDrawer(slug, rawTitle);
       });
     });
@@ -473,21 +453,14 @@ function openTopicDrawer(topicSlug, titleFallback) {
 
   // Combine dataset sources
   const dataset = (allTopicsData && allTopicsData.length > 0) ? allTopicsData : (window.topicPostsData || []);
+  const cleanTitle = (titleFallback || '').toLowerCase().trim();
+  const cleanSlug = (topicSlug || '').toLowerCase().trim();
   
-  // Look up matching topic by mapped roadmap_block, slug, or title match
-  let topic = dataset.find(t => t.roadmap_block && (t.roadmap_block.toLowerCase().trim() === topicSlug || (titleFallback && t.roadmap_block.toLowerCase().trim() === titleFallback.toLowerCase().trim())));
-  if (!topic) {
-    topic = dataset.find(t => t.slug === topicSlug);
-  }
-  if (!topic && titleFallback) {
-    const cleanFallback = titleFallback.toLowerCase().trim();
-    topic = dataset.find(t => 
-      (t.roadmap_block && t.roadmap_block.toLowerCase().includes(cleanFallback)) ||
-      (t.title && t.title.toLowerCase().trim() === cleanFallback) ||
-      (t.slug && t.slug.includes(cleanFallback)) ||
-      (t.title && t.title.toLowerCase().includes(cleanFallback))
-    );
-  }
+  // Look up post with EXPLICIT roadmap_block matching this SVG block title or slug
+  let topic = dataset.find(t => t.roadmap_block && (
+    t.roadmap_block.toLowerCase().trim() === cleanSlug ||
+    (cleanTitle && t.roadmap_block.toLowerCase().trim() === cleanTitle)
+  ));
 
   const titleEl = document.getElementById('drawerTitle');
   const categoryEl = document.getElementById('drawerCategory');

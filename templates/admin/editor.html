@@ -602,7 +602,13 @@
 
           <div class="form-group">
             <label class="form-label" for="roadmapBlockInput">Mapped Roadmap Node Block</label>
-            <input type="text" id="roadmapBlockInput" name="roadmap_block" class="form-control" placeholder="e.g. What is System Design?" value="{{ topic.roadmap_block if topic and topic.roadmap_block else '' }}">
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <input type="text" id="roadmapBlockInput" name="roadmap_block" class="form-control" placeholder="e.g. What is System Design?" value="{{ topic.roadmap_block if topic and topic.roadmap_block else '' }}" style="flex: 1;">
+              <button type="button" onclick="document.getElementById('roadmapBlockInput').value='';" class="btn" style="padding: 0.55rem 0.85rem; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 0.82rem; font-weight: 600; border-radius: 6px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.3rem;" title="Clear roadmap assignment">
+                <i class='bx bx-link-external'></i> Unlink Block
+              </button>
+            </div>
+            <small style="color: var(--text-muted); font-size: 0.74rem; margin-top: 0.3rem; display: block;">Click 'Unlink Block' or clear this field to unassign this post from its roadmap node block.</small>
           </div>
 
           <div class="form-group">

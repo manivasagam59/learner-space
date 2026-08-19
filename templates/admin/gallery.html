@@ -1,0 +1,930 @@
+{% extends "base.html" %}
+
+{% block title %}Media Gallery - Site Asset Management{% endblock %}
+
+{% block content %}
+<main class="container page-content">
+  
+  <!-- Admin Header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+    <div>
+      <div class="card-cat-badge" style="display: inline-block; margin-bottom: 0.5rem; background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3);">
+        WordPress-Style Media Library
+      </div>
+      <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--text-bright); margin-top: 0.2rem;">Media & Image Gallery</h1>
+      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.2rem;">Upload, organize, inspect, and copy image links for your topics, articles, and roadmaps.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <button type="button" onclick="triggerUploadClick()" style="padding: 0.55rem 1.2rem; font-size: 0.88rem; text-wrap: nowrap; background: #22c55e; border: 1px solid #16a34a; color: #ffffff; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);">
+        <i class='bx bx-cloud-upload' style="font-size: 1.2rem;"></i> Upload Images
+      </button>
+      <button type="button" onclick="const m = document.getElementById('changeCredentialsModalOverlay'); if (m) m.style.display='flex';" style="padding: 0.50rem 1.1rem; font-size: 0.88rem; text-wrap: nowrap; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; transition: all 0.2s ease;">
+        <i class='bx bx-key'></i> Credentials
+      </button>
+      <a href="{{ url_for('logout') }}" style="padding: 0.50rem 1.2rem; font-size: 0.88rem; text-wrap: nowrap; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; transition: all 0.2s ease;">
+        <i class='bx bx-log-out'></i> Sign Out
+      </a>
+    </div>
+  </div>
+
+  <!-- Dashboard 2-Column Grid Layout -->
+  <div class="article-layout" style="grid-template-columns: 280px 1fr; gap: 2.5rem;">
+
+    <!-- Left Sidebar (Consistent Admin Nav & Topics List) -->
+    <aside class="toc-sidebar" style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.25rem; overflow-x: hidden; overflow-y: auto;">
+      
+      <!-- Quick Actions -->
+      <div class="toc-title" style="margin-bottom: 0.75rem;">Quick Actions</div>
+      <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 2rem;">
+        <a href="{{ url_for('admin_dashboard', roadmap='all') }}" class="nav-link" style="width: 100%; justify-content: flex-start; text-decoration: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid transparent; background: transparent; color: var(--text-secondary);">
+          <i class='bx bx-home-alt' style="font-size: 1.1rem; flex-shrink: 0;"></i> Home
+        </a>
+        
+        <button type="button" onclick="openParentTopicModal()" class="nav-link" style="width: 100%; justify-content: flex-start; cursor: pointer; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">
+          <i class='bx bx-map-alt' style="font-size: 1.1rem; flex-shrink: 0;"></i> Create Topic
+        </button>
+
+        <a href="{{ url_for('admin_gallery') }}" class="nav-link active" style="width: 100%; justify-content: flex-start; text-decoration: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); color: #4ade80; transition: all 0.2s ease;">
+          <i class='bx bx-images' style="font-size: 1.1rem; flex-shrink: 0;"></i> Gallery / Media
+        </a>
+      </div>
+
+      <!-- Topics Section -->
+      <div class="toc-title" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+        <span>Topics</span>
+        <span style="font-size: 0.75rem; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-weight: 700;">{{ roadmaps|length }}</span>
+      </div>
+
+      <ul class="toc-list" style="margin: 0; padding: 0; list-style: none;">
+        {% for rm in roadmaps %}
+        <li style="display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; margin-bottom: 0.2rem;">
+          <a href="{{ url_for('admin_dashboard', roadmap=rm.slug) }}" style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; text-decoration: none; padding: 0.35rem 0.45rem; font-size: 0.82rem; border-radius: 6px; color: var(--text-secondary);" title="{{ rm.title }}">
+            <span style="display: flex; align-items: center; gap: 0.35rem; min-width: 0; overflow: hidden; flex: 1;">
+              <i class='bx {{ rm.icon }}' style="color: #38bdf8; font-size: 0.95rem; flex-shrink: 0;"></i>
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 0.82rem;">{{ rm.title }}</span>
+            </span>
+            <span style="font-size: 0.68rem; padding: 0.08rem 0.35rem; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-weight: 600; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; margin-left: 0.25rem;">
+              {{ rm.post_count }}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+    </aside>
+
+    <!-- Right Main Panel -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; min-width: 0;">
+
+      <!-- Drag & Drop Upload Zone (Compact & Space-Saving Bar) -->
+      <div id="dropZone" style="background: rgba(15, 23, 42, 0.6); border: 2px dashed rgba(56, 189, 248, 0.35); border-radius: var(--radius-lg); padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; cursor: pointer; transition: all 0.25s ease;">
+        <input type="file" id="fileInput" multiple accept="image/*,.svg" style="display: none;" onchange="handleFileSelect(this.files)">
+        
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.4rem; flex-shrink: 0;">
+            <i class='bx bx-cloud-upload'></i>
+          </div>
+          <div>
+            <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-bright); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span>Drop image files here to upload</span>
+              <span style="font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(168, 85, 247, 0.15); color: #c084fc;">Max 25MB</span>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.78rem; margin-top: 0.1rem;">Supports PNG, JPG, SVG, WEBP, GIF, AVIF</div>
+          </div>
+        </div>
+
+        <button type="button" onclick="triggerUploadClick()" style="padding: 0.45rem 1.1rem; font-size: 0.85rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; border-radius: 6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s ease;">
+          <i class='bx bx-folder-open'></i> Browse Files
+        </button>
+
+        <!-- Upload Progress Indicator -->
+        <div id="uploadProgressBox" style="display: none; width: 100%; margin-top: 0.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #38bdf8; font-weight: 600; margin-bottom: 0.35rem;" id="uploadStatusText">Uploading files...</div>
+          <div style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden;">
+            <div id="uploadProgressBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #4ade80); transition: width 0.3s ease;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        
+        <!-- Search & Filter Controls -->
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; flex: 1; min-width: 260px;">
+          <!-- Search Bar -->
+          <div style="position: relative; flex: 1; min-width: 200px;">
+            <i class='bx bx-search' style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem;"></i>
+            <input type="text" id="gallerySearchInput" value="{{ search_query }}" placeholder="Search images by title, filename..." onkeyup="filterGalleryRealtime()" style="width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.3rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.88rem; outline: none;">
+          </div>
+
+          <!-- Format Filter -->
+          <select id="formatFilterSelect" onchange="filterGalleryRealtime()" style="padding: 0.5rem 0.8rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.85rem; outline: none; cursor: pointer;">
+            <option value="all" {% if selected_filter == 'all' or not selected_filter %}selected{% endif %}>All File Formats</option>
+            <option value="image/png" {% if selected_filter == 'png' %}selected{% endif %}>PNG Images</option>
+            <option value="image/jpeg" {% if selected_filter == 'jpeg' %}selected{% endif %}>JPEG / JPG Images</option>
+            <option value="image/svg+xml" {% if selected_filter == 'svg' %}selected{% endif %}>SVG Vector Graphics</option>
+            <option value="image/webp" {% if selected_filter == 'webp' %}selected{% endif %}>WEBP Images</option>
+            <option value="image/gif" {% if selected_filter == 'gif' %}selected{% endif %}>GIF Animations</option>
+          </select>
+
+          <!-- Sort Select -->
+          <select id="sortSelect" onchange="sortGalleryRealtime()" style="padding: 0.5rem 0.8rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.85rem; outline: none; cursor: pointer;">
+            <option value="newest">Newest Uploaded</option>
+            <option value="oldest">Oldest Uploaded</option>
+            <option value="name">Name (A-Z)</option>
+            <option value="size">File Size (Largest)</option>
+          </select>
+        </div>
+
+        <!-- View Mode Switcher Buttons -->
+        <div style="display: flex; align-items: center; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 6px; padding: 2px;">
+          <button type="button" id="viewGridBtn" onclick="switchViewMode('grid')" style="padding: 0.35rem 0.65rem; border: none; background: rgba(56, 189, 248, 0.2); color: #38bdf8; border-radius: 4px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center;" title="Grid View">
+            <i class='bx bx-grid-alt'></i>
+          </button>
+          <button type="button" id="viewListBtn" onclick="switchViewMode('list')" style="padding: 0.35rem 0.65rem; border: none; background: transparent; color: var(--text-muted); border-radius: 4px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center;" title="List View">
+            <i class='bx bx-list-ul'></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Media Items Display Container -->
+      {% if media_list|length == 0 %}
+      <!-- Empty State -->
+      <div id="emptyGalleryState" style="background: var(--bg-surface); border: 1px dashed var(--border-medium); border-radius: var(--radius-lg); padding: 4rem 2rem; text-align: center;">
+        <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto; color: var(--text-muted); font-size: 2.5rem;">
+          <i class='bx bx-images'></i>
+        </div>
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-bright); margin-bottom: 0.4rem;">No images uploaded yet</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 450px; margin: 0 auto 1.5rem auto;">Your media library is empty. Drag and drop image files above or click the upload button to get started.</p>
+        <button type="button" onclick="triggerUploadClick()" style="padding: 0.55rem 1.4rem; background: #22c55e; border: none; color: #fff; border-radius: 6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <i class='bx bx-cloud-upload'></i> Upload Your First Image
+        </button>
+      </div>
+      {% endif %}
+
+      <!-- Grid View Container (Large & Uncluttered Hover Cards) -->
+      <div id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem;">
+        {% for item in media_list %}
+        <div class="gallery-card" data-id="{{ item.id }}" data-filename="{{ item.filename|lower }}" data-title="{{ item.title|lower }}" data-mime="{{ item.mime_type }}" data-size="{{ item.file_size }}" data-date="{{ item.created_at }}" style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; position: relative;">
+          
+          <!-- Image Box with Hover Overlay -->
+          <div class="gallery-card-thumb" style="height: 240px; width: 100%; position: relative; background-color: #0d1117; background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 12px 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;">
+            <img src="{{ item.filepath }}" alt="{{ item.alt_text or item.title }}" style="max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.35s ease;" loading="lazy">
+            
+            <!-- Format Badge (Visible when not hovering) -->
+            <div class="card-format-badge" style="position: absolute; top: 10px; right: 10px; font-size: 0.68rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; padding: 0.18rem 0.5rem; border-radius: 4px; background: rgba(15, 23, 42, 0.85); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); text-transform: uppercase; z-index: 2; backdrop-filter: blur(4px);">
+              {{ item.extension }}
+            </div>
+
+            <!-- Hover Glass Overlay (Ultra Clean & Spacious) -->
+            <div class="gallery-card-overlay">
+              
+              <!-- Top Info Header inside Overlay -->
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; width: 100%;">
+                <div style="min-width: 0;">
+                  <div style="font-weight: 700; font-size: 0.92rem; color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.title or item.filename }}">
+                    {{ item.title or item.filename }}
+                  </div>
+                  <div style="font-size: 0.75rem; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-weight: 600; margin-top: 0.2rem;">
+                    {{ item.formatted_size }} {% if item.width and item.height %}• {{ item.width }}x{{ item.height }}{% endif %}
+                  </div>
+                </div>
+                <span style="font-size: 0.65rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; padding: 0.15rem 0.45rem; border-radius: 4px; background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); text-transform: uppercase; flex-shrink: 0;">
+                  {{ item.extension }}
+                </span>
+              </div>
+
+              <!-- Center Inspect Pill Button -->
+              <div style="text-align: center; margin: auto 0;">
+                <button type="button" onclick="openMediaDetailModal({{ item.id }})" style="padding: 0.5rem 1.1rem; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.5); color: #38bdf8; border-radius: 20px; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; backdrop-filter: blur(4px); box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                  <i class='bx bx-search-alt' style="font-size: 1.1rem;"></i> Inspect & Edit
+                </button>
+              </div>
+
+              <!-- Bottom Actions Bar (Clean Essential Icons) -->
+              <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(9, 10, 15, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 0.4rem 0.6rem; backdrop-filter: blur(6px);">
+                <!-- Copy Editor HTML Tag -->
+                <button type="button" onclick="copyHtmlTag({{ item.id }})" style="padding: 0.35rem 0.65rem; font-size: 0.9rem; background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Copy HTML Image Tag (&lt;img&gt;)">
+                  <i class='bx bx-code-alt'></i>
+                </button>
+
+                <!-- Convert to WebP (only if not WebP) -->
+                {% if item.extension != 'WEBP' %}
+                <button type="button" onclick="convertToWebP({{ item.id }})" style="padding: 0.35rem 0.65rem; font-size: 0.9rem; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #c084fc; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Convert to WebP (Save Space)">
+                  <i class='bx bx-image-alt'></i>
+                </button>
+                {% endif %}
+
+                <!-- Direct URL Copy -->
+                <button type="button" onclick="copyToClipboard('{{ item.filepath }}', 'Image URL copied!')" style="padding: 0.35rem 0.65rem; font-size: 0.9rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #e2e8f0; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Copy File URL">
+                  <i class='bx bx-link-alt'></i>
+                </button>
+
+                <!-- Delete Image -->
+                <button type="button" onclick="confirmDeleteMedia({{ item.id }}, '{{ item.filename|escape }}')" style="padding: 0.35rem 0.65rem; font-size: 0.9rem; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Delete Image">
+                  <i class='bx bx-trash'></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Clean Card Title Bar (below image) -->
+          <div style="padding: 0.65rem 0.85rem; background: var(--bg-surface); border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+            <div style="font-weight: 600; font-size: 0.84rem; color: var(--text-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.title or item.filename }}">
+              {{ item.title or item.filename }}
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; flex-shrink: 0;">
+              {{ item.formatted_size }}
+            </div>
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- List View Container (Hidden by default) -->
+      <div id="galleryList" style="display: none; background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid var(--border-medium); color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="padding: 0.75rem 1rem; width: 60px;">Image</th>
+              <th style="padding: 0.75rem 1rem;">Title / Filename</th>
+              <th style="padding: 0.75rem 1rem;">Format</th>
+              <th style="padding: 0.75rem 1rem;">Dimensions</th>
+              <th style="padding: 0.75rem 1rem;">Size</th>
+              <th style="padding: 0.75rem 1rem; text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="galleryListTableBody">
+            {% for item in media_list %}
+            <tr class="gallery-list-row" data-id="{{ item.id }}" data-filename="{{ item.filename|lower }}" data-title="{{ item.title|lower }}" data-mime="{{ item.mime_type }}" data-size="{{ item.file_size }}" data-date="{{ item.created_at }}" style="border-bottom: 1px solid var(--border-light); transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
+              <td style="padding: 0.6rem 1rem;">
+                <div style="width: 44px; height: 44px; border-radius: 6px; background: #0d1117; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; border: 1px solid var(--border-medium);" onclick="openMediaDetailModal({{ item.id }})">
+                  <img src="{{ item.filepath }}" alt="{{ item.title }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+              </td>
+              <td style="padding: 0.6rem 1rem;">
+                <div style="font-weight: 600; color: var(--text-bright); font-size: 0.88rem; cursor: pointer;" onclick="openMediaDetailModal({{ item.id }})">{{ item.title or item.filename }}</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">{{ item.filename }}</div>
+              </td>
+              <td style="padding: 0.6rem 1rem;">
+                <span style="font-size: 0.7rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; padding: 0.15rem 0.45rem; border-radius: 4px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">
+                  {{ item.extension }}
+                </span>
+              </td>
+              <td style="padding: 0.6rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-secondary);">
+                {% if item.width and item.height %}{{ item.width }} x {{ item.height }}{% else %}-{% endif %}
+              </td>
+              <td style="padding: 0.6rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-secondary);">
+                {{ item.formatted_size }}
+              </td>
+              <td style="padding: 0.6rem 1rem; text-align: right;">
+                <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem;">
+                  <button type="button" onclick="openMediaDetailModal({{ item.id }})" style="padding: 0.3rem 0.5rem; font-size: 0.8rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 4px; cursor: pointer;" title="Inspect & Edit">
+                    <i class='bx bx-edit-alt'></i>
+                  </button>
+                  {% if item.extension != 'WEBP' %}
+                  <button type="button" onclick="convertToWebP({{ item.id }})" style="padding: 0.3rem 0.5rem; font-size: 0.8rem; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; border-radius: 4px; cursor: pointer;" title="Convert to WebP">
+                    <i class='bx bx-zap'></i>
+                  </button>
+                  {% endif %}
+                  <button type="button" onclick="quickRenameMedia({{ item.id }}, '{{ item.filename|escape }}')" style="padding: 0.3rem 0.5rem; font-size: 0.8rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 4px; cursor: pointer;" title="Rename File">
+                    <i class='bx bx-edit-alt'></i>
+                  </button>
+                  <button type="button" onclick="copyHtmlTag({{ item.id }})" style="padding: 0.3rem 0.5rem; font-size: 0.8rem; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; border-radius: 4px; cursor: pointer;" title="Copy HTML &lt;img&gt;">
+                    <i class='bx bx-code-alt'></i>
+                  </button>
+                  <button type="button" onclick="confirmDeleteMedia({{ item.id }}, '{{ item.filename|escape }}')" style="padding: 0.3rem 0.5rem; font-size: 0.8rem; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; border-radius: 4px; cursor: pointer;" title="Delete">
+                    <i class='bx bx-trash'></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<!-- ==============================================================================
+     MODAL 1: MEDIA DETAIL INSPECTOR & EDIT MODAL (WordPress Style)
+     ============================================================================== -->
+<div id="mediaDetailModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem; animation: fadeIn 0.2s ease;">
+  <div style="background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+    
+    <!-- Modal Header -->
+    <div style="padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-medium); display: flex; align-items: center; justify-content: space-between; background: rgba(15, 23, 42, 0.8);">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class='bx bx-image-alt' style="color: #4ade80; font-size: 1.3rem;"></i>
+        <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--text-bright);" id="modalMediaHeaderTitle">Attachment Details</h2>
+      </div>
+      <button type="button" onclick="closeMediaDetailModal()" style="background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-muted)'">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <!-- Modal Content Grid (Preview on left, Details & Edit Form on right) -->
+    <div style="padding: 1.5rem; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;" id="mediaModalContentGrid">
+      
+      <!-- Left Column: High-Res Image Preview -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="background-color: #0d1117; background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 12px 12px; border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1rem; display: flex; align-items: center; justify-content: center; min-height: 260px; max-height: 380px;">
+          <img id="modalPreviewImg" src="" alt="" style="max-width: 100%; max-height: 350px; object-fit: contain; border-radius: 4px;">
+        </div>
+
+        <!-- Copy Snippets Box -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="font-size: 0.78rem; text-transform: uppercase; color: #4ade80; font-weight: 700; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.35rem;">
+            <i class='bx bx-code'></i> Editor Copy Snippets
+          </div>
+
+          <!-- HTML Image Tag (Primary for Editor View) -->
+          <div>
+            <label style="font-size: 0.75rem; color: #4ade80; font-weight: 700; display: block; margin-bottom: 0.2rem;">HTML &lt;img&gt; Tag (Editor & Post View Compatible)</label>
+            <div style="display: flex; gap: 0.4rem;">
+              <input type="text" id="modalCopyHtml" readonly style="flex: 1; padding: 0.4rem 0.6rem; background: #090a0f; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 4px; color: #4ade80; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; outline: none;">
+              <button type="button" onclick="copyInputVal('modalCopyHtml', 'HTML image tag copied!')" style="padding: 0.4rem 0.7rem; background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; border-radius: 4px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">Copy HTML</button>
+            </div>
+          </div>
+
+          <!-- Markdown Syntax -->
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 0.2rem;">Markdown Embed Syntax</label>
+            <div style="display: flex; gap: 0.4rem;">
+              <input type="text" id="modalCopyMarkdown" readonly style="flex: 1; padding: 0.4rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 4px; color: #c084fc; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; outline: none;">
+              <button type="button" onclick="copyInputVal('modalCopyMarkdown', 'Markdown copied!')" style="padding: 0.4rem 0.7rem; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc; border-radius: 4px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">Copy</button>
+            </div>
+          </div>
+
+          <!-- Direct URL -->
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 0.2rem;">Direct Image URL</label>
+            <div style="display: flex; gap: 0.4rem;">
+              <input type="text" id="modalCopyUrl" readonly style="flex: 1; padding: 0.4rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 4px; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; outline: none;">
+              <button type="button" onclick="copyInputVal('modalCopyUrl', 'URL copied!')" style="padding: 0.4rem 0.7rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 4px; font-weight: 600; font-size: 0.78rem; cursor: pointer;">Copy</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Column: Details Metadata & Editable Form -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        
+        <!-- File Technical Details List -->
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-medium); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem;">
+          <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Filename:</span><span style="font-family: 'JetBrains Mono', monospace; color: var(--text-bright);" id="modalFileMetaName"></span></div>
+          <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">File Type:</span><span style="font-family: 'JetBrains Mono', monospace; color: #38bdf8;" id="modalFileMetaType"></span></div>
+          <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">File Size:</span><span style="font-family: 'JetBrains Mono', monospace; color: #4ade80;" id="modalFileMetaSize"></span></div>
+          <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Dimensions:</span><span style="font-family: 'JetBrains Mono', monospace; color: #c084fc;" id="modalFileMetaDim"></span></div>
+          <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Uploaded Date:</span><span style="font-family: 'JetBrains Mono', monospace; color: var(--text-secondary);" id="modalFileMetaDate"></span></div>
+        </div>
+
+        <!-- WebP Optimization Banner -->
+        <div id="modalWebpConvertBox" style="background: rgba(168, 85, 247, 0.1); border: 1px dashed rgba(168, 85, 247, 0.35); border-radius: 8px; padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; color: #c084fc; display: flex; align-items: center; gap: 0.35rem;">
+              <i class='bx bx-bolt'></i> WebP Image Optimization
+            </div>
+            <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 0.15rem;">
+              Convert image to WebP format to save up to 80% storage and speed up site loading.
+            </div>
+          </div>
+          <button type="button" id="btnModalConvertWebp" onclick="convertToWebPFromModal()" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #c084fc; border-radius: 6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; text-wrap: nowrap;">
+            <i class='bx bx-refresh'></i> Convert to WebP
+          </button>
+        </div>
+
+        <!-- Editable Form -->
+        <form id="mediaEditForm" onsubmit="saveMediaMetadata(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+          <input type="hidden" id="modalMediaId">
+          
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-bright); margin-bottom: 0.35rem;">File Name (On Disk)</label>
+            <div style="display: flex; gap: 0.4rem;">
+              <input type="text" id="modalMediaFilename" required style="flex: 1; padding: 0.55rem 0.75rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-medium); border-radius: 6px; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; outline: none;">
+              <button type="button" onclick="renameMediaFileFromModal()" style="padding: 0.55rem 0.9rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;">
+                <i class='bx bx-rename'></i> Rename
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-bright); margin-bottom: 0.35rem;">Image Title</label>
+            <input type="text" id="modalMediaTitle" required style="width: 100%; padding: 0.55rem 0.75rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.88rem; outline: none;">
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-bright); margin-bottom: 0.35rem;">Alt Text (Alternative Text for SEO)</label>
+            <input type="text" id="modalMediaAlt" placeholder="Describe image content for accessibility" style="width: 100%; padding: 0.55rem 0.75rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.88rem; outline: none;">
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-bright); margin-bottom: 0.35rem;">Caption</label>
+            <textarea id="modalMediaCaption" rows="3" placeholder="Optional image caption displayed under figure" style="width: 100%; padding: 0.55rem 0.75rem; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-medium); border-radius: 6px; color: var(--text-bright); font-size: 0.88rem; outline: none; resize: vertical;"></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem;">
+            <button type="button" onclick="confirmDeleteMediaFromModal()" style="padding: 0.55rem 1rem; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+              <i class='bx bx-trash'></i> Delete Image Permanently
+            </button>
+
+            <button type="submit" style="padding: 0.55rem 1.4rem; background: #38bdf8; border: none; color: #0f172a; border-radius: 6px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <i class='bx bx-save'></i> Save Changes
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast Notification Element -->
+<div id="toastNotification" style="display: none; position: fixed; bottom: 24px; right: 24px; background: #0f172a; border: 1px solid #38bdf8; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-weight: 600; font-size: 0.88rem; z-index: 100000; align-items: center; gap: 0.5rem; animation: slideUp 0.3s ease;">
+  <i class='bx bx-check-circle' style="color: #4ade80; font-size: 1.2rem;"></i>
+  <span id="toastMessage">Action completed successfully</span>
+</div>
+
+<script>
+// Raw media items injected from Jinja template
+let galleryItems = {{ media_list|tojson|safe }};
+
+// File selector & upload trigger
+function triggerUploadClick() {
+  document.getElementById('fileInput').click();
+}
+
+// Drag & drop handlers
+const dropZone = document.getElementById('dropZone');
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+  dropZone.addEventListener(eventName, preventDefaults, false);
+});
+function preventDefaults(e) {
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+['dragenter', 'dragover'].forEach(eventName => {
+  dropZone.addEventListener(eventName, () => {
+    dropZone.style.borderColor = '#38bdf8';
+    dropZone.style.background = 'rgba(56, 189, 248, 0.1)';
+  }, false);
+});
+
+['dragleave', 'drop'].forEach(eventName => {
+  dropZone.addEventListener(eventName, () => {
+    dropZone.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+    dropZone.style.background = 'rgba(15, 23, 42, 0.6)';
+  }, false);
+});
+
+dropZone.addEventListener('drop', (e) => {
+  const dt = e.dataTransfer;
+  const files = dt.files;
+  handleFileSelect(files);
+});
+
+// Multi-file upload submission via AJAX
+function handleFileSelect(files) {
+  if (!files || files.length === 0) return;
+
+  const formData = new FormData();
+  for (let i = 0; i < files.length; i++) {
+    formData.append('files', files[i]);
+  }
+
+  const progressBox = document.getElementById('uploadProgressBox');
+  const progressBar = document.getElementById('uploadProgressBar');
+  const statusText = document.getElementById('uploadStatusText');
+
+  progressBox.style.display = 'block';
+  progressBar.style.width = '20%';
+  statusText.innerText = `Uploading ${files.length} file(s)...`;
+
+  fetch('/admin/gallery/upload', {
+    method: 'POST',
+    body: formData,
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest'
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    progressBar.style.width = '100%';
+    if (data.success) {
+      showToast(`Uploaded ${data.count} image(s) successfully!`);
+      setTimeout(() => {
+        window.location.reload();
+      }, 700);
+    } else {
+      showToast(data.error || 'Upload failed.', true);
+      progressBox.style.display = 'none';
+    }
+  })
+  .catch(err => {
+    showToast('Upload error occurred.', true);
+    progressBox.style.display = 'none';
+  });
+}
+
+// Copy to clipboard helper with toast
+function copyToClipboard(text, message) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(message || 'Copied to clipboard!');
+  }).catch(() => {
+    // Fallback
+    const input = document.createElement('input');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    showToast(message || 'Copied to clipboard!');
+  });
+}
+
+function copyInputVal(inputId, message) {
+  const el = document.getElementById(inputId);
+  if (el) {
+    copyToClipboard(el.value, message);
+  }
+}
+
+// Toast notification display
+let toastTimer;
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toastNotification');
+  const toastMsg = document.getElementById('toastMessage');
+  toastMsg.innerText = msg;
+  toast.style.borderColor = isError ? '#f87171' : '#38bdf8';
+  toast.style.display = 'flex';
+  
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 2800);
+}
+
+// View Mode Switching (Grid / List)
+function switchViewMode(mode) {
+  const grid = document.getElementById('galleryGrid');
+  const list = document.getElementById('galleryList');
+  const gridBtn = document.getElementById('viewGridBtn');
+  const listBtn = document.getElementById('viewListBtn');
+
+  if (mode === 'grid') {
+    grid.style.display = 'grid';
+    list.style.display = 'none';
+    gridBtn.style.background = 'rgba(56, 189, 248, 0.2)';
+    gridBtn.style.color = '#38bdf8';
+    listBtn.style.background = 'transparent';
+    listBtn.style.color = 'var(--text-muted)';
+  } else {
+    grid.style.display = 'none';
+    list.style.display = 'block';
+    listBtn.style.background = 'rgba(56, 189, 248, 0.2)';
+    listBtn.style.color = '#38bdf8';
+    gridBtn.style.background = 'transparent';
+    gridBtn.style.color = 'var(--text-muted)';
+  }
+}
+
+// Real-time Search & Filter
+function filterGalleryRealtime() {
+  const query = document.getElementById('gallerySearchInput').value.toLowerCase().strip ? document.getElementById('gallerySearchInput').value.toLowerCase().trim() : document.getElementById('gallerySearchInput').value.toLowerCase();
+  const format = document.getElementById('formatFilterSelect').value;
+
+  const gridCards = document.querySelectorAll('.gallery-card');
+  const listRows = document.querySelectorAll('.gallery-list-row');
+
+  let visibleCount = 0;
+
+  gridCards.forEach(card => {
+    const filename = card.getAttribute('data-filename') || '';
+    const title = card.getAttribute('data-title') || '';
+    const mime = card.getAttribute('data-mime') || '';
+
+    const matchesQuery = !query || filename.includes(query) || title.includes(query);
+    const matchesFormat = format === 'all' || mime.includes(format.replace('image/', ''));
+
+    if (matchesQuery && matchesFormat) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  listRows.forEach(row => {
+    const filename = row.getAttribute('data-filename') || '';
+    const title = row.getAttribute('data-title') || '';
+    const mime = row.getAttribute('data-mime') || '';
+
+    const matchesQuery = !query || filename.includes(query) || title.includes(query);
+    const matchesFormat = format === 'all' || mime.includes(format.replace('image/', ''));
+
+    if (matchesQuery && matchesFormat) {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+
+// Sorting Realtime
+function sortGalleryRealtime() {
+  const sortType = document.getElementById('sortSelect').value;
+  const grid = document.getElementById('galleryGrid');
+  const cards = Array.from(grid.querySelectorAll('.gallery-card'));
+
+  cards.sort((a, b) => {
+    if (sortType === 'newest') {
+      return parseInt(b.getAttribute('data-id')) - parseInt(a.getAttribute('data-id'));
+    } else if (sortType === 'oldest') {
+      return parseInt(a.getAttribute('data-id')) - parseInt(b.getAttribute('data-id'));
+    } else if (sortType === 'name') {
+      return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
+    } else if (sortType === 'size') {
+      return parseInt(b.getAttribute('data-size')) - parseInt(a.getAttribute('data-size'));
+    }
+  });
+
+  cards.forEach(card => grid.appendChild(card));
+}
+
+function generateHtmlTagForItem(item) {
+  if (!item) return '';
+  const alt = (item.alt_text || item.title || '').replace(/"/g, '&quot;');
+  const title = (item.title || '').replace(/"/g, '&quot;');
+  const caption = item.caption || '';
+  
+  let imgTag = `<img src="${item.filepath}" alt="${alt}" title="${title}" style="max-width: 100%; border-radius: 8px;" />`;
+  if (caption) {
+    return `<figure class="article-image">\n  ${imgTag}\n  <figcaption>${caption}</figcaption>\n</figure>`;
+  }
+  return imgTag;
+}
+
+function copyHtmlTag(id) {
+  const item = galleryItems.find(i => i.id === id);
+  if (item) {
+    const htmlSnippet = generateHtmlTagForItem(item);
+    copyToClipboard(htmlSnippet, 'HTML image tag copied for editor!');
+  }
+}
+
+// Convert Image to WebP Format AJAX
+function convertToWebP(id) {
+  showToast('Optimizing and converting image to WebP format...');
+
+  fetch(`/admin/gallery/convert-webp/${id}`, {
+    method: 'POST'
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      showToast(data.message || 'Converted to WebP successfully!');
+      setTimeout(() => {
+        window.location.reload();
+      }, 700);
+    } else {
+      showToast(data.error || 'Failed to convert to WebP.', true);
+    }
+  })
+  .catch(err => {
+    showToast('Error converting image to WebP.', true);
+  });
+}
+
+function convertToWebPFromModal() {
+  const id = document.getElementById('modalMediaId').value;
+  convertToWebP(id);
+}
+
+// Open Media Detail Inspector Modal
+function openMediaDetailModal(id) {
+  const item = galleryItems.find(i => i.id === id);
+  if (!item) return;
+
+  document.getElementById('modalMediaId').value = item.id;
+  document.getElementById('modalMediaHeaderTitle').innerText = item.title || item.filename;
+  document.getElementById('modalPreviewImg').src = item.filepath;
+
+  document.getElementById('modalCopyUrl').value = window.location.origin + item.filepath;
+  document.getElementById('modalCopyMarkdown').value = `![${item.alt_text || item.title || 'image'}](${item.filepath})`;
+  document.getElementById('modalCopyHtml').value = generateHtmlTagForItem(item);
+
+  document.getElementById('modalFileMetaName').innerText = item.filename;
+  document.getElementById('modalFileMetaType').innerText = item.mime_type || item.extension;
+  document.getElementById('modalFileMetaSize').innerText = item.formatted_size;
+  document.getElementById('modalFileMetaDim').innerText = (item.width && item.height) ? `${item.width} x ${item.height} px` : 'N/A';
+  document.getElementById('modalFileMetaDate').innerText = item.created_at || 'Recently';
+
+  document.getElementById('modalMediaFilename').value = item.filename;
+  document.getElementById('modalMediaTitle').value = item.title || '';
+  document.getElementById('modalMediaAlt').value = item.alt_text || '';
+  document.getElementById('modalMediaCaption').value = item.caption || '';
+
+  // Show/Hide WebP optimization box based on current format
+  const convertBox = document.getElementById('modalWebpConvertBox');
+  if (convertBox) {
+    if (item.extension === 'WEBP' || (item.filename && item.filename.toLowerCase().endsWith('.webp'))) {
+      convertBox.style.display = 'none';
+    } else {
+      convertBox.style.display = 'flex';
+    }
+  }
+
+  document.getElementById('mediaDetailModal').style.display = 'flex';
+}
+
+function closeMediaDetailModal() {
+  document.getElementById('mediaDetailModal').style.display = 'none';
+}
+
+// Rename Media File AJAX from Modal
+function renameMediaFileFromModal() {
+  const id = document.getElementById('modalMediaId').value;
+  const newFilename = document.getElementById('modalMediaFilename').value.trim();
+  if (!newFilename) {
+    showToast('Please enter a valid filename.', true);
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('new_filename', newFilename);
+
+  fetch(`/admin/gallery/rename/${id}`, {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success && data.item) {
+      showToast(`File renamed to "${data.item.filename}"`);
+      // Update local item
+      const idx = galleryItems.findIndex(i => i.id === parseInt(id));
+      if (idx !== -1) {
+        galleryItems[idx] = data.item;
+      }
+      openMediaDetailModal(parseInt(id));
+      setTimeout(() => {
+        window.location.reload();
+      }, 600);
+    } else {
+      showToast(data.error || 'Failed to rename file.', true);
+    }
+  })
+  .catch(err => {
+    showToast('Error executing file rename.', true);
+  });
+}
+
+// Quick Rename Media from Card / Row
+function quickRenameMedia(id, currentFilename) {
+  const newName = prompt(`Enter new filename for "${currentFilename}":`, currentFilename);
+  if (newName === null || newName.trim() === '' || newName.trim() === currentFilename) return;
+
+  const formData = new FormData();
+  formData.append('new_filename', newName.trim());
+
+  fetch(`/admin/gallery/rename/${id}`, {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success && data.item) {
+      showToast(`File renamed to "${data.item.filename}"`);
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
+    } else {
+      showToast(data.error || 'Failed to rename file.', true);
+    }
+  })
+  .catch(err => {
+    showToast('Error executing file rename.', true);
+  });
+}
+
+// Save Media Metadata Form AJAX
+function saveMediaMetadata(e) {
+  e.preventDefault();
+  const id = document.getElementById('modalMediaId').value;
+  const title = document.getElementById('modalMediaTitle').value;
+  const altText = document.getElementById('modalMediaAlt').value;
+  const caption = document.getElementById('modalMediaCaption').value;
+
+  const formData = new FormData();
+  formData.append('title', title);
+  formData.append('alt_text', altText);
+  formData.append('caption', caption);
+
+  fetch(`/admin/gallery/update/${id}`, {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      showToast('Media metadata updated!');
+      closeMediaDetailModal();
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
+    } else {
+      showToast(data.error || 'Failed to update metadata.', true);
+    }
+  });
+}
+
+// Delete media confirm
+function confirmDeleteMedia(id, name) {
+  if (confirm(`Are you sure you want to permanently delete "${name}"? This action cannot be undone.`)) {
+    fetch(`/admin/gallery/delete/${id}`, {
+      method: 'POST'
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showToast('Image deleted successfully.');
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      } else {
+        showToast(data.error || 'Failed to delete image.', true);
+      }
+    });
+  }
+}
+
+function confirmDeleteMediaFromModal() {
+  const id = document.getElementById('modalMediaId').value;
+  const name = document.getElementById('modalFileMetaName').innerText;
+  confirmDeleteMedia(id, name);
+}
+
+// Modal closing on backdrop click
+document.getElementById('mediaDetailModal').addEventListener('click', (e) => {
+  if (e.target.id === 'mediaDetailModal') {
+    closeMediaDetailModal();
+  }
+});
+</script>
+
+<style>
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gallery-card {
+  transition: all 0.25s ease;
+}
+.gallery-card:hover {
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem;
+  z-index: 10;
+  pointer-events: none;
+}
+.gallery-card:hover .gallery-card-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gallery-card:hover .card-format-badge {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.gallery-card:hover img {
+  transform: scale(1.05) !important;
+}
+</style>
+{% endblock %}

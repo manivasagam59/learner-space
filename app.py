@@ -1,11 +1,27 @@
 from flask import Flask, render_template, jsonify, request, abort, session, redirect, url_for
 from functools import wraps
+from werkzeug.utils import secure_filename
 import database
 import os
 import shutil
+import mimetypes
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'system_design_archive_secret_key_2026')
+
+# Ensure static/uploads folder exists
+UPLOAD_FOLDER = os.path.join(app.static_folder, 'uploads')
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+def format_file_size(size_in_bytes):
+    if not size_in_bytes:
+        return '0 B'
+    size = float(size_in_bytes)
+    for unit in ['B', 'KB', 'MB', 'GB']:
+        if size < 1024.0 or unit == 'GB':
+            return f"{size:.1f} {unit}" if unit != 'B' else f"{int(size)} B"
+        size /= 1024.0
+    return f"{size:.1f} GB"
 
 # Session Authentication Protection Decorator
 def login_required(f):
@@ -438,9 +454,6 @@ def admin_map_post():
         roadmap_block, post['roadmap_slug']
     )
 
-    if roadmap_block:
-        database.save_roadmap_mapping(roadmap_block, post['slug'], referral_links=post.get('referral_links'))
-
     return jsonify({'success': True, 'post_id': post_id, 'roadmap_block': roadmap_block})
 
 @app.route('/admin/topic/delete/<int:topic_id>', methods=['POST'])
@@ -453,6 +466,274 @@ def admin_delete_topic(topic_id):
 def api_roadmap_mappings():
     mappings = database.get_all_roadmap_mappings()
     return jsonify(mappings)
+
+# ==============================================================================
+# MEDIA GALLERY ROUTES & API ENDPOINTS
+# ==============================================================================
+@app.route('/admin/gallery')
+@login_required
+def admin_gallery():
+    search_query = request.args.get('q', '').strip()
+    mime_filter = request.args.get('filter', 'all').strip()
+    roadmaps = database.get_all_roadmaps()
+    media_list = database.get_all_media(search_query=search_query if search_query else None, mime_filter=mime_filter if mime_filter != 'all' else None)
+    
+    for item in media_list:
+        item['formatted_size'] = format_file_size(item['file_size'])
+        ext = os.path.splitext(item['filename'])[1].replace('.', '').upper()
+        item['extension'] = ext if ext else 'FILE'
+
+    stats_raw = database.get_media_stats()
+    stats = {
+        'total_count': stats_raw['total_count'],
+        'total_size_formatted': format_file_size(stats_raw['total_size'])
+    }
+
+    return render_template('admin/gallery.html', media_list=media_list, roadmaps=roadmaps, stats=stats, search_query=search_query, selected_filter=mime_filter, active_tab='gallery')
+
+@app.route('/admin/gallery/upload', methods=['POST'])
+@login_required
+def admin_gallery_upload():
+    uploaded_files = request.files.getlist('files') or request.files.getlist('file')
+    if not uploaded_files or (len(uploaded_files) == 1 and not uploaded_files[0].filename):
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
+            return jsonify({'success': False, 'error': 'No file selected for upload.'}), 400
+        return redirect(url_for('admin_gallery'))
+
+    allowed_extensions = {'png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'avif', 'ico'}
+    upload_dir = os.path.join(app.static_folder, 'uploads')
+    os.makedirs(upload_dir, exist_ok=True)
+
+    results = []
+    for file in uploaded_files:
+        if not file or not file.filename:
+            continue
+        
+        orig_filename = secure_filename(file.filename)
+        if not orig_filename:
+            import time
+            orig_filename = f"upload_{int(time.time())}.png"
+            
+        ext = os.path.splitext(orig_filename)[1].lower().replace('.', '')
+        if ext not in allowed_extensions:
+            continue
+
+        filename = orig_filename
+        target_path = os.path.join(upload_dir, filename)
+        counter = 1
+        name_part, ext_part = os.path.splitext(orig_filename)
+        while os.path.exists(target_path):
+            filename = f"{name_part}_{counter}{ext_part}"
+            target_path = os.path.join(upload_dir, filename)
+            counter += 1
+
+        file.save(target_path)
+        file_size = os.path.getsize(target_path)
+        mime_type = mimetypes.guess_type(target_path)[0] or f"image/{ext}"
+
+        width, height = None, None
+        try:
+            from PIL import Image
+            with Image.open(target_path) as img:
+                width, height = img.size
+        except Exception:
+            width, height = None, None
+
+        relative_path = f"/static/uploads/{filename}"
+        new_id = database.add_media(
+            filename=filename,
+            filepath=relative_path,
+            title=name_part.replace('_', ' ').replace('-', ' ').title(),
+            alt_text=name_part.replace('_', ' ').replace('-', ' ').title(),
+            file_size=file_size,
+            mime_type=mime_type,
+            width=width,
+            height=height
+        )
+
+        added_item = database.get_media_by_id(new_id)
+        if added_item:
+            added_item['formatted_size'] = format_file_size(added_item['file_size'])
+            added_item['extension'] = ext.upper()
+            results.append(added_item)
+
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json or request.form.get('json') == '1':
+        return jsonify({'success': True, 'count': len(results), 'items': results})
+
+    return redirect(url_for('admin_gallery'))
+
+@app.route('/admin/gallery/update/<int:media_id>', methods=['POST'])
+@login_required
+def admin_gallery_update(media_id):
+    title = request.form.get('title', '').strip()
+    alt_text = request.form.get('alt_text', '').strip()
+    caption = request.form.get('caption', '').strip()
+
+    item = database.get_media_by_id(media_id)
+    if not item:
+        return jsonify({'success': False, 'error': 'Media item not found.'}), 404
+
+    database.update_media(media_id, title=title, alt_text=alt_text, caption=caption)
+    updated_item = database.get_media_by_id(media_id)
+    if updated_item:
+        updated_item['formatted_size'] = format_file_size(updated_item['file_size'])
+        ext = os.path.splitext(updated_item['filename'])[1].replace('.', '').upper()
+        updated_item['extension'] = ext if ext else 'FILE'
+    return jsonify({'success': True, 'item': updated_item})
+
+@app.route('/admin/gallery/rename/<int:media_id>', methods=['POST'])
+@login_required
+def admin_gallery_rename(media_id):
+    new_name = request.form.get('new_filename', '').strip()
+    if not new_name:
+        return jsonify({'success': False, 'error': 'Filename cannot be empty.'}), 400
+
+    item = database.get_media_by_id(media_id)
+    if not item:
+        return jsonify({'success': False, 'error': 'Media item not found.'}), 404
+
+    old_filename = item['filename']
+    old_ext = os.path.splitext(old_filename)[1].lower()
+
+    # Ensure new_name retains extension or add old extension if missing
+    new_ext = os.path.splitext(new_name)[1].lower()
+    if not new_ext:
+        new_name = new_name + old_ext
+
+    clean_filename = secure_filename(new_name)
+    if not clean_filename:
+        return jsonify({'success': False, 'error': 'Invalid filename format.'}), 400
+
+    upload_dir = os.path.join(app.static_folder, 'uploads')
+    old_file_path = os.path.join(upload_dir, old_filename)
+    new_file_path = os.path.join(upload_dir, clean_filename)
+
+    if clean_filename != old_filename:
+        if os.path.exists(new_file_path):
+            return jsonify({'success': False, 'error': f'A file named "{clean_filename}" already exists.'}), 400
+
+        if os.path.exists(old_file_path):
+            try:
+                os.rename(old_file_path, new_file_path)
+            except Exception as e:
+                return jsonify({'success': False, 'error': f'Failed to rename file on disk: {str(e)}'}), 500
+
+        relative_path = f"/static/uploads/{clean_filename}"
+        database.rename_media_file(media_id, clean_filename, relative_path)
+
+    updated_item = database.get_media_by_id(media_id)
+    if updated_item:
+        updated_item['formatted_size'] = format_file_size(updated_item['file_size'])
+        ext = os.path.splitext(updated_item['filename'])[1].replace('.', '').upper()
+        updated_item['extension'] = ext if ext else 'FILE'
+
+    return jsonify({'success': True, 'item': updated_item})
+
+@app.route('/admin/gallery/convert-webp/<int:media_id>', methods=['POST'])
+@login_required
+def admin_gallery_convert_webp(media_id):
+    item = database.get_media_by_id(media_id)
+    if not item:
+        return jsonify({'success': False, 'error': 'Media item not found.'}), 404
+
+    filename = item['filename']
+    upload_dir = os.path.join(app.static_folder, 'uploads')
+    source_path = os.path.join(upload_dir, filename)
+
+    if not os.path.exists(source_path):
+        return jsonify({'success': False, 'error': 'Source image file not found on disk.'}), 404
+
+    name_part, ext_part = os.path.splitext(filename)
+    if ext_part.lower() == '.webp':
+        return jsonify({'success': False, 'error': 'This image is already in WebP format.'}), 400
+
+    try:
+        from PIL import Image
+        with Image.open(source_path) as img:
+            if img.mode in ('RGBA', 'LA') or (img.mode == 'P' and 'transparency' in img.info):
+                conv_img = img.convert('RGBA')
+            elif img.mode != 'RGB':
+                conv_img = img.convert('RGB')
+            else:
+                conv_img = img
+
+            new_filename = f"{name_part}.webp"
+            target_path = os.path.join(upload_dir, new_filename)
+            counter = 1
+            while os.path.exists(target_path):
+                new_filename = f"{name_part}_{counter}.webp"
+                target_path = os.path.join(upload_dir, new_filename)
+                counter += 1
+
+            conv_img.save(target_path, 'WEBP', quality=82, optimize=True)
+            width, height = conv_img.size
+
+        new_file_size = os.path.getsize(target_path)
+        old_file_size = item['file_size'] or os.path.getsize(source_path)
+        savings_pct = round(((old_file_size - new_file_size) / old_file_size) * 100) if old_file_size > 0 and old_file_size > new_file_size else 0
+
+        relative_path = f"/static/uploads/{new_filename}"
+        new_title = f"{item.get('title') or name_part} (WebP)"
+        new_id = database.add_media(
+            filename=new_filename,
+            filepath=relative_path,
+            title=new_title,
+            alt_text=item.get('alt_text') or new_title,
+            caption=item.get('caption'),
+            file_size=new_file_size,
+            mime_type='image/webp',
+            width=width,
+            height=height
+        )
+
+        added_item = database.get_media_by_id(new_id)
+        if added_item:
+            added_item['formatted_size'] = format_file_size(added_item['file_size'])
+            added_item['extension'] = 'WEBP'
+
+        old_size_str = format_file_size(old_file_size)
+        new_size_str = format_file_size(new_file_size)
+
+        return jsonify({
+            'success': True,
+            'item': added_item,
+            'savings_pct': savings_pct,
+            'old_size': old_size_str,
+            'new_size': new_size_str,
+            'message': f"Converted to WebP! Reduced from {old_size_str} to {new_size_str} ({savings_pct}% smaller)."
+        })
+
+    except ImportError:
+        return jsonify({'success': False, 'error': 'PIL/Pillow library is required for image conversion. Please install Pillow in your Python environment.'}), 500
+    except Exception as e:
+        return jsonify({'success': False, 'error': f'Failed to convert image: {str(e)}'}), 500
+
+@app.route('/admin/gallery/delete/<int:media_id>', methods=['POST'])
+@login_required
+def admin_gallery_delete(media_id):
+    deleted_media = database.delete_media(media_id)
+    if deleted_media:
+        filename = deleted_media.get('filename')
+        if filename:
+            file_path = os.path.join(app.static_folder, 'uploads', filename)
+            if os.path.exists(file_path):
+                try:
+                    os.remove(file_path)
+                except Exception:
+                    pass
+        return jsonify({'success': True, 'media_id': media_id})
+    return jsonify({'success': False, 'error': 'Media file not found.'}), 404
+
+@app.route('/api/gallery')
+def api_gallery():
+    search_query = request.args.get('q', '').strip()
+    mime_filter = request.args.get('filter', 'all').strip()
+    items = database.get_all_media(search_query=search_query if search_query else None, mime_filter=mime_filter if mime_filter != 'all' else None)
+    for item in items:
+        item['formatted_size'] = format_file_size(item['file_size'])
+        ext = os.path.splitext(item['filename'])[1].replace('.', '').upper()
+        item['extension'] = ext if ext else 'FILE'
+    return jsonify({'success': True, 'items': items})
 
 @app.errorhandler(404)
 def page_not_found(e):
