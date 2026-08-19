@@ -168,7 +168,7 @@ def admin_dashboard():
         'published_posts': sum(1 for p in all_posts if p.get('content') and p.get('is_upcoming') == 0),
         'draft_posts': sum(1 for p in all_posts if not p.get('content') or p.get('is_upcoming') == 1)
     }
-    return render_template('admin/dashboard.html', topics=topics, roadmaps=roadmaps, selected_roadmap=selected_roadmap, stats=stats)
+    return render_template('admin/dashboard.html', topics=topics, roadmaps=roadmaps, selected_roadmap=selected_roadmap, stats=stats, all_posts=all_posts)
 
 @app.route('/admin/topic/new')
 @login_required

@@ -1288,6 +1288,198 @@ function closeSvgEditorModal() {
   document.getElementById('svgEditorModalOverlay').style.display = 'none';
 }
 
+// SVG View Mode Switcher (Code Editor View vs Mapping View)
+let svgModalViewMode = 'code';
+
+function setSvgModalViewMode(mode) {
+  svgModalViewMode = mode;
+  const btnCode = document.getElementById('btnSvgToggleCode');
+  const btnMapping = document.getElementById('btnSvgToggleMapping');
+  const codePane = document.getElementById('svgCodeEditorPane');
+  const mappingPane = document.getElementById('svgMappingPane');
+
+  if (mode === 'code') {
+    codePane.style.display = 'flex';
+    mappingPane.style.display = 'none';
+
+    btnCode.style.background = 'rgba(56, 189, 248, 0.2)';
+    btnCode.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+    btnCode.style.color = '#38bdf8';
+
+    btnMapping.style.background = 'transparent';
+    btnMapping.style.borderColor = 'transparent';
+    btnMapping.style.color = '#a1a1aa';
+  } else {
+    codePane.style.display = 'none';
+    mappingPane.style.display = 'flex';
+
+    btnMapping.style.background = 'rgba(192, 132, 252, 0.2)';
+    btnMapping.style.borderColor = 'rgba(192, 132, 252, 0.4)';
+    btnMapping.style.color = '#c084fc';
+
+    btnCode.style.background = 'transparent';
+    btnCode.style.borderColor = 'transparent';
+    btnCode.style.color = '#a1a1aa';
+
+    renderSvgMappingList();
+  }
+}
+
+function extractSvgNodesFromContent(rawSvg) {
+  if (!rawSvg || !rawSvg.includes('<svg')) return [];
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(rawSvg, 'image/svg+xml');
+    let nodes = Array.from(doc.querySelectorAll('g[data-type="topic"], g[data-type="subtopic"], g[data-type="title"], g.node'));
+    if (!nodes || nodes.length === 0) {
+      const gWithText = Array.from(doc.querySelectorAll('g')).filter(g => g.querySelector('text') && g.textContent.trim().length > 0);
+      nodes = gWithText.length > 0 ? gWithText : Array.from(doc.querySelectorAll('text'));
+    }
+
+    const titles = new Set();
+    nodes.forEach(node => {
+      let rawTitle = node.getAttribute('data-title') || '';
+      if (!rawTitle) {
+        const textEl = node.querySelector('text') || node;
+        rawTitle = (textEl.textContent || '').trim();
+      }
+      rawTitle = rawTitle.replace(/\s+/g, ' ').trim();
+      if (rawTitle && rawTitle.length > 1 && rawTitle.length < 80 && !rawTitle.includes('<')) {
+        titles.add(rawTitle);
+      }
+    });
+    return Array.from(titles);
+  } catch (e) {
+    return [];
+  }
+}
+
+function renderSvgMappingList() {
+  const container = document.getElementById('svgMappingListContainer');
+  const countEl = document.getElementById('svgMappingNodeCount');
+  const searchVal = (document.getElementById('svgMappingSearch')?.value || '').toLowerCase().trim();
+  if (!container) return;
+
+  const svgCode = window._svgMonacoEditor ? window._svgMonacoEditor.getValue() : '';
+  const nodeTitles = extractSvgNodesFromContent(svgCode);
+
+  if (countEl) countEl.textContent = `${nodeTitles.length} node blocks detected`;
+
+  fetch('/api/topics')
+    .then(res => res.json())
+    .then(allTopics => {
+      window.allAdminPostsData = allTopics;
+
+      const filteredTitles = nodeTitles.filter(t => !searchVal || t.toLowerCase().includes(searchVal));
+      if (filteredTitles.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding: 2rem;">No node blocks match your filter.</div>';
+        return;
+      }
+
+      let html = '';
+      filteredTitles.forEach(blockTitle => {
+        const cleanBlock = blockTitle.toLowerCase().trim();
+        const mappedPost = allTopics.find(t => t.roadmap_block && t.roadmap_block.toLowerCase().trim() === cleanBlock);
+
+        if (mappedPost) {
+          html += `
+            <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-weight: 700; font-size: 0.86rem; color: #ffffff; display: flex; align-items: center; gap: 0.4rem;">
+                  <i class='bx bx-cube-alt' style="color: #38bdf8; font-size: 1rem;"></i> ${escapeHtml(blockTitle)}
+                </div>
+                <div style="font-size: 0.76rem; color: #4ade80; font-weight: 600; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  <i class='bx bx-link'></i> Mapped: <strong>${escapeHtml(mappedPost.title)}</strong>
+                </div>
+              </div>
+
+              <!-- Unlink Icon Button -->
+              <button type="button" onclick="unlinkBlockInSvgModal(${mappedPost.id}, '${escapeHtml(blockTitle)}')" style="padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; transition: all 0.2s ease;" title="Unlink / Clear post mapping for this block">
+                <i class='bx bx-link-external' style="font-size: 0.95rem;"></i> Unlink
+              </button>
+            </div>
+          `;
+        } else {
+          let options = '<option value="">+ Map to Post...</option>';
+          allTopics.forEach(p => {
+            options += `<option value="${p.id}">${escapeHtml(p.title)}</option>`;
+          });
+
+          html += `
+            <div style="background: rgba(15, 23, 42, 0.4); border: 1px dashed var(--border-medium); border-radius: 8px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                  <i class='bx bx-circle' style="color: var(--text-muted); font-size: 0.9rem;"></i> ${escapeHtml(blockTitle)}
+                </div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem;">Unmapped Node Block</div>
+              </div>
+
+              <select onchange="mapBlockInSvgModal(this.value, '${escapeHtml(blockTitle)}')" style="padding: 0.32rem 0.6rem; background: #090a0f; border: 1px solid var(--border-medium); border-radius: 6px; color: #38bdf8; font-size: 0.78rem; outline: none; cursor: pointer; max-width: 200px;">
+                ${options}
+              </select>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+    })
+    .catch(() => {
+      container.innerHTML = '<div style="color:#f87171; font-size:0.85rem; padding: 1rem;">Failed to load mapping data.</div>';
+    });
+}
+
+function unlinkBlockInSvgModal(postId, blockTitle) {
+  const formData = new FormData();
+  formData.append('post_id', postId);
+  formData.append('roadmap_block', '');
+
+  fetch('/admin/post/map', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      if (typeof showToast === 'function') showToast(`Unlinked block "${blockTitle}"`);
+      renderSvgMappingList();
+    } else {
+      alert('Failed to unlink block: ' + (data.error || 'Unknown error'));
+    }
+  });
+}
+
+function mapBlockInSvgModal(postId, blockTitle) {
+  if (!postId) return;
+  const formData = new FormData();
+  formData.append('post_id', postId);
+  formData.append('roadmap_block', blockTitle);
+
+  fetch('/admin/post/map', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      if (typeof showToast === 'function') showToast(`Mapped "${blockTitle}" to post`);
+      renderSvgMappingList();
+    } else {
+      alert('Failed to map block: ' + (data.error || 'Unknown error'));
+    }
+  });
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 function saveSvgCodeEditor() {
   const svgCode = window._svgMonacoEditor ? window._svgMonacoEditor.getValue() : '';
   if (!svgCode.trim()) { alert('SVG content cannot be empty.'); return; }
@@ -1327,30 +1519,41 @@ require(['vs/editor/editor.main'], function() {
 <div id="svgEditorModalOverlay" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem;">
   <div style="width: 94vw; max-width: 1400px; height: 90vh; background: #0d0e12; border: 1px solid var(--border-medium); border-radius: var(--radius-lg); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.8);">
     
-    <!-- VS Code Top Window Header -->
-    <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
+    <!-- VS Code Top Window Header with View Mode Switchers -->
+    <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; flex-wrap: wrap; gap: 0.75rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem;">
         <div style="display: flex; gap: 0.4rem; margin-right: 0.5rem;">
           <span style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
           <span style="width: 12px; height: 12px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
           <span style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
         </div>
-        <i class='bx bx-code-alt' style="color: #38bdf8; font-size: 1.25rem;"></i>
+        <i class='bx bx-map-alt' style="color: #38bdf8; font-size: 1.25rem;"></i>
         <h3 style="font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
           SVG Roadmap Editor - <span id="svgEditorTopicTitle" style="color: #38bdf8;">Topic</span>
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #a1a1aa; background: rgba(255,255,255,0.05); padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #27272a;" id="svgEditorFilename">roadmap.svg</span>
         </h3>
       </div>
+
+      <!-- Center View Mode Toggle Switcher Buttons -->
+      <div style="display: flex; align-items: center; gap: 0.35rem; background: rgba(0, 0, 0, 0.4); padding: 3px; border-radius: 8px; border: 1px solid #27272a;">
+        <button type="button" id="btnSvgToggleCode" onclick="setSvgModalViewMode('code')" style="padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.2); color: #38bdf8; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;" title="XML Code Editor View">
+          <i class='bx bx-code-alt'></i> Code View
+        </button>
+        <button type="button" id="btnSvgToggleMapping" onclick="setSvgModalViewMode('mapping')" style="padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; border-radius: 6px; border: 1px solid transparent; background: transparent; color: #a1a1aa; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;" title="Mapping View: Manage Block Mappings & Unlink Node Blocks">
+          <i class='bx bx-sitemap'></i> Mapping View
+        </button>
+      </div>
+
       <button type="button" onclick="closeSvgEditorModal()" style="background: transparent; border: none; color: #a1a1aa; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0.2rem; border-radius: 6px; transition: all 0.2s ease;" onmouseover="this.style.color='#f8fafc'; this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.color='#a1a1aa'; this.style.background='transparent'">
         <i class='bx bx-x'></i>
       </button>
     </div>
 
-    <!-- Split Screen Code Editor & Live Preview Body -->
+    <!-- Split Screen Body: Left Pane (Code or Mapping) + Right Pane (Live Preview) -->
     <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;">
       
-      <!-- Left: Monaco VS Code Editor Pane -->
-      <div style="display: flex; flex-direction: column; border-right: 1px solid #27272a; background: #1e1e1e; overflow: hidden;">
+      <!-- Left Pane Option 1: Monaco VS Code Editor Pane -->
+      <div id="svgCodeEditorPane" style="display: flex; flex-direction: column; border-right: 1px solid #27272a; background: #1e1e1e; overflow: hidden;">
         <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; flex-shrink: 0;">
           <div style="display: flex; align-items: center; gap: 0.4rem; color: #38bdf8; font-weight: 600;">
             <i class='bx bxl-xml'></i> XML SVG Code Editor
@@ -1364,6 +1567,27 @@ require(['vs/editor/editor.main'], function() {
         </div>
         <!-- Monaco Editor Mount Point -->
         <div id="monacoEditorContainer" style="flex: 1; min-height: 0;"></div>
+      </div>
+
+      <!-- Left Pane Option 2: Node Block Mapping Manager Pane (Visible in Mapping View) -->
+      <div id="svgMappingPane" style="display: none; flex-direction: column; border-right: 1px solid #27272a; background: #111319; overflow: hidden;">
+        <!-- Header Bar -->
+        <div style="background: #14151b; border-bottom: 1px solid #27272a; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; flex-shrink: 0;">
+          <div style="display: flex; align-items: center; gap: 0.4rem; color: #c084fc; font-weight: 600;">
+            <i class='bx bx-sitemap'></i> Node Mapping Manager
+          </div>
+          <span id="svgMappingNodeCount" style="font-size: 0.75rem; color: #38bdf8; font-weight: 600;">0 node blocks</span>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div style="padding: 0.65rem 1rem; background: rgba(0, 0, 0, 0.2); border-bottom: 1px solid #27272a;">
+          <input type="text" id="svgMappingSearch" placeholder="Search roadmap node blocks by title..." onkeyup="renderSvgMappingList()" style="width: 100%; padding: 0.45rem 0.75rem; background: #090a0f; border: 1px solid #27272a; border-radius: 6px; color: #f8fafc; font-size: 0.82rem; outline: none;">
+        </div>
+
+        <!-- Scrollable List of Node Blocks -->
+        <div id="svgMappingListContainer" style="flex: 1; min-height: 0; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 2rem;">Loading node block mappings...</div>
+        </div>
       </div>
 
       <!-- Right: Real-time Live SVG Preview Pane -->

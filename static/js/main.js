@@ -1081,20 +1081,25 @@ function initTableOfContents() {
 
   tocList.innerHTML = '';
   const sectionMap = [];
+  const usedIds = new Map();
 
   headings.forEach((heading, idx) => {
-    let id = heading.getAttribute('id');
-    if (!id) {
-      id = heading.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `section-${idx + 1}`;
-      heading.setAttribute('id', id);
-    }
+    let rawId = heading.getAttribute('id');
+    let baseId = rawId ? rawId.trim() : (heading.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `section-${idx + 1}`);
+
+    // Deduplicate duplicate heading IDs (e.g., multiple "Example" sections)
+    let count = usedIds.get(baseId) || 0;
+    let uniqueId = count === 0 ? baseId : `${baseId}-${count}`;
+    usedIds.set(baseId, count + 1);
+
+    heading.setAttribute('id', uniqueId);
 
     const isH3 = heading.tagName.toLowerCase() === 'h3';
     const li = document.createElement('li');
     li.className = isH3 ? 'toc-item toc-h3' : 'toc-item toc-h2';
 
     const a = document.createElement('a');
-    a.setAttribute('href', `#${id}`);
+    a.setAttribute('href', `#${uniqueId}`);
     a.textContent = heading.textContent.trim();
 
     if (idx === 0) a.classList.add('active');
@@ -1102,48 +1107,66 @@ function initTableOfContents() {
     li.appendChild(a);
     tocList.appendChild(li);
 
-    sectionMap.push({ id, element: heading, link: a });
+    sectionMap.push({ id: uniqueId, element: heading, link: a });
   });
 
-  const tocLinks = tocList.querySelectorAll('a');
-
-  tocLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = link.getAttribute('href').replace('#', '');
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
+  // Handle Hash Navigation on page load if URL contains hash fragment
+  const currentHash = window.location.hash.replace('#', '');
+  if (currentHash) {
+    const targetMatch = sectionMap.find(s => s.id === currentHash);
+    if (targetMatch) {
+      setTimeout(() => {
         const offset = 100;
         const bodyRect = document.body.getBoundingClientRect().top;
-        const elementRect = targetEl.getBoundingClientRect().top;
-        const elementPosition = elementRect - bodyRect;
-        const offsetPosition = elementPosition - offset;
+        const elementRect = targetMatch.element.getBoundingClientRect().top;
+        const offsetPosition = (elementRect - bodyRect) - offset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        if (history.pushState) {
-          history.pushState(null, null, `#${targetId}`);
-        }
+        sectionMap.forEach(s => s.link.classList.remove('active'));
+        targetMatch.link.classList.add('active');
+      }, 150);
+    }
+  }
+
+  // Smooth scroll click handlers
+  sectionMap.forEach(({ id, element, link }) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const offset = 100;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const offsetPosition = (elementRect - bodyRect) - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+
+      if (history.pushState) {
+        history.pushState(null, null, `#${id}`);
       }
+
+      sectionMap.forEach(s => s.link.classList.remove('active'));
+      link.classList.add('active');
     });
   });
 
+  // ScrollSpy Listener: Highlight strictly the currently active section
   window.addEventListener('scroll', () => {
-    let currentId = '';
+    let activeItem = sectionMap[0];
     const scrollPos = window.scrollY + 140;
 
-    sectionMap.forEach(({ id, element }) => {
-      if (scrollPos >= element.offsetTop) {
-        currentId = id;
+    sectionMap.forEach(item => {
+      if (scrollPos >= item.element.offsetTop) {
+        activeItem = item;
       }
     });
 
-    tocLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('active');
+    sectionMap.forEach(item => {
+      if (item === activeItem) {
+        item.link.classList.add('active');
+      } else {
+        item.link.classList.remove('active');
       }
     });
   });
